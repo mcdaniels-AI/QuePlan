@@ -20,7 +20,9 @@ void i18n
     nonExplicitSupportedLngs: true,
     interpolation: { escapeValue: false },
     detection: {
-      order: ['localStorage', 'navigator'],
+      // Spanish is the product default; only an explicit choice changes it.
+      // Browser language is intentionally not used to pick the interface.
+      order: ['localStorage'],
       caches: ['localStorage'],
       lookupLocalStorage: storageKeys.language,
     },
