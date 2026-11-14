@@ -1,0 +1,78 @@
+import { expect, test, type Page } from '@playwright/test';
+
+/** Dismiss first-visit overlays (privacy banner + swipe hint) if present. */
+async function dismissOverlays(page: Page) {
+  const essential = page.getByRole('button', { name: 'Solo lo esencial' });
+  if (await essential.isVisible().catch(() => false)) {
+    await essential.click();
+  }
+
+  const hint = page.getByRole('dialog');
+  if (await hint.isVisible().catch(() => false)) {
+    await hint.getByRole('button', { name: 'Entendido' }).click();
+  }
+}
+
+test.describe('QuePlan smoke', () => {
+  test.beforeEach(async ({ page }) => {
+    // Skip first-visit prompts so every test starts on a clean, unobstructed view.
+    await page.addInitScript(() => {
+      window.localStorage.setItem('queplan.consent.v1', JSON.stringify('essential'));
+      window.localStorage.setItem('queplan.hint-seen.v1', JSON.stringify(true));
+      window.localStorage.setItem('queplan.lang', JSON.stringify('es'));
+    });
+  });
+
+  test('home opens on the swipe deck and can skip a card', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('heading', { name: 'Desliza para decidir' })).toBeVisible();
+    await dismissOverlays(page);
+
+    const skip = page.getByRole('button', { name: 'Pasar este plan' });
+    await expect(skip).toBeEnabled();
+    await skip.click();
+    await expect(page.getByText('Plan descartado')).toBeVisible();
+  });
+
+  test('saved, map and profile routes render their headings', async ({ page }) => {
+    await page.goto('/saved');
+    await expect(page.getByRole('heading', { name: 'Guardados', level: 1 })).toBeVisible();
+
+    await page.goto('/map');
+    await expect(page.getByRole('heading', { name: 'Mapa', level: 1 })).toBeVisible();
+
+    await page.goto('/profile');
+    await expect(page.getByRole('heading', { name: 'Perfil', level: 1 })).toBeVisible();
+  });
+
+  test('public item page is available logged out', async ({ page }) => {
+    await page.goto('/p/rincon-del-pique');
+    await expect(
+      page.getByRole('heading', { name: 'El Rincón del Pique', level: 1 }),
+    ).toBeVisible();
+    await expect(page.getByRole('link', { name: /Descubrir más planes/ })).toBeVisible();
+  });
+
+  test('demo admin can sign in and switch tabs', async ({ page }) => {
+    await page.goto('/admin');
+    await expect(page.getByText('Necesitas acceso de administrador')).toBeVisible();
+    await page.getByRole('button', { name: 'Entrar como admin demo' }).click();
+    await expect(page.getByRole('heading', { name: 'Administración', level: 1 })).toBeVisible();
+
+    await page.getByRole('tab', { name: 'Importar CSV' }).click();
+    await expect(page.getByText('Importar CSV').first()).toBeVisible();
+
+    await page.getByRole('tab', { name: 'Analítica' }).click();
+    await expect(page.getByText('Resumen')).toBeVisible();
+  });
+
+  test('language toggle switches the interface to English', async ({ page }) => {
+    await page.goto('/profile');
+    await dismissOverlays(page);
+    await page
+      .getByRole('group', { name: 'Idioma' })
+      .getByRole('button', { name: 'English' })
+      .click();
+    await expect(page.getByRole('heading', { name: 'Profile', level: 1 })).toBeVisible();
+  });
+});

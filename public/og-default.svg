@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="QuePlan — ¿Qué plan?">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff6b4a"/>
+      <stop offset="1" stop-color="#ff9c6b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g transform="translate(96 118)">
+    <rect width="120" height="120" rx="30" fill="#fff" opacity=".16"/>
+    <circle cx="60" cy="60" r="34" fill="none" stroke="#fff" stroke-width="9"/>
+    <path d="M60 30l9 21-9 8-9-8z" fill="#fff"/>
+    <path d="M60 90l-9-21 9-8 9 8z" fill="#fff" opacity=".7"/>
+  </g>
+  <text x="96" y="360" fill="#fff" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="104" font-weight="800" letter-spacing="-3">QuePlan</text>
+  <text x="96" y="436" fill="#fff" opacity=".92" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="40">Comida, lugares y eventos en Cochabamba.</text>
+  <text x="96" y="500" fill="#fff" opacity=".78" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="32">Swipe para decidir tu próximo plan.</text>
+</svg>

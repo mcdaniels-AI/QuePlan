@@ -1,0 +1,7 @@
+# QuePlan — robots
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /offline
+
+Sitemap: https://queplan.app/sitemap.xml

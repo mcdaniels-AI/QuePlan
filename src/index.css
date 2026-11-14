@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 33% 98%;
+    --foreground: 240 10% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 8%;
+    --primary: 13 100% 62%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 30 20% 94%;
+    --secondary-foreground: 240 6% 20%;
+    --muted: 30 16% 94%;
+    --muted-foreground: 240 4% 42%;
+    --accent: 13 100% 95%;
+    --accent-foreground: 13 80% 38%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 55% 36%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 45%;
+    --warning-foreground: 0 0% 100%;
+    --border: 30 12% 88%;
+    --input: 30 12% 86%;
+    --ring: 13 100% 62%;
+    --radius: 1rem;
+  }
+
+  .dark {
+    --background: 240 8% 7%;
+    --foreground: 30 20% 96%;
+    --card: 240 7% 10%;
+    --card-foreground: 30 20% 96%;
+    --popover: 240 8% 9%;
+    --popover-foreground: 30 20% 96%;
+    --primary: 13 100% 64%;
+    --primary-foreground: 240 10% 8%;
+    --secondary: 240 6% 15%;
+    --secondary-foreground: 30 15% 92%;
+    --muted: 240 6% 15%;
+    --muted-foreground: 240 5% 64%;
+    --accent: 13 40% 18%;
+    --accent-foreground: 13 100% 78%;
+    --destructive: 0 62% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 45% 42%;
+    --success-foreground: 240 10% 8%;
+    --warning: 38 92% 55%;
+    --warning-foreground: 240 10% 8%;
+    --border: 240 6% 20%;
+    --input: 240 6% 22%;
+    --ring: 13 100% 64%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-synthesis-weight: none;
+    overscroll-behavior-y: none;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  ::selection {
+    @apply bg-primary/20;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply border border-white/15 bg-background/75 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60;
+  }
+
+  .glass-dark {
+    background: linear-gradient(
+      to top,
+      rgb(9 9 11 / 0.82) 0%,
+      rgb(9 9 11 / 0.55) 45%,
+      rgb(9 9 11 / 0) 100%
+    );
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .safe-bottom {
+    padding-bottom: max(env(safe-area-inset-bottom), 0px);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .skeleton {
+    @apply relative overflow-hidden bg-muted;
+  }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-background/40 to-transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Leaflet overrides */
+.leaflet-container {
+  font-family: inherit;
+  background: hsl(var(--muted));
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 16px;
+  padding: 0;
+  overflow: hidden;
+}
+.leaflet-popup-content {
+  margin: 0;
+  width: 240px !important;
+}
+.leaflet-popup-tip {
+  background: hsl(var(--card));
+}
+.dark .leaflet-tile {
+  filter: brightness(0.72) contrast(1.1) saturate(0.75);
+}
+.dark .leaflet-container {
+  background: #18181b;
+}
+.leaflet-bar a {
+  color: #18181b;
+}
