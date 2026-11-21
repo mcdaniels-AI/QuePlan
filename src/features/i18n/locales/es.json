@@ -145,6 +145,15 @@
     "usingCityCenter": "Mostrando distancias desde el centro de {{city}}",
     "notNow": "Ahora no"
   },
+  "missions": {
+    "title": "Misiones voluntarias",
+    "description": "Ayuda en tu ciudad y gana $bombones.",
+    "subtitle": "Misiones disponibles en Cochabamba",
+    "emptyTitle": "No hay misiones disponibles",
+    "emptyBody": "Vuelve pronto para nuevas oportunidades de voluntariado.",
+    "reward": "Recompensa",
+    "starts": "Comienza"
+  },
   "swipe": {
     "hintTitle": "Desliza para decidir",
     "hintBody": "Desliza a la derecha para guardar en favoritos, a la izquierda para pasar. También puedes usar los botones.",

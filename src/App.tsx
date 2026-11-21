@@ -28,6 +28,9 @@ const MapPage = lazy(() => import('@/features/map/map-page').then((m) => ({ defa
 const ProfilePage = lazy(() =>
   import('@/features/profile/profile-page').then((m) => ({ default: m.ProfilePage })),
 );
+const MissionsPage = lazy(() =>
+  import('@/features/missions/missions-page').then((m) => ({ default: m.MissionsPage })),
+);
 const AdminPage = lazy(() =>
   import('@/features/admin/admin-page').then((m) => ({ default: m.AdminPage })),
 );
@@ -91,6 +94,7 @@ function AppRoutes() {
           <Route path="saved" element={<SavedPage />} />
           <Route path="map" element={<MapPage />} />
           <Route path="profile" element={<ProfilePage />} />
+          <Route path="missions" element={<MissionsPage />} />
           <Route path="admin" element={<AdminPage />} />
         </Route>
         <Route path="p/:slug" element={<PublicItemPage />} />

@@ -145,6 +145,15 @@
     "usingCityCenter": "Showing distances from central {{city}}",
     "notNow": "Not now"
   },
+  "missions": {
+    "title": "Volunteer missions",
+    "description": "Help your city and earn $bombones.",
+    "subtitle": "Available missions in Cochabamba",
+    "emptyTitle": "No missions available",
+    "emptyBody": "Check back soon for new volunteering opportunities.",
+    "reward": "Reward",
+    "starts": "Starts"
+  },
   "swipe": {
     "hintTitle": "Swipe to decide",
     "hintBody": "Swipe right to like, left to skip. You can always use the buttons instead.",
