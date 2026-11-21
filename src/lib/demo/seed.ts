@@ -41,6 +41,21 @@ function image(itemId: string, photoId: string, alt: string, sort: number): Item
   };
 }
 
+function wikiImage(itemId: string, file: string, alt: string, sort: number): ItemImage {
+  return {
+    id: `${itemId}-img-${sort}`,
+    url: `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}?width=1200`,
+    alt,
+    sourceUrl: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file)}`,
+    attribution: 'Wikimedia Commons (CC BY-SA)',
+    licenseNote: 'Creative Commons Attribution-ShareAlike — atribución requerida',
+    isCover: sort === 0,
+    sortOrder: sort,
+    width: 1200,
+    height: 900,
+  };
+}
+
 export const demoCategories: Category[] = [
   {
     id: 'cat-food-meats',
@@ -677,22 +692,22 @@ export const demoItems: Item[] = [
     createdAt: daysFromNow(-60),
     updatedAt: daysFromNow(-8),
     images: [
-      image(
+      wikiImage(
         '22222222-2222-4222-8222-222222222201',
-        'photo-1518105779142-d975f22f1b0a',
-        'Vista panorámica de la ciudad desde el mirador',
+        'Cristo de la Concordia - Cochabamba.jpg',
+        'Vista panorámica del Cristo de la Concordia',
         0,
       ),
-      image(
+      wikiImage(
         '22222222-2222-4222-8222-222222222201',
-        'photo-1519501025264-65ba15a82390',
-        'Ciudad iluminada al atardecer',
+        'Cristo de la Concordia al Atardecer.jpg',
+        'Cristo de la Concordia al atardecer',
         1,
       ),
-      image(
+      wikiImage(
         '22222222-2222-4222-8222-222222222201',
-        'photo-1464822759023-fed622ff2c3b',
-        'Cerros y paisaje andino',
+        'Vista panorámica de Cochabamba y Cisto de la Concordia.jpg',
+        'Vista de Cochabamba desde el Cristo',
         2,
       ),
     ],
@@ -931,21 +946,21 @@ export const demoItems: Item[] = [
     type: 'place',
     cityId: 'city-cochabamba',
     citySlug: 'cochabamba',
-    slug: 'convento-santa-teresa',
-    name: { es: 'Convento Museo Santa Teresa', en: 'Santa Teresa Convent Museum' },
+    slug: 'palacio-portales',
+    name: { es: 'Palacio Portales', en: 'Palacio Portales' },
     description: {
-      es: 'Un convento colonial del siglo XVIII convertido en museo. Patios, arte religioso y una colección de trajes históricos.',
-      en: 'An 18th-century colonial convent turned museum. Courtyards, religious art and a collection of historic garments.',
+      es: 'Mansión de 1915 del barón del estaño Simón Patiño. Arquitectura europea, jardines y museo cultural. Entrada Bs 30.',
+      en: '1915 mansion of tin baron Simón Patiño. European architecture, gardens and cultural museum. Entry Bs 30.',
     },
     categoryIds: catIds('historical', 'museums'),
     categories: [cat('historical'), cat('museums')],
     tags: ['colonial', 'museum', 'architecture', 'history'],
     lat: -17.3931,
     lng: -66.1575,
-    address: 'Calle Santa Teresa #50, Centro, Cochabamba',
-    phone: '+591 4 425 5151',
-    priceMin: 0,
-    priceMax: 20,
+    address: 'Av. Potosí 1450, Cochabamba',
+    phone: '+591 77428820',
+    priceMin: 30,
+    priceMax: 30,
     currencyCode: 'BOB',
     isFree: false,
     openingHours: {
@@ -978,16 +993,16 @@ export const demoItems: Item[] = [
     createdAt: daysFromNow(-55),
     updatedAt: daysFromNow(-33),
     images: [
-      image(
+      wikiImage(
         '22222222-2222-4222-8222-222222222204',
-        'photo-1548625149-fc4a29cf7092',
-        'Patio interior de un convento colonial',
+        'Palacio Portales 1.jpg',
+        'Fachada del Palacio Portales',
         0,
       ),
-      image(
+      wikiImage(
         '22222222-2222-4222-8222-222222222204',
-        'photo-1520637836862-4d197d17c13a',
-        'Arquitectura religiosa histórica',
+        'Palacio Portales - Cochabamba - Bolivia.jpg',
+        'Palacio Portales en Cochabamba',
         1,
       ),
     ],
