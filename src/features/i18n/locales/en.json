@@ -297,7 +297,7 @@
     "savedAction": "Saved",
     "saveAction": "Save",
     "sponsored": "Sponsored",
-    "seedNote": "This is demo data with sample information.",
+    "seedNote": "Information from public sources. Confirm prices and hours with the venue.",
     "verifiedOn": "Verified on {{date}}",
     "shareCopied": "Link copied to clipboard",
     "imageCounter": "{{current}} of {{total}}"
