@@ -312,22 +312,46 @@ export const demoItems: Item[] = [
     foodDetails: {
       dishes: [
         {
-          name: { es: 'Pique macho', en: 'Pique macho' },
+          name: { es: 'Páprika Pique', en: 'Paprika Pique' },
           description: {
-            es: 'Carne, salchicha, papas, huevo y ají.',
-            en: 'Beef, sausage, potatoes, egg and chilli.',
+            es: 'Pique macho estilizado con carne marinada en vino, papas nativas, chorizo, locoto y mayonesa. Acompañado de pan con ajo.',
+            en: 'Stylised pique macho with wine-marinated beef, native potatoes, chorizo, locoto and mayo. Served with garlic bread.',
+          },
+          price: 49,
+        },
+        {
+          name: { es: 'Steak Paprika', en: 'Paprika Steak' },
+          description: {
+            es: 'Carne a la parrilla con salsa de la casa y guarnición.',
+            en: 'Grilled beef with house sauce and side.',
+          },
+          price: 59,
+        },
+        {
+          name: { es: 'Mediterranean Quinoa', en: 'Mediterranean Quinoa' },
+          description: {
+            es: 'Quinoa con aceitunas y tomates secos. Opción vegana.',
+            en: 'Quinoa with olives and sun-dried tomatoes. Vegan option.',
+          },
+          price: 43,
+        },
+        {
+          name: { es: 'Spring Fettuccine', en: 'Spring Fettuccine' },
+          description: {
+            es: 'Pasta con vegetales frescos y champiñones.',
+            en: 'Pasta with fresh vegetables and mushrooms.',
+          },
+          price: 56,
+        },
+        {
+          name: { es: 'Lasagna', en: 'Lasagna' },
+          description: {
+            es: 'Lasagna de carne con salsa de champiñones.',
+            en: 'Beef lasagna with mushroom sauce.',
           },
           price: 55,
         },
-        {
-          name: { es: 'Silpancho', en: 'Silpancho' },
-          description: {
-            es: 'Arroz, papa, carne aplastada y huevo.',
-            en: 'Rice, potato, flattened beef and egg.',
-          },
-          price: 38,
-        },
-        { name: { es: 'Chicha de maíz', en: 'Corn chicha' }, price: 8 },
+        { name: { es: 'Jugo natural', en: 'Fresh juice' }, price: 15 },
       ],
       dietaryTags: [],
       delivery: true,
@@ -401,15 +425,30 @@ export const demoItems: Item[] = [
     foodDetails: {
       dishes: [
         {
-          name: { es: 'Parrillada para 2', en: 'Grill for two' },
+          name: { es: 'Spaghetti al Carbonara', en: 'Spaghetti Carbonara' },
           description: {
-            es: 'Res, cerdo, chorizo y guarniciones.',
-            en: 'Beef, pork, chorizo and sides.',
+            es: 'Pasta con guanciale, huevo, pecorino y pimienta.',
+            en: 'Pasta with guanciale, egg, pecorino and pepper.',
           },
-          price: 150,
+          price: 85,
         },
-        { name: { es: 'Chorizo criollo', en: 'Criollo chorizo' }, price: 25 },
-        { name: { es: 'Ensalada de la casa', en: 'House salad' }, price: 20 },
+        {
+          name: { es: 'Lasagna', en: 'Lasagna' },
+          description: {
+            es: 'Lasagna de carne con bechamel.',
+            en: 'Beef lasagna with béchamel.',
+          },
+          price: 95,
+        },
+        {
+          name: { es: 'Cannelloni', en: 'Cannelloni' },
+          description: {
+            es: 'Cannelloni rellenos de ricotta y espinaca.',
+            en: 'Cannelloni filled with ricotta and spinach.',
+          },
+          price: 80,
+        },
+        { name: { es: 'Tiramisú', en: 'Tiramisu' }, price: 40 },
       ],
       dietaryTags: ['gluten-free'],
       delivery: false,
@@ -483,9 +522,18 @@ export const demoItems: Item[] = [
     ],
     foodDetails: {
       dishes: [
-        { name: { es: 'Buñuelo con miel', en: 'Buñuelo with honey' }, price: 12 },
-        { name: { es: 'Torta de quinoa y chocolate', en: 'Quinoa chocolate cake' }, price: 22 },
-        { name: { es: 'Café de especialidad', en: 'Specialty coffee' }, price: 15 },
+        {
+          name: { es: 'Pollo a la Crema Amarilla', en: 'Chicken in Yellow Cream' },
+          description: { es: 'Pollo en salsa de crema amarilla con arroz.', en: 'Chicken in yellow cream sauce with rice.' },
+          price: 65,
+        },
+        {
+          name: { es: 'Pique Macho', en: 'Pique Macho' },
+          description: { es: 'Carne, salchicha, papas, huevo y ají.', en: 'Beef, sausage, potatoes, egg and chilli.' },
+          price: 75,
+        },
+        { name: { es: 'Quinoa con vegetales', en: 'Quinoa with vegetables' }, price: 45 },
+        { name: { es: 'Cocktail de la casa', en: 'House cocktail' }, price: 35 },
       ],
       dietaryTags: ['vegetarian'],
       delivery: true,
@@ -560,18 +608,25 @@ export const demoItems: Item[] = [
     foodDetails: {
       dishes: [
         {
-          name: { es: 'Bowl andino', en: 'Andean bowl' },
+          name: { es: 'Pique macho', en: 'Pique macho' },
           description: {
-            es: 'Quinoa, camote, palta y verduras.',
-            en: 'Quinoa, sweet potato, avocado and greens.',
+            es: 'Carne, salchicha, papas, huevo y ají. Porción generosa para compartir.',
+            en: 'Beef, sausage, potatoes, egg and chilli. Generous portion to share.',
           },
-          price: 38,
+          price: 55,
         },
-        { name: { es: 'Wrap de falafel', en: 'Falafel wrap' }, price: 30 },
-        { name: { es: 'Jugo verde', en: 'Green juice' }, price: 18 },
+        {
+          name: { es: 'Silpancho', en: 'Silpancho' },
+          description: {
+            es: 'Arroz, papa, carne aplastada y huevo.',
+            en: 'Rice, potato, flattened beef and egg.',
+          },
+          price: 40,
+        },
+        { name: { es: 'Chicha de maíz', en: 'Corn chicha' }, price: 8 },
       ],
-      dietaryTags: ['vegetarian', 'vegan', 'gluten-free'],
-      delivery: true,
+      dietaryTags: [],
+      delivery: false,
       takeaway: true,
       dineIn: true,
     },
