@@ -46,7 +46,7 @@ test.describe('QuePlan smoke', () => {
   });
 
   test('public item page is available logged out', async ({ page }) => {
-    await page.goto('/p/rincon-del-pique');
+    await page.goto('/p/paprika');
     await expect(
       page.getByRole('heading', { name: 'Paprika', level: 1 }),
     ).toBeVisible();
