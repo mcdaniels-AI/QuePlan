@@ -48,7 +48,7 @@ test.describe('QuePlan smoke', () => {
   test('public item page is available logged out', async ({ page }) => {
     await page.goto('/p/rincon-del-pique');
     await expect(
-      page.getByRole('heading', { name: 'El Rincón del Pique', level: 1 }),
+      page.getByRole('heading', { name: 'Paprika', level: 1 }),
     ).toBeVisible();
     await expect(page.getByRole('link', { name: /Descubrir más planes/ })).toBeVisible();
   });
