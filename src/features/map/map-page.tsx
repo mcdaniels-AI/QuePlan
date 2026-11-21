@@ -18,14 +18,14 @@ import { useFilters } from '@/hooks/use-filters';
 import { useLocation } from '@/hooks/use-location';
 import { useDetail } from '@/features/item-detail/detail-context';
 import { useLocale } from '@/features/i18n/use-locale';
-import { MAP_CITY_ZOOM, getMapProvider } from '@/lib/map';
+import { MAP_CITY_ZOOM } from '@/lib/map';
 import { escapeHtml, getLocalized } from '@/lib/utils';
 import type { ItemType } from '@/types';
 
 const TYPE_COLORS: Record<ItemType, string> = {
-  food: '#f97316',
-  place: '#10b981',
-  event: '#8b5cf6',
+  food: '#fb923c',
+  place: '#38bdf8',
+  event: '#f97316',
 };
 
 const TYPE_GLYPHS: Record<ItemType, string> = {
@@ -74,10 +74,10 @@ export function MapPage() {
         zoomControl: true,
         attributionControl: true,
       });
-      const provider = getMapProvider('osm');
-      L.tileLayer(provider.tileUrl, {
-        attribution: provider.attribution,
-        maxZoom: 19,
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+        maxZoom: 20,
         detectRetina: true,
       }).addTo(map);
       const cluster = L.markerClusterGroup({
@@ -111,13 +111,19 @@ export function MapPage() {
 
     for (const item of items) {
       const name = getLocalized(item.name, locale);
+      const isEvent = item.type === 'event';
+      const isVolunteer = item.isVolunteer;
+      const glyph = isVolunteer ? '🤝' : TYPE_GLYPHS[item.type];
+      const glow = isEvent
+        ? 'box-shadow:0 0 0 4px rgba(249,115,22,0.25), 0 0 18px rgba(249,115,22,0.75);'
+        : 'box-shadow:0 2px 8px rgb(0 0 0 / .45);';
       const marker = L.marker([item.lat, item.lng], {
         icon: L.divIcon({
           className: 'queplan-marker',
-          html: `<span style="display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:999px;background:${TYPE_COLORS[item.type]};color:white;font-size:16px;box-shadow:0 2px 8px rgb(0 0 0 / .35);border:2px solid white">${TYPE_GLYPHS[item.type]}</span>`,
-          iconSize: [34, 34],
-          iconAnchor: [17, 17],
-          popupAnchor: [0, -16],
+          html: `<span style="display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:999px;background:${TYPE_COLORS[item.type]};color:white;font-size:18px;border:2px solid rgba(255,255,255,0.9);${glow}">${glyph}</span>`,
+          iconSize: [38, 38],
+          iconAnchor: [19, 19],
+          popupAnchor: [0, -18],
         }),
         keyboard: true,
         title: name,
@@ -189,11 +195,11 @@ export function MapPage() {
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
         <span className="font-medium">{t('map.results', { count: items.length })}</span>
         <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-          <span className="size-2.5 rounded-full bg-orange-500" aria-hidden="true" />
+          <span className="size-2.5 rounded-full bg-orange-400" aria-hidden="true" />
           {t('types.food')}
-          <span className="ml-2 size-2.5 rounded-full bg-emerald-500" aria-hidden="true" />
+          <span className="ml-2 size-2.5 rounded-full bg-sky-400" aria-hidden="true" />
           {t('types.place')}
-          <span className="ml-2 size-2.5 rounded-full bg-violet-500" aria-hidden="true" />
+          <span className="ml-2 size-2.5 rounded-full bg-orange-500" aria-hidden="true" />
           {t('types.event')}
         </span>
       </div>
@@ -211,7 +217,7 @@ export function MapPage() {
         <div className="relative overflow-hidden rounded-card border shadow-soft">
           <div
             ref={containerRef}
-            className="h-[calc(100dvh-17rem)] min-h-[380px] w-full"
+            className="h-[calc(100dvh-17rem)] min-h-[380px] w-full bg-slate-950"
             role="application"
             aria-label={t('map.title')}
           />

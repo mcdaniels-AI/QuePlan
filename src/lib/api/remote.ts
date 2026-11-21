@@ -39,7 +39,7 @@ import type {
 } from './types';
 
 const ITEM_SELECT =
-  'id,type,city_id,slug,name,description,category_ids,tags,lat,lng,address,phone,whatsapp,website,instagram,facebook,tiktok,price_min,price_max,price_level,currency_code,is_free,opening_hours,status,is_featured,featured_until,source_name,source_url,verified_at,created_at,updated_at,rating,item_images(*),food_details(*),place_details(*),event_details(*)';
+  'id,type,city_id,slug,name,description,category_ids,tags,lat,lng,address,phone,whatsapp,website,instagram,facebook,tiktok,price_min,price_max,price_level,currency_code,is_free,opening_hours,status,is_featured,featured_until,is_volunteer,bombones_reward,source_name,source_url,verified_at,created_at,updated_at,rating,item_images(*),food_details(*),place_details(*),event_details(*)';
 
 interface DbImageRow {
   id: string;
@@ -110,6 +110,8 @@ interface DbItemRow {
   status: Item['status'];
   is_featured: boolean;
   featured_until: string | null;
+  is_volunteer: boolean | null;
+  bombones_reward: number | null;
   source_name: string | null;
   source_url: string | null;
   verified_at: string | null;
@@ -293,6 +295,8 @@ function mapDbItem(row: DbItemRow, categories: Category[]): Item | null {
     status: row.status,
     isFeatured: row.is_featured,
     featuredUntil: optional(row.featured_until),
+    isVolunteer: row.is_volunteer ?? false,
+    bombonesReward: optional(row.bombones_reward),
     sourceName: optional(row.source_name),
     sourceUrl: optional(row.source_url),
     verifiedAt: optional(row.verified_at),
@@ -414,6 +418,8 @@ function itemRowFromItem(item: Item) {
     status: item.status,
     is_featured: item.isFeatured,
     featured_until: item.featuredUntil ?? null,
+    is_volunteer: item.isVolunteer ?? false,
+    bombones_reward: item.bombonesReward ?? null,
     source_name: item.sourceName ?? null,
     source_url: item.sourceUrl ?? null,
     verified_at: item.verifiedAt ?? null,

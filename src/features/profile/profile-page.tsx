@@ -48,6 +48,7 @@ import { useClearActions } from '@/lib/api/hooks';
 import { track } from '@/lib/api';
 import { getConsent, setConsent, clearLocalData, type ConsentState } from '@/lib/session';
 import { isCloudMode } from '@/lib/api';
+import { getBombonesBalance } from '@/lib/bombones';
 import { emptyTastePreferences, type TastePreferences, type ThemePreference } from '@/types';
 import { cn, getLocalized } from '@/lib/utils';
 import pkg from '../../../package.json';
@@ -195,6 +196,25 @@ export function ProfilePage() {
               {t('common.retry')}
             </Button>
           )}
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <span aria-hidden="true">🍫</span>
+            {t('profile.bombonesTitle')}
+          </CardTitle>
+          <CardDescription>{t('profile.bombonesDescription')}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="flex items-center justify-between rounded-card border bg-muted/40 px-4 py-3">
+            <span className="text-sm font-medium">{t('profile.bombonesBalance')}</span>
+            <span className="text-2xl font-bold text-primary">{getBombonesBalance()}</span>
+          </div>
+          <p className="mt-2 text-xs text-muted-foreground">
+            {t('profile.bombonesHint')}
+          </p>
         </CardContent>
       </Card>
 

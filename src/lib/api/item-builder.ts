@@ -85,6 +85,8 @@ export function buildItemFromInput(input: ItemInput, options: BuildItemOptions):
     status: input.status,
     isFeatured: existing?.isFeatured ?? false,
     featuredUntil: existing?.featuredUntil ?? null,
+    isVolunteer: existing?.isVolunteer ?? false,
+    bombonesReward: existing?.bombonesReward,
     sourceName: input.sourceName ?? existing?.sourceName ?? 'manual',
     sourceUrl: input.sourceUrl ?? existing?.sourceUrl ?? null,
     verifiedAt: existing?.verifiedAt ?? now.toISOString(),

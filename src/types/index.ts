@@ -144,6 +144,8 @@ export const itemSchema = z.object({
   status: z.enum(itemStatuses).default('published'),
   isFeatured: z.boolean().default(false),
   featuredUntil: z.string().nullable().optional(),
+  isVolunteer: z.boolean().optional(),
+  bombonesReward: z.number().int().nonnegative().optional(),
   sourceName: z.string().nullable().optional(),
   sourceUrl: z.string().nullable().optional(),
   verifiedAt: z.string().nullable().optional(),

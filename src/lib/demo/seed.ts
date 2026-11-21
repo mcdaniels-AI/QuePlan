@@ -26,10 +26,6 @@ function daysFromNow(days: number, hour = 12, minute = 0): string {
   return date.toISOString();
 }
 
-function hoursFromNow(hours: number): string {
-  return new Date(NOW.getTime() + hours * 60 * 60 * 1000).toISOString();
-}
-
 function image(itemId: string, photoId: string, alt: string, sort: number): ItemImage {
   return {
     id: `${itemId}-img-${sort}`,
@@ -971,29 +967,31 @@ export const demoItems: Item[] = [
     type: 'event',
     cityId: 'city-cochabamba',
     citySlug: 'cochabamba',
-    slug: 'feria-de-la-saltena',
-    name: { es: 'Feria de la Salteña', en: 'Salteña Fair' },
+    slug: 'voluntariado-playa-turquesa',
+    name: { es: 'Voluntariado: Limpieza Playa Turquesa', en: 'Volunteer: Playa Turquesa cleanup' },
     description: {
-      es: 'Una tarde de salteñas de todos los barrios, música en vivo y talleres de masa. Entrada libre hasta las 18:00.',
-      en: 'An afternoon of salteñas from every neighbourhood, live music and dough workshops. Free entry until 18:00.',
+      es: 'Jornada comunitaria de limpieza y mantenimiento de la Playa Turquesa de Coña Coña. Incluye guantes, refrigerio y certificado de voluntariado. ¡Gana $bombones por participar!',
+      en: 'Community cleanup and maintenance day at Playa Turquesa in Coña Coña. Gloves, snacks and a volunteer certificate included. Earn $bombones for taking part!',
     },
-    categoryIds: catIds('gastronomy', 'free-events', 'culture'),
-    categories: [cat('gastronomy'), cat('free-events'), cat('culture')],
-    tags: ['salteñas', 'food', 'free', 'family'],
-    lat: -17.3935,
-    lng: -66.1564,
-    address: 'Plaza 14 de Septiembre, Cochabamba',
+    categoryIds: catIds('free-events', 'culture'),
+    categories: [cat('free-events'), cat('culture')],
+    tags: ['voluntariado', 'playa turquesa', 'comunidad', 'gratis'],
+    lat: -17.4005,
+    lng: -66.2805,
+    address: 'Playa Turquesa, Laguna Coña Coña, Distrito 4, Cochabamba',
     phone: '+591 4 411 0000',
     whatsapp: '+591 70011122',
-    instagram: '@feriadelasalttena',
+    instagram: '@playaturquesa',
     priceMin: 0,
     priceMax: 0,
     currencyCode: 'BOB',
     isFree: true,
     openingHours: null,
     status: 'published',
-    isFeatured: false,
-    featuredUntil: null,
+    isFeatured: true,
+    featuredUntil: daysFromNow(30),
+    isVolunteer: true,
+    bombonesReward: 120,
     sourceName: 'seed',
     sourceUrl: 'https://example.com/agenda/feria-saltena',
     verifiedAt: daysFromNow(-2),
@@ -1014,11 +1012,11 @@ export const demoItems: Item[] = [
       ),
     ],
     eventDetails: {
-      venueName: 'Plaza 14 de Septiembre',
-      startsAt: hoursFromNow(4),
-      endsAt: hoursFromNow(9),
+      venueName: 'Playa Turquesa, Laguna Coña Coña',
+      startsAt: daysFromNow(5, 8, 0),
+      endsAt: daysFromNow(5, 13, 0),
       isRecurring: false,
-      organizer: 'Alcaldía de Cochabamba',
+      organizer: 'Gobierno Autónomo Municipal de Cochabamba',
       ticketUrl: undefined,
     },
     rating: null,

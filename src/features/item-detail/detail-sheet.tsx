@@ -44,6 +44,7 @@ import {
   socialUrl,
   whatsappLink,
 } from '@/lib/utils';
+import { claimMission, hasClaimedMission } from '@/lib/bombones';
 import { weekdays, type Weekday } from '@/types';
 import { shareLink, itemShareUrl } from '@/lib/share';
 import { downloadIcs } from '@/lib/calendar';
@@ -97,6 +98,7 @@ function DetailBody({
   const setAction = useSetAction();
   const removeAction = useRemoveAction();
   const currentAction = actions[item.id]?.action;
+  const [missionClaimed, setMissionClaimed] = useState(() => hasClaimedMission(item.id));
 
   const name = getLocalized(item.name, locale);
   const description = getLocalized(item.description, locale);
@@ -164,6 +166,11 @@ function DetailBody({
               </Badge>
             )}
             {item.isFeatured && <Badge variant="glass">{t('detail.sponsored')}</Badge>}
+            {item.isVolunteer && (
+              <Badge variant="glass" className="bg-amber-500/80 text-white">
+                🤝 {t('detail.volunteerMission')}
+              </Badge>
+            )}
           </div>
           <button
             type="button"
@@ -246,6 +253,25 @@ function DetailBody({
               label={t('common.report')}
               onClick={onReport}
             />
+            {item.isVolunteer && (item.bombonesReward ?? 0) > 0 && (
+              <ActionTile
+                icon={<span aria-hidden="true">🍫</span>}
+                label={
+                  missionClaimed
+                    ? t('detail.missionClaimed')
+                    : t('detail.claimMission', { amount: item.bombonesReward })
+                }
+                active={missionClaimed}
+                onClick={() => {
+                  if (missionClaimed) return;
+                  const result = claimMission(item.id, item.bombonesReward ?? 0);
+                  if (result.claimed) {
+                    setMissionClaimed(true);
+                    toast.success(t('detail.missionReward', { amount: item.bombonesReward, balance: result.balance }));
+                  }
+                }}
+              />
+            )}
           </div>
 
           <section className="space-y-1.5">
