@@ -213,6 +213,9 @@ export function ProfilePage() {
             <span className="text-2xl font-bold text-primary">{getBombonesBalance()}</span>
           </div>
           <p className="mt-2 text-xs text-muted-foreground">{t('profile.bombonesHint')}</p>
+          <Button asChild variant="outline" className="mt-3 w-full">
+            <Link to="/missions">{t('missions.title')}</Link>
+          </Button>
         </CardContent>
       </Card>
 

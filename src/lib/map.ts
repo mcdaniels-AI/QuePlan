@@ -17,5 +17,5 @@ export function getMapProvider(name: MapProviderName = 'osm'): MapProvider {
   return mapProviders[name];
 }
 
-export const MAP_DEFAULT_ZOOM = 13;
-export const MAP_CITY_ZOOM = 12;
+export const MAP_DEFAULT_ZOOM = 14;
+export const MAP_CITY_ZOOM = 13;

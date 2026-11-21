@@ -76,7 +76,8 @@ export function MapPage() {
       }).addTo(map);
       const cluster = L.markerClusterGroup({
         showCoverageOnHover: false,
-        maxClusterRadius: 48,
+        maxClusterRadius: 40,
+        disableClusteringAtZoom: 13,
         spiderfyOnMaxZoom: true,
       });
       map.addLayer(cluster);
