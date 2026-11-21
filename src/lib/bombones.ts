@@ -56,7 +56,10 @@ export function hasClaimedMission(itemId: string): boolean {
   return readClaimed().has(itemId);
 }
 
-export function claimMission(itemId: string, reward: number): { claimed: boolean; balance: number } {
+export function claimMission(
+  itemId: string,
+  reward: number,
+): { claimed: boolean; balance: number } {
   if (typeof window === 'undefined') return { claimed: false, balance: 0 };
   const claimed = readClaimed();
   if (claimed.has(itemId)) return { claimed: false, balance: getBombonesBalance() };

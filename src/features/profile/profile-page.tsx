@@ -212,9 +212,7 @@ export function ProfilePage() {
             <span className="text-sm font-medium">{t('profile.bombonesBalance')}</span>
             <span className="text-2xl font-bold text-primary">{getBombonesBalance()}</span>
           </div>
-          <p className="mt-2 text-xs text-muted-foreground">
-            {t('profile.bombonesHint')}
-          </p>
+          <p className="mt-2 text-xs text-muted-foreground">{t('profile.bombonesHint')}</p>
         </CardContent>
       </Card>
 

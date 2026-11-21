@@ -267,7 +267,12 @@ function DetailBody({
                   const result = claimMission(item.id, item.bombonesReward ?? 0);
                   if (result.claimed) {
                     setMissionClaimed(true);
-                    toast.success(t('detail.missionReward', { amount: item.bombonesReward, balance: result.balance }));
+                    toast.success(
+                      t('detail.missionReward', {
+                        amount: item.bombonesReward,
+                        balance: result.balance,
+                      }),
+                    );
                   }
                 }}
               />

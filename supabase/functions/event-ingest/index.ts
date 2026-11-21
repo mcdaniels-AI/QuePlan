@@ -44,11 +44,36 @@ interface EventSourceRow {
 const FETCH_TIMEOUT_MS = 15_000;
 const MAX_HTML_BYTES = 2_000_000;
 
+function isPrivateHost(hostname: string): boolean {
+  const host = hostname.toLowerCase();
+  if (host === 'localhost' || host.endsWith('.local') || host.endsWith('.internal')) return true;
+  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) return true;
+  if (host.startsWith('[') || host.includes(':')) return true;
+  return false;
+}
+
+function validateSourceUrl(raw: string): URL {
+  let url: URL;
+  try {
+    url = new URL(raw);
+  } catch {
+    throw new HttpError('Invalid source URL', 422);
+  }
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') {
+    throw new HttpError('Source URL must use http or https', 422);
+  }
+  if (isPrivateHost(url.hostname)) {
+    throw new HttpError('Source URL points to a private host', 422);
+  }
+  return url;
+}
+
 async function fetchHtml(url: string): Promise<string> {
+  const target = validateSourceUrl(url);
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
   try {
-    const response = await fetch(url, {
+    const response = await fetch(target.toString(), {
       headers: {
         'User-Agent': 'QuePlanBot/1.0 (+https://queplan.app; hola@queplan.app)',
         Accept: 'text/html,application/xhtml+xml',
@@ -59,6 +84,10 @@ async function fetchHtml(url: string): Promise<string> {
     });
     if (!response.ok) {
       throw new HttpError(`Source responded ${response.status}`, 502);
+    }
+    const finalUrl = new URL(response.url);
+    if (isPrivateHost(finalUrl.hostname)) {
+      throw new HttpError('Source redirected to a private host', 403);
     }
     const contentType = response.headers.get('content-type') ?? '';
     if (!contentType.includes('html')) {

@@ -267,6 +267,7 @@ as $$
           'status', o.status,
           'isFeatured', o.is_featured,
           'featuredUntil', o.featured_until,
+          'isVolunteer', o.is_volunteer,
           'sourceName', o.source_name,
           'sourceUrl', o.source_url,
           'verifiedAt', o.verified_at,
