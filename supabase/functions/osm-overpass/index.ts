@@ -130,6 +130,7 @@ out center tags ${limit};`;
         headers: {
           'Content-Type': 'application/x-www-form-urlencoded',
           'User-Agent': 'QuePlan/1.0 (https://queplan.app; hola@queplan.app)',
+          Accept: '*/*',
         },
         body: new URLSearchParams({ data: query }).toString(),
       });
