@@ -22,12 +22,6 @@ import { MAP_CITY_ZOOM } from '@/lib/map';
 import { escapeHtml, getLocalized } from '@/lib/utils';
 import type { ItemType } from '@/types';
 
-const TYPE_COLORS: Record<ItemType, string> = {
-  food: '#fb923c',
-  place: '#38bdf8',
-  event: '#f97316',
-};
-
 const TYPE_GLYPHS: Record<ItemType, string> = {
   food: '🍽️',
   place: '📍',
@@ -114,13 +108,21 @@ export function MapPage() {
       const isEvent = item.type === 'event';
       const isVolunteer = item.isVolunteer;
       const glyph = isVolunteer ? '🤝' : TYPE_GLYPHS[item.type];
+      const color =
+        item.type === 'food'
+          ? '#ef4444'
+          : item.type === 'event'
+            ? '#f97316'
+            : item.isFree
+              ? '#22c55e'
+              : '#3b82f6';
       const glow = isEvent
         ? 'box-shadow:0 0 0 4px rgba(249,115,22,0.25), 0 0 18px rgba(249,115,22,0.75);'
         : 'box-shadow:0 2px 8px rgb(0 0 0 / .45);';
       const marker = L.marker([item.lat, item.lng], {
         icon: L.divIcon({
           className: 'queplan-marker',
-          html: `<span style="display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:999px;background:${TYPE_COLORS[item.type]};color:white;font-size:18px;border:2px solid rgba(255,255,255,0.9);${glow}">${glyph}</span>`,
+          html: `<span style="display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:999px;background:${color};color:white;font-size:18px;border:2px solid rgba(255,255,255,0.9);${glow}">${glyph}</span>`,
           iconSize: [38, 38],
           iconAnchor: [19, 19],
           popupAnchor: [0, -18],
@@ -132,7 +134,7 @@ export function MapPage() {
 
       marker.bindPopup(
         `<div style="padding:12px;font-family:inherit">
-          <p style="margin:0 0 2px;font-size:11px;font-weight:700;text-transform:uppercase;color:${TYPE_COLORS[item.type]}">${t(`types.${item.type}`)}</p>
+          <p style="margin:0 0 2px;font-size:11px;font-weight:700;text-transform:uppercase;color:${color}">${t(`types.${item.type}`)}</p>
           <p style="margin:0 0 4px;font-size:14px;font-weight:700;color:inherit">${escapeHtml(name)}</p>
           ${
             item.address
@@ -195,10 +197,10 @@ export function MapPage() {
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
         <span className="font-medium">{t('map.results', { count: items.length })}</span>
         <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-          <span className="size-2.5 rounded-full bg-orange-400" aria-hidden="true" />
+          <span className="size-2.5 rounded-full bg-red-500" aria-hidden="true" />
           {t('types.food')}
-          <span className="ml-2 size-2.5 rounded-full bg-sky-400" aria-hidden="true" />
-          {t('types.place')}
+          <span className="ml-2 size-2.5 rounded-full bg-green-500" aria-hidden="true" />
+          {t('types.place')} (gratis)
           <span className="ml-2 size-2.5 rounded-full bg-orange-500" aria-hidden="true" />
           {t('types.event')}
         </span>
