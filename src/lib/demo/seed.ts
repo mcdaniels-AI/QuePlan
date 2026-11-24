@@ -258,7 +258,7 @@ const cat = (slug: string): Category => {
 
 const catIds = (...slugs: string[]): string[] => slugs.map((slug) => cat(slug).id);
 
-export const demoItems: Item[] = [
+const rawDemoItems: Item[] = [
   /* ── FOOD ─────────────────────────────────────────────────────────────── */
   {
     id: '11111111-1111-4111-8111-111111111101',
@@ -3824,6 +3824,28 @@ export const demoItems: Item[] = [
     rating: 4.1,
   },
 ];
+
+/* Placeholder contact details and URLs from the first prototype must never be
+ * shown as if they were real. Drop them instead of presenting invented phone
+ * numbers to users. */
+const DEMO_PHONE_PATTERNS = [/^\+591 4 400 00\d{2}$/, /^\+591 700000\d{2}$/];
+const DEMO_URLS = new Set([
+  'https://maps.google.com/?cid=demo',
+  'https://www.openstreetmap.org/node/123456789',
+]);
+
+function isPlaceholderContact(value: string | undefined): boolean {
+  if (!value) return false;
+  return DEMO_PHONE_PATTERNS.some((pattern) => pattern.test(value.trim()));
+}
+
+export const demoItems: Item[] = rawDemoItems.map((item) => {
+  const next: Item = { ...item };
+  if (isPlaceholderContact(next.phone)) delete next.phone;
+  if (isPlaceholderContact(next.whatsapp)) delete next.whatsapp;
+  if (next.sourceUrl && DEMO_URLS.has(next.sourceUrl)) delete next.sourceUrl;
+  return next;
+});
 
 export const demoCandidates: IngestionCandidate[] = [
   {

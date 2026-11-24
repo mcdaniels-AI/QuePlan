@@ -1,9 +1,7 @@
-import { lazy, Suspense, useState } from 'react';
+import { Suspense, useState } from 'react';
 import { env } from '@/lib/env';
 import { Skeleton } from '@/components/ui/skeleton';
-
-const GoogleMap = lazy(() => import('./google-map').then((m) => ({ default: m.GoogleMap })));
-const LeafletMap = lazy(() => import('./leaflet-map').then((m) => ({ default: m.LeafletMap })));
+import { MapExplorer } from './map-explorer';
 
 function MapFallback() {
   return (
@@ -17,21 +15,20 @@ function MapFallback() {
   );
 }
 
-/** Chooses Google Maps when configured and healthy, otherwise the Leaflet fallback. */
 export function MapPage() {
-  const [useGoogle, setUseGoogle] = useState(env.isGoogleMapsConfigured);
-
-  if (useGoogle) {
-    return (
-      <Suspense fallback={<MapFallback />}>
-        <GoogleMap onError={() => setUseGoogle(false)} />
-      </Suspense>
-    );
-  }
+  const [provider, setProvider] = useState<'google' | 'leaflet'>(
+    env.isGoogleMapsConfigured ? 'google' : 'leaflet',
+  );
+  const [centerSignal, setCenterSignal] = useState(0);
 
   return (
     <Suspense fallback={<MapFallback />}>
-      <LeafletMap />
+      <MapExplorer
+        provider={provider}
+        onProviderError={() => setProvider('leaflet')}
+        centerSignal={centerSignal}
+        onCenterSignal={() => setCenterSignal((value) => value + 1)}
+      />
     </Suspense>
   );
 }

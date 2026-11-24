@@ -379,7 +379,18 @@
     "directions": "Cómo llegar",
     "free": "Gratis",
     "fallback": "Mapa alternativo",
-    "providerGoogle": "Google Maps"
+    "providerGoogle": "Google Maps",
+    "searchPlaceholder": "Buscar por nombre, barrio o categoría…",
+    "filterAll": "Todo",
+    "filterFood": "Comida",
+    "filterPlaces": "Lugares",
+    "filterEvents": "Eventos",
+    "filterVolunteer": "Voluntariado",
+    "resultsFiltered": "{{shown}} de {{total}} planes",
+    "searchEmptyTitle": "Sin coincidencias",
+    "searchEmptyBody": "Prueba con otro nombre o categoría.",
+    "clearSearch": "Limpiar búsqueda",
+    "listTitle": "Planes en el mapa"
   },
   "profile": {
     "title": "Perfil",

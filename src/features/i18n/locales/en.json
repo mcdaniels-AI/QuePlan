@@ -379,7 +379,18 @@
     "directions": "Directions",
     "free": "Free",
     "fallback": "Alternative map",
-    "providerGoogle": "Google Maps"
+    "providerGoogle": "Google Maps",
+    "searchPlaceholder": "Search by name, neighbourhood or category…",
+    "filterAll": "All",
+    "filterFood": "Food",
+    "filterPlaces": "Places",
+    "filterEvents": "Events",
+    "filterVolunteer": "Volunteering",
+    "resultsFiltered": "{{shown}} of {{total}} plans",
+    "searchEmptyTitle": "No matches",
+    "searchEmptyBody": "Try another name or category.",
+    "clearSearch": "Clear search",
+    "listTitle": "Plans on the map"
   },
   "profile": {
     "title": "Profile",

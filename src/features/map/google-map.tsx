@@ -1,37 +1,30 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useQuery } from '@tanstack/react-query';
-import { Crosshair } from 'lucide-react';
-import { Seo } from '@/components/common/seo';
-import { PageHeader } from '@/components/common/page-header';
-import { EmptyState } from '@/components/common/states';
-import { Button } from '@/components/ui/button';
-import { Skeleton } from '@/components/ui/skeleton';
-import { api } from '@/lib/api';
 import { env } from '@/lib/env';
-import { useCity } from '@/hooks/use-city';
-import { useFilters } from '@/hooks/use-filters';
-import { useLocation } from '@/hooks/use-location';
-import { useDetail } from '@/features/item-detail/detail-context';
-import { useLocale } from '@/features/i18n/use-locale';
-import { MAP_CITY_ZOOM } from '@/lib/map';
-import { escapeHtml, formatDateTime, formatPriceRange, getLocalized } from '@/lib/utils';
 import { loadGoogleMaps, setGoogleMapsAuthFailureHandler } from '@/lib/google-maps';
 import {
   markerDataUrl,
   markerKind,
-  MARKER_STYLES,
-  MARKER_LEGEND,
-  MARKER_WIDTH,
   MARKER_HEIGHT,
+  MARKER_STYLES,
+  MARKER_WIDTH,
 } from '@/lib/map-markers';
-import type { ItemType } from '@/types';
+import { escapeHtml, formatDateTime, formatPriceRange, getLocalized } from '@/lib/utils';
+import { MAP_CITY_ZOOM } from '@/lib/map';
+import type { Coordinates } from '@/hooks/use-location';
+import type { City, Item, ItemType, Locale } from '@/types';
 import type { MarkerClusterer } from '@googlemaps/markerclusterer';
 
-interface GoogleMapProps {
-  /** When true, the parent has decided to fall back to Leaflet. */
-  disabled?: boolean;
-  onError?: () => void;
+interface GoogleMapCanvasProps {
+  city: City | null;
+  items: Item[];
+  coords: Coordinates | null;
+  locale: Locale;
+  openDetail: (item: Item) => void;
+  onError: () => void;
+  /** Increment to re-centre on the city. */
+  centerSignal: number;
+  className?: string;
 }
 
 const TYPE_LABEL_KEY: Record<ItemType, string> = {
@@ -60,13 +53,18 @@ const DARK_STYLES: google.maps.MapTypeStyle[] = [
   { featureType: 'water', elementType: 'labels.text.fill', stylers: [{ color: '#64748b' }] },
 ];
 
-export function GoogleMap({ onError }: GoogleMapProps = {}) {
+/** Google Maps canvas: map instance, clustered typed markers and mini-cards. */
+export function GoogleMapCanvas({
+  city,
+  items,
+  coords,
+  locale,
+  openDetail,
+  onError,
+  centerSignal,
+  className,
+}: GoogleMapCanvasProps) {
   const { t } = useTranslation();
-  const locale = useLocale();
-  const { city } = useCity();
-  const { filters } = useFilters();
-  const { coords, requestLocation, status } = useLocation();
-  const { openDetail } = useDetail();
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<google.maps.Map | null>(null);
   const clustererRef = useRef<MarkerClusterer | null>(null);
@@ -74,42 +72,18 @@ export function GoogleMap({ onError }: GoogleMapProps = {}) {
   const infoWindowRef = useRef<google.maps.InfoWindow | null>(null);
   const userMarkerRef = useRef<google.maps.Marker | null>(null);
   const [mapReady, setMapReady] = useState(false);
-  const [mapError, setMapError] = useState(false);
 
-  const query = useQuery({
-    queryKey: [
-      'map',
-      city?.id ?? 'none',
-      filters,
-      coords?.lat ?? null,
-      coords?.lng ?? null,
-      'google',
-    ],
-    queryFn: () =>
-      api.getMapItems({
-        cityId: city?.id ?? '',
-        citySlug: city?.slug ?? '',
-        filters,
-        lat: coords?.lat ?? null,
-        lng: coords?.lng ?? null,
-      }),
-    enabled: Boolean(city) && filters.types.length > 0,
-    staleTime: 60_000,
-  });
-
-  const items = useMemo(() => query.data ?? [], [query.data]);
-
-  // Load Google Maps + create the map once per city.
+  // Create the map once per city.
   useEffect(() => {
-    if (!containerRef.current || !city || !env.isGoogleMapsConfigured) return;
+    if (!containerRef.current || !city) return;
+    if (!env.isGoogleMapsConfigured) {
+      onError();
+      return;
+    }
     let cancelled = false;
-    setMapError(false);
-    setMapReady(false);
 
     const cleanupAuth = setGoogleMapsAuthFailureHandler(() => {
-      if (cancelled) return;
-      setMapError(true);
-      onError?.();
+      if (!cancelled) onError();
     });
 
     loadGoogleMaps(env.googleMapsApiKey)
@@ -127,65 +101,54 @@ export function GoogleMap({ onError }: GoogleMapProps = {}) {
             styles: DARK_STYLES,
           });
           mapRef.current = map;
-          infoWindowRef.current = new google.maps.InfoWindow({ maxWidth: 260 });
+          infoWindowRef.current = new google.maps.InfoWindow({ maxWidth: 280 });
 
-          // Import clusterer dynamically to keep the main bundle lean.
-          import('@googlemaps/markerclusterer')
+          void import('@googlemaps/markerclusterer')
             .then(({ MarkerClusterer }) => {
               if (cancelled || !mapRef.current) return;
-              const clusterer = new MarkerClusterer({
+              clustererRef.current = new MarkerClusterer({
                 map,
                 markers: [],
                 algorithmOptions: { maxZoom: 12 },
               });
-              clustererRef.current = clusterer;
               setMapReady(true);
             })
-            .catch((error) => {
+            .catch((error: unknown) => {
               console.warn('[QuePlan] MarkerClusterer failed to load', error);
               if (!cancelled) setMapReady(true);
             });
         } catch (error) {
           console.warn('[QuePlan] Google Map failed to initialise', error);
-          if (!cancelled) {
-            setMapError(true);
-            onError?.();
-          }
+          if (!cancelled) onError();
         }
       })
-      .catch((error) => {
+      .catch((error: unknown) => {
         console.warn('[QuePlan] Google Maps failed to load', error);
-        if (!cancelled) {
-          setMapError(true);
-          onError?.();
-        }
+        if (!cancelled) onError();
       });
 
     return () => {
       cancelled = true;
       cleanupAuth();
-      // Remove markers.
-      markersRef.current.forEach((m) => m.setMap(null));
+      markersRef.current.forEach((marker) => marker.setMap(null));
       markersRef.current = [];
       clustererRef.current?.clearMarkers();
       clustererRef.current = null;
-      if (mapRef.current) {
-        // Google Maps has no explicit destroy; clear reference.
-        mapRef.current = null;
-      }
+      userMarkerRef.current?.setMap(null);
+      userMarkerRef.current = null;
+      mapRef.current = null;
       setMapReady(false);
     };
   }, [city, onError]);
 
-  // Sync markers whenever items or readiness change.
+  // Sync markers whenever the filtered result set changes.
   useEffect(() => {
     const map = mapRef.current;
     const clusterer = clustererRef.current;
     if (!map || !clusterer || !mapReady) return;
 
-    // Clear previous markers.
     clusterer.clearMarkers();
-    markersRef.current.forEach((m) => m.setMap(null));
+    markersRef.current.forEach((marker) => marker.setMap(null));
     markersRef.current = [];
 
     const bounds = new google.maps.LatLngBounds();
@@ -195,12 +158,11 @@ export function GoogleMap({ onError }: GoogleMapProps = {}) {
       const kind = markerKind(item);
       const style = MARKER_STYLES[kind];
       const name = getLocalized(item.name, locale);
-      const iconUrl = markerDataUrl(kind);
       const marker = new google.maps.Marker({
         position: { lat: item.lat, lng: item.lng },
         title: name,
         icon: {
-          url: iconUrl,
+          url: markerDataUrl(kind),
           scaledSize: new google.maps.Size(MARKER_WIDTH, MARKER_HEIGHT),
           anchor: new google.maps.Point(MARKER_WIDTH / 2, MARKER_HEIGHT),
         },
@@ -222,23 +184,45 @@ export function GoogleMap({ onError }: GoogleMapProps = {}) {
               )
             : escapeHtml(formatPriceRange(item, locale));
         const rewardLine = item.isVolunteer
-          ? `<p style="margin:4px 0 8px;font-size:12px;font-weight:700;color:${style.color}">${t('map.volunteerReward', { count: item.bombonesReward ?? 0 })}</p>`
+          ? `<p style="margin:4px 0 8px;font-size:12px;font-weight:700;color:${style.color}">${escapeHtml(
+              t('map.volunteerReward', { count: item.bombonesReward ?? 0 }),
+            )}</p>`
           : '';
-        const html = `
-          <div style="padding:10px 12px;font-family:inherit;min-width:180px">
-            <p style="margin:0 0 2px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:${style.color}">${escapeHtml(t(TYPE_LABEL_KEY[item.type]))}${item.isVolunteer ? ' · ' + escapeHtml(t('types.volunteer')) : ''}</p>
-            <p style="margin:0 0 4px;font-size:14px;font-weight:700;color:#0f172a">${escapeHtml(name)}</p>
-            ${item.address ? `<p style="margin:0 0 8px;font-size:12px;color:#475569">${escapeHtml(item.address)}</p>` : ''}
-            ${!item.isVolunteer && priceLine ? `<p style="margin:0 0 8px;font-size:12px;font-weight:600;color:#0f172a">${priceLine}</p>` : ''}
+        info.setContent(`
+          <div style="padding:10px 12px;font-family:inherit;min-width:190px">
+            <p style="margin:0 0 2px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:${style.color}">${escapeHtml(
+              t(TYPE_LABEL_KEY[item.type]),
+            )}${item.isVolunteer ? ' · ' + escapeHtml(t('types.volunteer')) : ''}</p>
+            <p style="margin:0 0 4px;font-size:14px;font-weight:700;color:#0f172a">${escapeHtml(
+              name,
+            )}</p>
+            ${
+              item.address
+                ? `<p style="margin:0 0 8px;font-size:12px;color:#475569">${escapeHtml(
+                    item.address,
+                  )}</p>`
+                : ''
+            }
+            ${
+              !item.isVolunteer && priceLine
+                ? `<p style="margin:0 0 8px;font-size:12px;font-weight:600;color:#0f172a">${priceLine}</p>`
+                : ''
+            }
             ${rewardLine}
             <div style="display:flex;gap:6px">
-              <button type="button" data-detail="${escapeHtml(item.id)}" style="flex:1;border:0;border-radius:8px;background:#ff6b4a;color:white;padding:7px 10px;font-size:12px;font-weight:700;cursor:pointer">${escapeHtml(t('map.viewDetail'))}</button>
-              <a href="https://www.google.com/maps/dir/?api=1&destination=${item.lat},${item.lng}" target="_blank" rel="noopener" style="border:0;border-radius:8px;background:#e2e8f0;color:#0f172a;padding:7px 10px;font-size:12px;font-weight:700;text-decoration:none">${escapeHtml(t('map.directions'))}</a>
+              <button type="button" data-detail="${escapeHtml(
+                item.id,
+              )}" style="flex:1;border:0;border-radius:8px;background:#ff6b4a;color:white;padding:7px 10px;font-size:12px;font-weight:700;cursor:pointer">${escapeHtml(
+                t('map.viewDetail'),
+              )}</button>
+              <a href="https://www.google.com/maps/dir/?api=1&destination=${item.lat},${
+                item.lng
+              }" target="_blank" rel="noopener" style="border:0;border-radius:8px;background:#e2e8f0;color:#0f172a;padding:7px 10px;font-size:12px;font-weight:700;text-decoration:none">${escapeHtml(
+                t('map.directions'),
+              )}</a>
             </div>
-          </div>`;
-        info.setContent(html);
+          </div>`);
         info.open(map, marker);
-        // Attach detail handler after open.
         google.maps.event.addListenerOnce(info, 'domready', () => {
           const button = document.querySelector<HTMLButtonElement>(
             `[data-detail="${CSS.escape(item.id)}"]`,
@@ -256,14 +240,12 @@ export function GoogleMap({ onError }: GoogleMapProps = {}) {
       hasBounds = true;
     }
 
-    if (hasBounds && items.length > 0) {
+    if (hasBounds) {
       map.fitBounds(bounds, { top: 60, right: 40, bottom: 60, left: 40 });
-      const listener = google.maps.event.addListenerOnce(map, 'idle', () => {
-        const z = map.getZoom();
-        if (z != null && z > 14) map.setZoom(14);
+      google.maps.event.addListenerOnce(map, 'idle', () => {
+        const zoom = map.getZoom();
+        if (zoom != null && zoom > 14) map.setZoom(14);
       });
-      // ensure cleanup not needed; listener auto-removes
-      void listener;
     }
   }, [city?.timezone, items, locale, mapReady, openDetail, t]);
 
@@ -271,12 +253,10 @@ export function GoogleMap({ onError }: GoogleMapProps = {}) {
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapReady) return;
-    if (userMarkerRef.current) {
-      userMarkerRef.current.setMap(null);
-      userMarkerRef.current = null;
-    }
+    userMarkerRef.current?.setMap(null);
+    userMarkerRef.current = null;
     if (!coords) return;
-    const marker = new google.maps.Marker({
+    userMarkerRef.current = new google.maps.Marker({
       position: { lat: coords.lat, lng: coords.lng },
       map,
       title: t('map.yourLocation'),
@@ -290,10 +270,9 @@ export function GoogleMap({ onError }: GoogleMapProps = {}) {
       },
       zIndex: 999,
     });
-    userMarkerRef.current = marker;
   }, [coords, mapReady, t]);
 
-  // Center on city when city changes (handled by map init). Also respond to coords.
+  // Pan to the user when coordinates become available.
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !coords || !mapReady) return;
@@ -301,99 +280,15 @@ export function GoogleMap({ onError }: GoogleMapProps = {}) {
     if ((map.getZoom() ?? 0) < 13) map.setZoom(14);
   }, [coords, mapReady]);
 
-  const centerCity = () => {
+  // Re-centre on the city when the user presses the button.
+  useEffect(() => {
     const map = mapRef.current;
-    if (map && city) {
-      map.panTo({ lat: city.lat, lng: city.lng });
-      map.setZoom(MAP_CITY_ZOOM);
-    }
-  };
-
-  if (mapError) {
-    return null; // parent shows fallback/error
-  }
+    if (!map || !city || !mapReady || centerSignal === 0) return;
+    map.panTo({ lat: city.lat, lng: city.lng });
+    map.setZoom(MAP_CITY_ZOOM);
+  }, [centerSignal, city, mapReady]);
 
   return (
-    <div className="space-y-4">
-      <Seo title={t('seo.mapTitle')} description={t('seo.mapDescription')} path="/map" />
-      <PageHeader
-        title={t('map.title')}
-        subtitle={t('map.subtitle')}
-        action={
-          <div className="flex flex-wrap gap-2">
-            <Button variant="outline" size="sm" onClick={centerCity}>
-              <Crosshair className="size-4" aria-hidden="true" />
-              {t('map.centerCity')}
-            </Button>
-            <Button
-              size="sm"
-              variant={coords ? 'secondary' : 'default'}
-              onClick={() => void requestLocation()}
-              disabled={status === 'requesting'}
-            >
-              {status === 'requesting' ? t('location.requesting') : t('map.useLocation')}
-            </Button>
-          </div>
-        }
-      />
-
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-        <span className="font-medium">{t('map.results', { count: items.length })}</span>
-        <span className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
-          {MARKER_LEGEND.map((kind) => (
-            <span key={kind} className="inline-flex items-center gap-1.5">
-              <span
-                className="size-2.5 rounded-full"
-                style={{ backgroundColor: MARKER_STYLES[kind].color }}
-                aria-hidden="true"
-              />
-              {t(MARKER_STYLES[kind].legendKey)}
-            </span>
-          ))}
-        </span>
-      </div>
-
-      <div className="relative overflow-hidden rounded-card border shadow-soft">
-        <div
-          ref={containerRef}
-          className="h-[calc(100dvh-17rem)] min-h-[380px] w-full bg-slate-950"
-          role="application"
-          aria-label={t('map.title')}
-        />
-        {!mapReady && !mapError && (
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-background/60 backdrop-blur-sm">
-            <div className="w-64 space-y-2 rounded-card border bg-card p-4 shadow-card">
-              <Skeleton className="h-4 w-2/3" />
-              <Skeleton className="h-3 w-full" />
-              <Skeleton className="h-3 w-1/2" />
-              <p className="text-xs text-muted-foreground">{t('map.loading')}</p>
-            </div>
-          </div>
-        )}
-        {query.isLoading && mapReady && (
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-background/30 backdrop-blur-sm">
-            <div className="w-64 space-y-2 rounded-card border bg-card p-4 shadow-card">
-              <Skeleton className="h-3 w-full" />
-              <p className="text-xs text-muted-foreground">{t('map.loading')}</p>
-            </div>
-          </div>
-        )}
-        {!query.isLoading && items.length === 0 && mapReady && (
-          <div className="pointer-events-none absolute inset-x-4 bottom-4">
-            <EmptyState
-              className="bg-card/95 backdrop-blur"
-              icon={<Crosshair className="size-6" aria-hidden="true" />}
-              title={t('map.noResultsTitle')}
-              description={t('map.noResultsBody')}
-            />
-          </div>
-        )}
-        <p className="pointer-events-none absolute left-3 top-3 rounded-full bg-background/90 px-3 py-1 text-xs font-medium shadow-soft backdrop-blur">
-          {t('map.legend')}
-        </p>
-      </div>
-
-      {!coords && <p className="text-xs text-muted-foreground">{t('map.locationHint')}</p>}
-    </div>
+    <div ref={containerRef} className={className} role="application" aria-label={t('map.title')} />
   );
 }
