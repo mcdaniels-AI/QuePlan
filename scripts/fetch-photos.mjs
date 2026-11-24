@@ -101,12 +101,17 @@ for (const target of targets) {
         address: place.formattedAddress,
         rating: place.rating,
       };
-      console.log(`OK ${target.slug}-${i + 1} (${Math.round(size / 1024)} KB) — ${place.displayName?.text}`);
+      console.log(
+        `OK ${target.slug}-${i + 1} (${Math.round(size / 1024)} KB) — ${place.displayName?.text}`,
+      );
     }
   } catch (error) {
     console.log(`FAIL ${target.slug}: ${error.message}`);
   }
 }
 
-await writeFile(path.join(process.cwd(), 'scripts', 'photos-report.json'), JSON.stringify(report, null, 2));
+await writeFile(
+  path.join(process.cwd(), 'scripts', 'photos-report.json'),
+  JSON.stringify(report, null, 2),
+);
 console.log(`\nDone. ${Object.keys(report).length} photos.`);

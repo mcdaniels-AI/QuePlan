@@ -17,7 +17,10 @@ const password = await ask('Admin password: ');
 rl.close();
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-const { data: auth, error: authError } = await supabase.auth.signInWithPassword({ email, password });
+const { data: auth, error: authError } = await supabase.auth.signInWithPassword({
+  email,
+  password,
+});
 if (authError || !auth.user) {
   console.error('Login failed:', authError?.message);
   process.exit(1);
@@ -39,15 +42,28 @@ console.log(`Found ${candidates.length} pending candidates.`);
 const { data: categories } = await supabase.from('categories').select('*');
 const { data: cities } = await supabase.from('cities').select('*').eq('is_active', true);
 const city = cities?.[0];
-if (!city) { console.error('No active city found.'); process.exit(1); }
+if (!city) {
+  console.error('No active city found.');
+  process.exit(1);
+}
 
 function candidateToItemInput(candidate, categories, fallback) {
   const matching = categories.filter(
-    (c) => c.type === candidate.data.type && (!candidate.data.categorySlug || c.slug === candidate.data.categorySlug),
+    (c) =>
+      c.type === candidate.data.type &&
+      (!candidate.data.categorySlug || c.slug === candidate.data.categorySlug),
   );
-  const categoryIds = matching.length > 0 ? [matching[0].id] : categories.filter((c) => c.type === candidate.data.type).slice(0, 1).map((c) => c.id);
+  const categoryIds =
+    matching.length > 0
+      ? [matching[0].id]
+      : categories
+          .filter((c) => c.type === candidate.data.type)
+          .slice(0, 1)
+          .map((c) => c.id);
   const priceMatch = candidate.data.priceText?.match(/Bs[.\s]*(\d+)/i);
-  const isFree = Boolean(candidate.data.priceText && /(libre|gratis|free)/i.test(candidate.data.priceText));
+  const isFree = Boolean(
+    candidate.data.priceText && /(libre|gratis|free)/i.test(candidate.data.priceText),
+  );
   return {
     type: candidate.data.type,
     nameEs: candidate.data.name,
@@ -64,7 +80,9 @@ function candidateToItemInput(candidate, categories, fallback) {
     status: 'published',
     sourceName: candidate.source,
     sourceUrl: candidate.data.sourceUrl,
-    images: candidate.data.imageUrl ? [{ url: candidate.data.imageUrl, alt: candidate.data.name, attribution: candidate.source }] : [],
+    images: candidate.data.imageUrl
+      ? [{ url: candidate.data.imageUrl, alt: candidate.data.name, attribution: candidate.source }]
+      : [],
     startsAt: candidate.data.startsAt,
     endsAt: candidate.data.endsAt,
     venueName: candidate.data.address,
@@ -91,9 +109,16 @@ for (const row of candidates) {
   const itemRow = {
     type: input.type,
     city_id: city.id,
-    slug: input.slug?.trim() ? input.slug : input.nameEs.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+    slug: input.slug?.trim()
+      ? input.slug
+      : input.nameEs
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-|-$/g, ''),
     name: input.nameEn?.trim() ? { es: input.nameEs, en: input.nameEn } : { es: input.nameEs },
-    description: input.descriptionEn?.trim() ? { es: input.descriptionEs, en: input.descriptionEn } : { es: input.descriptionEs },
+    description: input.descriptionEn?.trim()
+      ? { es: input.descriptionEs, en: input.descriptionEn }
+      : { es: input.descriptionEs },
     category_ids: input.categoryIds,
     tags: [],
     lat: input.lat,
@@ -119,7 +144,11 @@ for (const row of candidates) {
     rating: null,
   };
 
-  const { data: insertedItem, error: itemError } = await supabase.from('items').insert(itemRow).select('id').single();
+  const { data: insertedItem, error: itemError } = await supabase
+    .from('items')
+    .insert(itemRow)
+    .select('id')
+    .single();
   if (itemError) {
     console.error(`Failed to insert item for ${candidate.data.name}:`, itemError.message);
     continue;

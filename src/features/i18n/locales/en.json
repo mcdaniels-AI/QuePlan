@@ -99,7 +99,8 @@
   "types": {
     "food": "Food",
     "place": "Place",
-    "event": "Event"
+    "event": "Event",
+    "volunteer": "Volunteering"
   },
   "categories": {
     "meats": "Meats",
@@ -368,7 +369,17 @@
     "loading": "Loading map…",
     "legend": "Tap a marker to see the plan",
     "yourLocation": "Your location",
-    "error": "Could not load the map."
+    "error": "Could not load the map.",
+    "legendFood": "Food",
+    "legendFreePlace": "Free place",
+    "legendPaidPlace": "Paid place",
+    "legendEvent": "Event (mission)",
+    "legendVolunteer": "Volunteering (mission)",
+    "volunteerReward": "+{{count}} bombones",
+    "directions": "Directions",
+    "free": "Free",
+    "fallback": "Alternative map",
+    "providerGoogle": "Google Maps"
   },
   "profile": {
     "title": "Profile",

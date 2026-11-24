@@ -22,7 +22,27 @@ export function MissionsPage() {
 
   const { data: items = [] } = useQuery({
     queryKey: ['missions', city?.id],
-    queryFn: () => api.getMapItems({ cityId: city?.id ?? '', citySlug: city?.slug ?? '', filters: { types: ['event'], foodCategories: [], placeCategories: [], eventCategories: [], priceMin: 0, priceMax: 1000000, freeOnly: false, radiusKm: null, openNow: false, eventDate: 'any', customDateFrom: null, customDateTo: null }, lat: null, lng: null }),
+    queryFn: () =>
+      api.getMapItems({
+        cityId: city?.id ?? '',
+        citySlug: city?.slug ?? '',
+        filters: {
+          types: ['event'],
+          foodCategories: [],
+          placeCategories: [],
+          eventCategories: [],
+          priceMin: 0,
+          priceMax: 1000000,
+          freeOnly: false,
+          radiusKm: null,
+          openNow: false,
+          eventDate: 'any',
+          customDateFrom: null,
+          customDateTo: null,
+        },
+        lat: null,
+        lng: null,
+      }),
     enabled: Boolean(city),
   });
 
@@ -56,7 +76,15 @@ export function MissionsPage() {
   );
 }
 
-function MissionCard({ mission, locale, t }: { mission: Item; locale: 'es' | 'en'; t: (key: string, opts?: Record<string, unknown>) => string }) {
+function MissionCard({
+  mission,
+  locale,
+  t,
+}: {
+  mission: Item;
+  locale: 'es' | 'en';
+  t: (key: string, opts?: Record<string, unknown>) => string;
+}) {
   const claimed = hasClaimedMission(mission.id);
   const reward = mission.bombonesReward ?? 0;
 
@@ -72,20 +100,22 @@ function MissionCard({ mission, locale, t }: { mission: Item; locale: 'es' | 'en
       <CardContent className="space-y-3">
         <div className="flex items-center justify-between text-sm">
           <span className="text-muted-foreground">{t('missions.reward')}</span>
-          <Badge variant="secondary" className="bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">
+          <Badge
+            variant="secondary"
+            className="bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200"
+          >
             +{reward} $bombones
           </Badge>
         </div>
         {mission.eventDetails?.startsAt && (
           <p className="text-xs text-muted-foreground">
-            {t('missions.starts')}: {new Date(mission.eventDetails.startsAt).toLocaleString(locale === 'es' ? 'es-BO' : 'en-US')}
+            {t('missions.starts')}:{' '}
+            {new Date(mission.eventDetails.startsAt).toLocaleString(
+              locale === 'es' ? 'es-BO' : 'en-US',
+            )}
           </p>
         )}
-        {mission.address && (
-          <p className="text-xs text-muted-foreground">
-            📍 {mission.address}
-          </p>
-        )}
+        {mission.address && <p className="text-xs text-muted-foreground">📍 {mission.address}</p>}
         <Button
           className="w-full"
           disabled={claimed || reward <= 0}

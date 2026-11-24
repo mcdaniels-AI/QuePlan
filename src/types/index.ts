@@ -436,7 +436,7 @@ export const deckRequestSchema = z.object({
 });
 export type DeckRequest = z.infer<typeof deckRequestSchema>;
 
-export type MapProviderName = 'osm';
+export type MapProviderName = 'osm' | 'esri-dark' | 'google';
 
 export interface MapProvider {
   name: MapProviderName;

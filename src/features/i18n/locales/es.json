@@ -99,7 +99,8 @@
   "types": {
     "food": "Comida",
     "place": "Lugar",
-    "event": "Evento"
+    "event": "Evento",
+    "volunteer": "Voluntariado"
   },
   "categories": {
     "meats": "Carnes",
@@ -368,7 +369,17 @@
     "loading": "Cargando mapa…",
     "legend": "Toca un marcador para ver el plan",
     "yourLocation": "Tu ubicación",
-    "error": "Error al cargar el mapa."
+    "error": "Error al cargar el mapa.",
+    "legendFood": "Comida",
+    "legendFreePlace": "Lugar gratuito",
+    "legendPaidPlace": "Lugar de pago",
+    "legendEvent": "Evento (misión)",
+    "legendVolunteer": "Voluntariado (misión)",
+    "volunteerReward": "+{{count}} bombones",
+    "directions": "Cómo llegar",
+    "free": "Gratis",
+    "fallback": "Mapa alternativo",
+    "providerGoogle": "Google Maps"
   },
   "profile": {
     "title": "Perfil",

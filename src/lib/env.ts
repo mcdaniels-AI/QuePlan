@@ -1,10 +1,13 @@
 const rawUrl = import.meta.env.VITE_SUPABASE_URL?.trim() ?? '';
 const rawKey = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim() ?? '';
+const rawGoogleMapsKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY?.trim() ?? '';
 
 export const env = {
   supabaseUrl: rawUrl,
   supabaseAnonKey: rawKey,
   isSupabaseConfigured: rawUrl.length > 0 && rawKey.length > 0,
+  googleMapsApiKey: rawGoogleMapsKey,
+  isGoogleMapsConfigured: rawGoogleMapsKey.length > 0,
   supportEmail: import.meta.env.VITE_SUPPORT_EMAIL?.trim() || 'hola@queplan.app',
 } as const;
 

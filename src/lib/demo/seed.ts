@@ -534,12 +534,18 @@ export const demoItems: Item[] = [
       dishes: [
         {
           name: { es: 'Pollo a la Crema Amarilla', en: 'Chicken in Yellow Cream' },
-          description: { es: 'Pollo en salsa de crema amarilla con arroz.', en: 'Chicken in yellow cream sauce with rice.' },
+          description: {
+            es: 'Pollo en salsa de crema amarilla con arroz.',
+            en: 'Chicken in yellow cream sauce with rice.',
+          },
           price: 65,
         },
         {
           name: { es: 'Pique Macho', en: 'Pique Macho' },
-          description: { es: 'Carne, salchicha, papas, huevo y ají.', en: 'Beef, sausage, potatoes, egg and chilli.' },
+          description: {
+            es: 'Carne, salchicha, papas, huevo y ají.',
+            en: 'Beef, sausage, potatoes, egg and chilli.',
+          },
           price: 75,
         },
         { name: { es: 'Quinoa con vegetales', en: 'Quinoa with vegetables' }, price: 45 },
@@ -596,8 +602,18 @@ export const demoItems: Item[] = [
     createdAt: daysFromNow(-18),
     updatedAt: daysFromNow(-1),
     images: [
-      wikiImage('11111111-1111-4111-8111-111111111104', 'Disfruta un buen Pique Macho.jpg', 'Pique macho de Casa de Campo', 0),
-      wikiImage('11111111-1111-4111-8111-111111111104', 'Silpancho Cochabambino.jpg', 'Silpancho cochabambino', 1),
+      wikiImage(
+        '11111111-1111-4111-8111-111111111104',
+        'Disfruta un buen Pique Macho.jpg',
+        'Pique macho de Casa de Campo',
+        0,
+      ),
+      wikiImage(
+        '11111111-1111-4111-8111-111111111104',
+        'Silpancho Cochabambino.jpg',
+        'Silpancho cochabambino',
+        1,
+      ),
       image(
         '11111111-1111-4111-8111-111111111104',
         'photo-1517248135467-4c7edcad34c4',
@@ -1106,7 +1122,8 @@ export const demoItems: Item[] = [
     isFeatured: false,
     featuredUntil: null,
     sourceName: 'seed',
-    sourceUrl: 'https://www.lostiempos.com/doble-click/musica/20261112/segunda-edicion-del-festival-ecos-latinoamericanos-tiende-puente',
+    sourceUrl:
+      'https://www.lostiempos.com/doble-click/musica/20261112/segunda-edicion-del-festival-ecos-latinoamericanos-tiende-puente',
     verifiedAt: daysFromNow(-1),
     createdAt: daysFromNow(-7),
     updatedAt: daysFromNow(-1),
@@ -1130,7 +1147,8 @@ export const demoItems: Item[] = [
       endsAt: daysFromNow(0, 22, 30),
       isRecurring: false,
       organizer: 'Fundación Cultural Achá',
-      ticketUrl: 'https://www.lostiempos.com/doble-click/musica/20261112/segunda-edicion-del-festival-ecos-latinoamericanos-tiende-puente',
+      ticketUrl:
+        'https://www.lostiempos.com/doble-click/musica/20261112/segunda-edicion-del-festival-ecos-latinoamericanos-tiende-puente',
     },
     rating: null,
   },
@@ -1263,7 +1281,7 @@ export const demoItems: Item[] = [
     categories: [cat('meats'), cat('traditional')],
     tags: ['parrilla', 'meats', 'traditional', 'family'],
     lat: -17.3905,
-    lng: -66.1540,
+    lng: -66.154,
     address: 'Av. América, Cochabamba',
     phone: '+591 4 425 0000',
     whatsapp: '+591 70000001',
@@ -1294,11 +1312,23 @@ export const demoItems: Item[] = [
     createdAt: daysFromNow(-30),
     updatedAt: daysFromNow(-5),
     images: [
-      wikiImage('11111111-1111-4111-8111-111111111105', 'Pique Macho Bolivia.jpg', 'Parrilla y pique macho', 0),
+      wikiImage(
+        '11111111-1111-4111-8111-111111111105',
+        'Pique Macho Bolivia.jpg',
+        'Parrilla y pique macho',
+        0,
+      ),
     ],
     foodDetails: {
       dishes: [
-        { name: { es: 'Parrillada para 2', en: 'Grill for two' }, description: { es: 'Res, cerdo, chorizo y guarniciones.', en: 'Beef, pork, chorizo and sides.' }, price: 150 },
+        {
+          name: { es: 'Parrillada para 2', en: 'Grill for two' },
+          description: {
+            es: 'Res, cerdo, chorizo y guarniciones.',
+            en: 'Beef, pork, chorizo and sides.',
+          },
+          price: 150,
+        },
         { name: { es: 'Pique macho', en: 'Pique macho' }, price: 70 },
         { name: { es: 'Silpancho', en: 'Silpancho' }, price: 45 },
       ],
@@ -1323,8 +1353,8 @@ export const demoItems: Item[] = [
     categoryIds: catIds('international', 'desserts'),
     categories: [cat('international'), cat('desserts')],
     tags: ['cafe', 'breakfast', 'silpancho', 'coffee'],
-    lat: -17.3850,
-    lng: -66.1600,
+    lat: -17.385,
+    lng: -66.16,
     address: 'Av. Pando 1143, Cochabamba',
     phone: '+591 4 440 2050',
     whatsapp: '+591 70000002',
@@ -1355,12 +1385,31 @@ export const demoItems: Item[] = [
     createdAt: daysFromNow(-20),
     updatedAt: daysFromNow(-3),
     images: [
-      wikiImage('11111111-1111-4111-8111-111111111106', 'Silpancho cochalo.jpg', 'Silpancho de DKFE', 0),
+      wikiImage(
+        '11111111-1111-4111-8111-111111111106',
+        'Silpancho cochalo.jpg',
+        'Silpancho de DKFE',
+        0,
+      ),
     ],
     foodDetails: {
       dishes: [
-        { name: { es: 'Silpancho', en: 'Silpancho' }, description: { es: 'Arroz, papa, carne aplastada y huevo.', en: 'Rice, potato, flattened beef and egg.' }, price: 40 },
-        { name: { es: 'Desayuno americano', en: 'American breakfast' }, description: { es: 'Huevos, tocino, panqueques y café.', en: 'Eggs, bacon, pancakes and coffee.' }, price: 35 },
+        {
+          name: { es: 'Silpancho', en: 'Silpancho' },
+          description: {
+            es: 'Arroz, papa, carne aplastada y huevo.',
+            en: 'Rice, potato, flattened beef and egg.',
+          },
+          price: 40,
+        },
+        {
+          name: { es: 'Desayuno americano', en: 'American breakfast' },
+          description: {
+            es: 'Huevos, tocino, panqueques y café.',
+            en: 'Eggs, bacon, pancakes and coffee.',
+          },
+          price: 35,
+        },
         { name: { es: 'Café de especialidad', en: 'Specialty coffee' }, price: 15 },
         { name: { es: 'Postre de chocolate', en: 'Chocolate dessert' }, price: 25 },
       ],
@@ -1414,7 +1463,12 @@ export const demoItems: Item[] = [
     createdAt: daysFromNow(-30),
     updatedAt: daysFromNow(-1),
     images: [
-      image('22222222-2222-4222-8222-222222222205', 'photo-1507525428034-b723cf961d3e', 'Playa artificial con arena y agua turquesa', 0),
+      image(
+        '22222222-2222-4222-8222-222222222205',
+        'photo-1507525428034-b723cf961d3e',
+        'Playa artificial con arena y agua turquesa',
+        0,
+      ),
     ],
     placeDetails: {
       isPaid: true,
@@ -1425,12 +1479,21 @@ export const demoItems: Item[] = [
       },
       transitLines: [],
       tips: {
-        bestTime: { es: 'Mañanas entre semana para menos gente.', en: 'Weekday mornings for fewer crowds.' },
+        bestTime: {
+          es: 'Mañanas entre semana para menos gente.',
+          en: 'Weekday mornings for fewer crowds.',
+        },
         bring: { es: 'Protector solar, traje de baño, toalla.', en: 'Sunscreen, swimsuit, towel.' },
-        safety: { es: 'Niños menores de 12 años entran gratis. Salvavidas en el área.', en: 'Children under 12 enter free. Lifeguards on duty.' },
+        safety: {
+          es: 'Niños menores de 12 años entran gratis. Salvavidas en el área.',
+          en: 'Children under 12 enter free. Lifeguards on duty.',
+        },
       },
       visitDurationMin: 180,
-      accessibility: { es: 'Acceso con rampas y vestidores.', en: 'Ramp access and changing rooms.' },
+      accessibility: {
+        es: 'Acceso con rampas y vestidores.',
+        en: 'Ramp access and changing rooms.',
+      },
     },
     rating: 4.5,
   },
@@ -1449,7 +1512,7 @@ export const demoItems: Item[] = [
     categories: [cat('parks'), cat('family')],
     tags: ['park', 'family', 'fountains', 'night show'],
     lat: -17.3935,
-    lng: -66.1480,
+    lng: -66.148,
     address: 'Av. Ramón Rivero, Cochabamba',
     phone: '+591 4 400 0002',
     whatsapp: undefined,
@@ -1480,7 +1543,12 @@ export const demoItems: Item[] = [
     createdAt: daysFromNow(-40),
     updatedAt: daysFromNow(-2),
     images: [
-      image('22222222-2222-4222-8222-222222222206', 'photo-1551632811-561732d1e306', 'Parque con fuentes y jardines', 0),
+      image(
+        '22222222-2222-4222-8222-222222222206',
+        'photo-1551632811-561732d1e306',
+        'Parque con fuentes y jardines',
+        0,
+      ),
     ],
     placeDetails: {
       isPaid: true,
@@ -1506,7 +1574,10 @@ export const demoItems: Item[] = [
     cityId: 'city-cochabamba',
     citySlug: 'cochabamba',
     slug: 'feria-del-libro-cochabamba',
-    name: { es: 'Feria Internacional del Libro de Cochabamba', en: 'Cochabamba International Book Fair' },
+    name: {
+      es: 'Feria Internacional del Libro de Cochabamba',
+      en: 'Cochabamba International Book Fair',
+    },
     description: {
       es: 'XIX Feria Internacional del Libro. Presentaciones de libros, talleres, teatro, música y actividades para familias. Entrada para 2 personas por boleto.',
       en: '19th International Book Fair. Book presentations, workshops, theater, music and family activities. Ticket valid for 2 people.',
@@ -1514,8 +1585,8 @@ export const demoItems: Item[] = [
     categoryIds: catIds('culture', 'fairs'),
     categories: [cat('culture'), cat('fairs')],
     tags: ['books', 'culture', 'family', 'fair'],
-    lat: -17.4000,
-    lng: -66.2500,
+    lat: -17.4,
+    lng: -66.25,
     address: 'Recinto Ferial Alalay, Cochabamba',
     phone: '+591 4 400 0003',
     whatsapp: undefined,
@@ -1537,7 +1608,12 @@ export const demoItems: Item[] = [
     createdAt: daysFromNow(-10),
     updatedAt: daysFromNow(-1),
     images: [
-      image('33333333-3333-4333-8333-333333333305', 'photo-1533174072545-7a4b6ad7a6c3', 'Público y luces en un festival', 0),
+      image(
+        '33333333-3333-4333-8333-333333333305',
+        'photo-1533174072545-7a4b6ad7a6c3',
+        'Público y luces en un festival',
+        0,
+      ),
     ],
     eventDetails: {
       venueName: 'Recinto Ferial Alalay',
@@ -1555,7 +1631,10 @@ export const demoItems: Item[] = [
     cityId: 'city-cochabamba',
     citySlug: 'cochabamba',
     slug: 'miski-festival-gastronomico',
-    name: { es: 'Miski Festival Gastronómico Internacional', en: 'Miski International Gastronomic Festival' },
+    name: {
+      es: 'Miski Festival Gastronómico Internacional',
+      en: 'Miski International Gastronomic Festival',
+    },
     description: {
       es: 'Festival gastronómico internacional de Cochabamba. Comida típica, chefs invitados, música en vivo. Entrada libre.',
       en: 'International gastronomic festival of Cochabamba. Traditional food, guest chefs, live music. Free entry.',
@@ -1563,8 +1642,8 @@ export const demoItems: Item[] = [
     categoryIds: catIds('gastronomy', 'free-events', 'culture'),
     categories: [cat('gastronomy'), cat('free-events'), cat('culture')],
     tags: ['food', 'festival', 'free', 'family'],
-    lat: -17.3900,
-    lng: -66.1500,
+    lat: -17.39,
+    lng: -66.15,
     address: 'FEXCO Arena – Recinto Ferial Alalay, Cochabamba',
     phone: '+591 4 400 0004',
     whatsapp: undefined,
@@ -1586,7 +1665,12 @@ export const demoItems: Item[] = [
     createdAt: daysFromNow(-5),
     updatedAt: daysFromNow(-1),
     images: [
-      image('33333333-3333-4333-8333-333333333306', 'photo-1488459716781-31db52582fe9', 'Puestos de comida en una feria', 0),
+      image(
+        '33333333-3333-4333-8333-333333333306',
+        'photo-1488459716781-31db52582fe9',
+        'Puestos de comida en una feria',
+        0,
+      ),
     ],
     eventDetails: {
       venueName: 'FEXCO Arena – Recinto Ferial Alalay',
@@ -1612,8 +1696,8 @@ export const demoItems: Item[] = [
     categoryIds: catIds('traditional', 'meats'),
     categories: [cat('traditional'), cat('meats')],
     tags: ['picante', 'traditional', 'family', 'local'],
-    lat: -17.3920,
-    lng: -66.1600,
+    lat: -17.392,
+    lng: -66.16,
     address: 'Av. Carlos Medinacelli esq. Murguía, Cochabamba',
     phone: '+591 4 441 4713',
     whatsapp: '+591 69480087',
@@ -1648,7 +1732,14 @@ export const demoItems: Item[] = [
     ],
     foodDetails: {
       dishes: [
-        { name: { es: 'Picante mixto', en: 'Mixed picante' }, description: { es: 'Pollo y lengua a la parrilla con papas.', en: 'Grilled chicken and tongue with potatoes.' }, price: 35 },
+        {
+          name: { es: 'Picante mixto', en: 'Mixed picante' },
+          description: {
+            es: 'Pollo y lengua a la parrilla con papas.',
+            en: 'Grilled chicken and tongue with potatoes.',
+          },
+          price: 35,
+        },
         { name: { es: 'Sopa de maní', en: 'Peanut soup' }, price: 20 },
         { name: { es: 'Laping', en: 'Laping' }, price: 25 },
         { name: { es: 'Falso conejo', en: 'Falso conejo' }, price: 30 },
@@ -1674,8 +1765,8 @@ export const demoItems: Item[] = [
     categoryIds: catIds('traditional', 'international'),
     categories: [cat('traditional'), cat('international')],
     tags: ['lunch', 'family', 'almuerzo', 'local'],
-    lat: -17.3880,
-    lng: -66.1620,
+    lat: -17.388,
+    lng: -66.162,
     address: 'Av. Perú #580, Cochabamba',
     phone: '+591 4 441 8199',
     whatsapp: '+591 77963217',
@@ -1710,7 +1801,11 @@ export const demoItems: Item[] = [
     ],
     foodDetails: {
       dishes: [
-        { name: { es: 'Almuerzo del día', en: 'Daily lunch menu' }, description: { es: 'Sopa + segundo + bebida.', en: 'Soup + main + drink.' }, price: 20 },
+        {
+          name: { es: 'Almuerzo del día', en: 'Daily lunch menu' },
+          description: { es: 'Sopa + segundo + bebida.', en: 'Soup + main + drink.' },
+          price: 20,
+        },
         { name: { es: 'Sopa de maní', en: 'Peanut soup' }, price: 15 },
       ],
       dietaryTags: [],
@@ -1734,8 +1829,8 @@ export const demoItems: Item[] = [
     categoryIds: catIds('traditional', 'desserts'),
     categories: [cat('traditional'), cat('desserts')],
     tags: ['salteñas', 'empanadas', 'traditional', 'snack'],
-    lat: -17.3900,
-    lng: -66.1550,
+    lat: -17.39,
+    lng: -66.155,
     address: 'Sucursales en Cochabamba, La Paz y Santa Cruz',
     phone: '+591 4 425 7972',
     whatsapp: '+591 69420491',
@@ -1766,11 +1861,23 @@ export const demoItems: Item[] = [
     createdAt: daysFromNow(-60),
     updatedAt: daysFromNow(-1),
     images: [
-      wikiImage('11111111-1111-4111-8111-111111111109', 'Salteña interior.jpg', 'Salteñas y empanadas', 0),
+      wikiImage(
+        '11111111-1111-4111-8111-111111111109',
+        'Salteña interior.jpg',
+        'Salteñas y empanadas',
+        0,
+      ),
     ],
     foodDetails: {
       dishes: [
-        { name: { es: 'Salteña', en: 'Salteña' }, description: { es: 'Empanada horneada con relleno jugoso de carne.', en: 'Baked pastry with juicy meat filling.' }, price: 12 },
+        {
+          name: { es: 'Salteña', en: 'Salteña' },
+          description: {
+            es: 'Empanada horneada con relleno jugoso de carne.',
+            en: 'Baked pastry with juicy meat filling.',
+          },
+          price: 12,
+        },
         { name: { es: 'Empanada al horno', en: 'Baked empanada' }, price: 10 },
         { name: { es: 'Api con pastel', en: 'Api with pastel' }, price: 8 },
         { name: { es: 'Mocochinchi', en: 'Mocochinchi' }, price: 6 },
@@ -1796,8 +1903,8 @@ export const demoItems: Item[] = [
     categoryIds: catIds('museums', 'family'),
     categories: [cat('museums'), cat('family')],
     tags: ['market', 'shopping', 'food', 'culture'],
-    lat: -17.3930,
-    lng: -66.1500,
+    lat: -17.393,
+    lng: -66.15,
     address: 'Zona La Cancha, Cochabamba',
     phone: '+591 4 400 0005',
     whatsapp: undefined,
@@ -1819,7 +1926,12 @@ export const demoItems: Item[] = [
     createdAt: daysFromNow(-90),
     updatedAt: daysFromNow(-1),
     images: [
-      image('22222222-2222-4222-8222-222222222207', 'photo-1555396273-367ea4eb4db5', 'Mercado popular con puestos de comida', 0),
+      image(
+        '22222222-2222-4222-8222-222222222207',
+        'photo-1555396273-367ea4eb4db5',
+        'Mercado popular con puestos de comida',
+        0,
+      ),
     ],
     placeDetails: {
       isPaid: false,
@@ -1830,9 +1942,15 @@ export const demoItems: Item[] = [
       },
       transitLines: [],
       tips: {
-        bestTime: { es: 'Miércoles y sábado para la máxima actividad.', en: 'Wednesday and Saturday for peak activity.' },
+        bestTime: {
+          es: 'Miércoles y sábado para la máxima actividad.',
+          en: 'Wednesday and Saturday for peak activity.',
+        },
         bring: { es: 'Efectivo, bolso seguro, paciencia.', en: 'Cash, secure bag, patience.' },
-        safety: { es: 'Cuidado con carteristas en horas pico.', en: 'Watch for pickpockets at peak hours.' },
+        safety: {
+          es: 'Cuidado con carteristas en horas pico.',
+          en: 'Watch for pickpockets at peak hours.',
+        },
       },
       visitDurationMin: 120,
       accessibility: { es: 'Acceso parcial.', en: 'Partial access.' },
@@ -1853,8 +1971,8 @@ export const demoItems: Item[] = [
     categoryIds: catIds('music', 'culture'),
     categories: [cat('music'), cat('culture')],
     tags: ['rock', 'music', 'festival', 'live'],
-    lat: -17.3950,
-    lng: -66.1550,
+    lat: -17.395,
+    lng: -66.155,
     address: 'Recinto Ferial Alalay, Cochabamba',
     phone: '+591 4 400 0006',
     whatsapp: undefined,
@@ -1876,7 +1994,12 @@ export const demoItems: Item[] = [
     createdAt: daysFromNow(-3),
     updatedAt: daysFromNow(-1),
     images: [
-      image('33333333-3333-4333-8333-333333333307', 'photo-1470229722913-7c0e2dbbafd3', 'Concierto de rock en vivo', 0),
+      image(
+        '33333333-3333-4333-8333-333333333307',
+        'photo-1470229722913-7c0e2dbbafd3',
+        'Concierto de rock en vivo',
+        0,
+      ),
     ],
     eventDetails: {
       venueName: 'Recinto Ferial Alalay',
@@ -1925,7 +2048,12 @@ export const demoItems: Item[] = [
     createdAt: daysFromNow(-2),
     updatedAt: daysFromNow(0),
     images: [
-      image('33333333-3333-4333-8333-333333333308', 'photo-1501386761578-eac5c94b800a', 'Concierto de folclore boliviano', 0),
+      image(
+        '33333333-3333-4333-8333-333333333308',
+        'photo-1501386761578-eac5c94b800a',
+        'Concierto de folclore boliviano',
+        0,
+      ),
     ],
     eventDetails: {
       venueName: 'FEXCO Arena',
@@ -1974,7 +2102,12 @@ export const demoItems: Item[] = [
     createdAt: daysFromNow(-2),
     updatedAt: daysFromNow(0),
     images: [
-      image('33333333-3333-4333-8333-333333333309', 'photo-1516450360452-9312f5e86fc7', 'Concierto masivo', 0),
+      image(
+        '33333333-3333-4333-8333-333333333309',
+        'photo-1516450360452-9312f5e86fc7',
+        'Concierto masivo',
+        0,
+      ),
     ],
     eventDetails: {
       venueName: 'FEXCO Arena',
@@ -2023,7 +2156,12 @@ export const demoItems: Item[] = [
     createdAt: daysFromNow(-1),
     updatedAt: daysFromNow(0),
     images: [
-      image('33333333-3333-4333-8333-333333333310', 'photo-1470229722913-7c0e2dbbafd3', 'Show de música electrónica', 0),
+      image(
+        '33333333-3333-4333-8333-333333333310',
+        'photo-1470229722913-7c0e2dbbafd3',
+        'Show de música electrónica',
+        0,
+      ),
     ],
     eventDetails: {
       venueName: 'FEXCO Arena',
@@ -2049,7 +2187,7 @@ export const demoItems: Item[] = [
     categoryIds: catIds('music', 'culture'),
     categories: [cat('music'), cat('culture')],
     tags: ['orquesta', 'cine', 'marvel', 'familia'],
-    lat: -17.3860,
+    lat: -17.386,
     lng: -66.1545,
     address: 'Gran Hotel Cochabamba, Cochabamba',
     phone: '+591 4 400 0033',
@@ -2072,7 +2210,12 @@ export const demoItems: Item[] = [
     createdAt: daysFromNow(-1),
     updatedAt: daysFromNow(0),
     images: [
-      image('33333333-3333-4333-8333-333333333311', 'photo-1465847899084-d164df4dedc6', 'Orquesta sinfónica en vivo', 0),
+      image(
+        '33333333-3333-4333-8333-333333333311',
+        'photo-1465847899084-d164df4dedc6',
+        'Orquesta sinfónica en vivo',
+        0,
+      ),
     ],
     eventDetails: {
       venueName: 'Gran Hotel Cochabamba',
@@ -2116,12 +2259,18 @@ export const demoItems: Item[] = [
     isFeatured: false,
     featuredUntil: null,
     sourceName: 'seed',
-    sourceUrl: 'https://boliviaprensa.com/2026/11/20/cochabamba-abre-las-puertas-a-la-segunda-version-de-fexco-cafe-y-cacao-para-impulsar-la-produccion-nacional',
+    sourceUrl:
+      'https://boliviaprensa.com/2026/11/20/cochabamba-abre-las-puertas-a-la-segunda-version-de-fexco-cafe-y-cacao-para-impulsar-la-produccion-nacional',
     verifiedAt: daysFromNow(0),
     createdAt: daysFromNow(-1),
     updatedAt: daysFromNow(0),
     images: [
-      image('33333333-3333-4333-8333-333333333312', 'photo-1447933601403-0c6688de566e', 'Café de especialidad', 0),
+      image(
+        '33333333-3333-4333-8333-333333333312',
+        'photo-1447933601403-0c6688de566e',
+        'Café de especialidad',
+        0,
+      ),
     ],
     eventDetails: {
       venueName: 'Recinto Ferial Alalay',
@@ -2170,7 +2319,12 @@ export const demoItems: Item[] = [
     createdAt: daysFromNow(-1),
     updatedAt: daysFromNow(0),
     images: [
-      image('33333333-3333-4333-8333-333333333313', 'photo-1503095396549-807759245b35', 'Teatro musical familiar', 0),
+      image(
+        '33333333-3333-4333-8333-333333333313',
+        'photo-1503095396549-807759245b35',
+        'Teatro musical familiar',
+        0,
+      ),
     ],
     eventDetails: {
       venueName: 'Teatro Capitol',
@@ -2197,7 +2351,7 @@ export const demoItems: Item[] = [
     categories: [cat('culture'), cat('fairs'), cat('family')],
     tags: ['anime', 'cosplay', 'festival', 'familia'],
     lat: -17.3935,
-    lng: -66.1570,
+    lng: -66.157,
     address: 'Calle Nataniel Aguirre entre Santivañez y Jordán, Cochabamba',
     phone: '+591 4 400 0036',
     whatsapp: undefined,
@@ -2219,7 +2373,12 @@ export const demoItems: Item[] = [
     createdAt: daysFromNow(-1),
     updatedAt: daysFromNow(0),
     images: [
-      image('33333333-3333-4333-8333-333333333314', 'photo-1528360983277-13d401cdc186', 'Festival de cultura japonesa', 0),
+      image(
+        '33333333-3333-4333-8333-333333333314',
+        'photo-1528360983277-13d401cdc186',
+        'Festival de cultura japonesa',
+        0,
+      ),
     ],
     eventDetails: {
       venueName: 'Calle Nataniel Aguirre',
@@ -2246,7 +2405,7 @@ export const demoItems: Item[] = [
     categories: [cat('international'), cat('meats')],
     tags: ['mediterranean', 'seafood', 'pizza', 'premium'],
     lat: -17.3885,
-    lng: -66.1580,
+    lng: -66.158,
     address: 'Cochabamba',
     phone: '+591 4 400 0010',
     whatsapp: '+591 70000010',
@@ -2277,17 +2436,39 @@ export const demoItems: Item[] = [
     createdAt: daysFromNow(-20),
     updatedAt: daysFromNow(-1),
     images: [
-      image('11111111-1111-4111-8111-111111111110', 'photo-1555939594-58d7cb561ad1', 'Mariscos y paella', 0),
+      image(
+        '11111111-1111-4111-8111-111111111110',
+        'photo-1555939594-58d7cb561ad1',
+        'Mariscos y paella',
+        0,
+      ),
     ],
     foodDetails: {
       dishes: [
-        { name: { es: 'Pulpo a la gallega', en: 'Galician-style octopus' }, description: { es: 'Pulpo, aceite de oliva, paprika ahumada y papas asadas.', en: 'Octopus, olive oil, smoked paprika and roasted potatoes.' }, price: 180 },
+        {
+          name: { es: 'Pulpo a la gallega', en: 'Galician-style octopus' },
+          description: {
+            es: 'Pulpo, aceite de oliva, paprika ahumada y papas asadas.',
+            en: 'Octopus, olive oil, smoked paprika and roasted potatoes.',
+          },
+          price: 180,
+        },
         { name: { es: 'Paella marinera', en: 'Seafood paella' }, price: 175 },
         { name: { es: 'Picante de mariscos', en: 'Seafood picante' }, price: 162 },
         { name: { es: 'Gambas al ajillo', en: 'Garlic shrimp' }, price: 139 },
-        { name: { es: 'Ensalada de verduras grilladas', en: 'Grilled vegetable salad' }, price: 55 },
+        {
+          name: { es: 'Ensalada de verduras grilladas', en: 'Grilled vegetable salad' },
+          price: 55,
+        },
         { name: { es: 'Pizza de mariscos', en: 'Seafood pizza' }, price: 180 },
-        { name: { es: 'Tabla Bulla', en: 'Bulla board' }, description: { es: 'Jamón serrano, queso mozzarella fresco y tomate deshidratado.', en: 'Serrano ham, fresh mozzarella and sun-dried tomato.' }, price: 186 },
+        {
+          name: { es: 'Tabla Bulla', en: 'Bulla board' },
+          description: {
+            es: 'Jamón serrano, queso mozzarella fresco y tomate deshidratado.',
+            en: 'Serrano ham, fresh mozzarella and sun-dried tomato.',
+          },
+          price: 186,
+        },
       ],
       dietaryTags: [],
       delivery: true,
@@ -2310,8 +2491,8 @@ export const demoItems: Item[] = [
     categoryIds: catIds('international', 'meats'),
     categories: [cat('international'), cat('meats')],
     tags: ['pizza', 'pasta', 'italian', 'fast food'],
-    lat: -17.3870,
-    lng: -66.1600,
+    lat: -17.387,
+    lng: -66.16,
     address: 'Av. América, Cochabamba',
     phone: '+591 4 400 0011',
     whatsapp: '+591 70000011',
@@ -2342,14 +2523,37 @@ export const demoItems: Item[] = [
     createdAt: daysFromNow(-20),
     updatedAt: daysFromNow(-1),
     images: [
-      image('11111111-1111-4111-8111-111111111111', 'photo-1565299624946-b28f40a0ae38', 'Pizza y pasta', 0),
+      image(
+        '11111111-1111-4111-8111-111111111111',
+        'photo-1565299624946-b28f40a0ae38',
+        'Pizza y pasta',
+        0,
+      ),
     ],
     foodDetails: {
       dishes: [
-        { name: { es: 'Pizza supreme individual', en: 'Supreme pizza individual' }, description: { es: 'Salsa de tomate, muzzarella, pepperoni, aceitunas, pimentón y chorizo.', en: 'Tomato sauce, mozzarella, pepperoni, olives, pepper and chorizo.' }, price: 39 },
+        {
+          name: { es: 'Pizza supreme individual', en: 'Supreme pizza individual' },
+          description: {
+            es: 'Salsa de tomate, muzzarella, pepperoni, aceitunas, pimentón y chorizo.',
+            en: 'Tomato sauce, mozzarella, pepperoni, olives, pepper and chorizo.',
+          },
+          price: 39,
+        },
         { name: { es: 'Pizza Hawaiana familiar', en: 'Hawaiian pizza family' }, price: 93 },
-        { name: { es: 'Festival de lasagna', en: 'Lasagna festival' }, description: { es: '4 lasagnas + 4 pan de ajo.', en: '4 lasagnas + 4 garlic bread.' }, price: 140 },
-        { name: { es: 'Almuerzo ejecutivo', en: 'Executive lunch' }, description: { es: 'Spaghetti al ajillo con salsa ragú, 3 albóndigas, ensalada César y bebida.', en: 'Garlic spaghetti with ragú sauce, 3 meatballs, Caesar salad and drink.' }, price: 44 },
+        {
+          name: { es: 'Festival de lasagna', en: 'Lasagna festival' },
+          description: { es: '4 lasagnas + 4 pan de ajo.', en: '4 lasagnas + 4 garlic bread.' },
+          price: 140,
+        },
+        {
+          name: { es: 'Almuerzo ejecutivo', en: 'Executive lunch' },
+          description: {
+            es: 'Spaghetti al ajillo con salsa ragú, 3 albóndigas, ensalada César y bebida.',
+            en: 'Garlic spaghetti with ragú sauce, 3 meatballs, Caesar salad and drink.',
+          },
+          price: 44,
+        },
         { name: { es: 'Raviolis de pollo', en: 'Chicken ravioli' }, price: 18 },
         { name: { es: 'Fettuccine Alfredo', en: 'Fettuccine Alfredo' }, price: 25 },
       ],
@@ -2374,12 +2578,13 @@ export const demoItems: Item[] = [
     categoryIds: catIds('international', 'meats'),
     categories: [cat('international'), cat('meats')],
     tags: ['burger', 'fast food', 'combo', 'family'],
-    lat: -17.3900,
-    lng: -66.1550,
+    lat: -17.39,
+    lng: -66.155,
     address: 'Prado, Cochabamba',
     phone: '+591 4 400 0012',
     whatsapp: '+591 70000012',
-    website: 'https://www.pedidosya.com.bo/restaurantes/cochabamba/burger-king-prado-cochabamba-menu',
+    website:
+      'https://www.pedidosya.com.bo/restaurantes/cochabamba/burger-king-prado-cochabamba-menu',
     instagram: '@burgerkingcbba',
     facebook: 'burgerkingcbba',
     tiktok: undefined,
@@ -2401,16 +2606,29 @@ export const demoItems: Item[] = [
     isFeatured: false,
     featuredUntil: null,
     sourceName: 'seed',
-    sourceUrl: 'https://www.pedidosya.com.bo/restaurantes/cochabamba/burger-king-prado-cochabamba-menu',
+    sourceUrl:
+      'https://www.pedidosya.com.bo/restaurantes/cochabamba/burger-king-prado-cochabamba-menu',
     verifiedAt: daysFromNow(-1),
     createdAt: daysFromNow(-20),
     updatedAt: daysFromNow(-1),
     images: [
-      image('11111111-1111-4111-8111-111111111112', 'photo-1568901346375-23c9450c58cd', 'Hamburguesa con papas', 0),
+      image(
+        '11111111-1111-4111-8111-111111111112',
+        'photo-1568901346375-23c9450c58cd',
+        'Hamburguesa con papas',
+        0,
+      ),
     ],
     foodDetails: {
       dishes: [
-        { name: { es: 'Combo Whopper', en: 'Whopper Combo' }, description: { es: 'Hamburguesa + papas medianas + bebida 500ml.', en: 'Burger + medium fries + 500ml drink.' }, price: 64 },
+        {
+          name: { es: 'Combo Whopper', en: 'Whopper Combo' },
+          description: {
+            es: 'Hamburguesa + papas medianas + bebida 500ml.',
+            en: 'Burger + medium fries + 500ml drink.',
+          },
+          price: 64,
+        },
         { name: { es: 'Combo Big King', en: 'Big King Combo' }, price: 65.5 },
         { name: { es: 'Combo Nuggets 10 piezas', en: '10-piece Nuggets Combo' }, price: 56.5 },
         { name: { es: 'Whopper Jr. Doble', en: 'Double Whopper Jr.' }, price: 46 },
@@ -2438,8 +2656,8 @@ export const demoItems: Item[] = [
     categoryIds: catIds('meats', 'traditional'),
     categories: [cat('meats'), cat('traditional')],
     tags: ['chicken', 'broaster', 'combo', 'family'],
-    lat: -17.3850,
-    lng: -66.1450,
+    lat: -17.385,
+    lng: -66.145,
     address: 'IC Norte, Cochabamba',
     phone: '+591 4 400 0013',
     whatsapp: '+591 70000013',
@@ -2470,14 +2688,47 @@ export const demoItems: Item[] = [
     createdAt: daysFromNow(-20),
     updatedAt: daysFromNow(-1),
     images: [
-      image('11111111-1111-4111-8111-111111111113', 'photo-1626082927389-6cd097cdc6ec', 'Pollo broaster con papas', 0),
+      image(
+        '11111111-1111-4111-8111-111111111113',
+        'photo-1626082927389-6cd097cdc6ec',
+        'Pollo broaster con papas',
+        0,
+      ),
     ],
     foodDetails: {
       dishes: [
-        { name: { es: 'Chiquitín', en: 'Chiquitín' }, description: { es: '1 presa + guarnición mediana + platanito + salsa + llajua.', en: '1 piece + medium side + fried plantain + sauce + llajua.' }, price: 29 },
-        { name: { es: 'Chipollo', en: 'Chipollo' }, description: { es: '2 presas + guarnición mediana + platanito + salsa + llajua.', en: '2 pieces + medium side + fried plantain + sauce + llajua.' }, price: 40 },
-        { name: { es: 'Panchita', en: 'Panchita' }, description: { es: '4 presas + guarnición grande + platanitos + 2 salsas + llajua.', en: '4 pieces + large side + fried plantains + 2 sauces + llajua.' }, price: 73 },
-        { name: { es: 'Súper Panchita', en: 'Super Panchita' }, description: { es: '8 presas + 2 guarniciones + refresco 2L + platanitos + 4 salsas.', en: '8 pieces + 2 sides + 2L drink + fried plantains + 4 sauces.' }, price: 182 },
+        {
+          name: { es: 'Chiquitín', en: 'Chiquitín' },
+          description: {
+            es: '1 presa + guarnición mediana + platanito + salsa + llajua.',
+            en: '1 piece + medium side + fried plantain + sauce + llajua.',
+          },
+          price: 29,
+        },
+        {
+          name: { es: 'Chipollo', en: 'Chipollo' },
+          description: {
+            es: '2 presas + guarnición mediana + platanito + salsa + llajua.',
+            en: '2 pieces + medium side + fried plantain + sauce + llajua.',
+          },
+          price: 40,
+        },
+        {
+          name: { es: 'Panchita', en: 'Panchita' },
+          description: {
+            es: '4 presas + guarnición grande + platanitos + 2 salsas + llajua.',
+            en: '4 pieces + large side + fried plantains + 2 sauces + llajua.',
+          },
+          price: 73,
+        },
+        {
+          name: { es: 'Súper Panchita', en: 'Super Panchita' },
+          description: {
+            es: '8 presas + 2 guarniciones + refresco 2L + platanitos + 4 salsas.',
+            en: '8 pieces + 2 sides + 2L drink + fried plantains + 4 sauces.',
+          },
+          price: 182,
+        },
         { name: { es: 'Panchugget (5 filetes)', en: 'Panchugget (5 fillets)' }, price: 49 },
         { name: { es: 'Cabañitas (5 filetes)', en: 'Cabañitas (5 fillets)' }, price: 49 },
       ],
@@ -2502,12 +2753,13 @@ export const demoItems: Item[] = [
     categoryIds: catIds('meats', 'international'),
     categories: [cat('meats'), cat('international')],
     tags: ['grill', 'buffet', 'parrilla', 'family'],
-    lat: -17.3920,
-    lng: -66.1500,
+    lat: -17.392,
+    lng: -66.15,
     address: 'Cochabamba',
     phone: '+591 4 400 0014',
     whatsapp: '+591 70000014',
-    website: 'https://www.pedidosya.com.bo/restaurantes/cochabamba/la-gruta-restaurantebuffet-c74f88ef-eb22-4a00-941a-928992d84f83-menu',
+    website:
+      'https://www.pedidosya.com.bo/restaurantes/cochabamba/la-gruta-restaurantebuffet-c74f88ef-eb22-4a00-941a-928992d84f83-menu',
     instagram: '@lagrutacbba',
     facebook: 'lagrutacbba',
     tiktok: undefined,
@@ -2529,21 +2781,41 @@ export const demoItems: Item[] = [
     isFeatured: false,
     featuredUntil: null,
     sourceName: 'seed',
-    sourceUrl: 'https://www.pedidosya.com.bo/restaurantes/cochabamba/la-gruta-restaurantebuffet-c74f88ef-eb22-4a00-941a-928992d84f83-menu',
+    sourceUrl:
+      'https://www.pedidosya.com.bo/restaurantes/cochabamba/la-gruta-restaurantebuffet-c74f88ef-eb22-4a00-941a-928992d84f83-menu',
     verifiedAt: daysFromNow(-1),
     createdAt: daysFromNow(-20),
     updatedAt: daysFromNow(-1),
     images: [
-      image('11111111-1111-4111-8111-111111111114', 'photo-1555939594-58d7cb561ad1', 'Parrilla con cortes de carne', 0),
+      image(
+        '11111111-1111-4111-8111-111111111114',
+        'photo-1555939594-58d7cb561ad1',
+        'Parrilla con cortes de carne',
+        0,
+      ),
     ],
     foodDetails: {
       dishes: [
-        { name: { es: 'Bife', en: 'Bife' }, description: { es: 'Carne acompañada con guarnición (papa frita, yuca frita o arroz con queso).', en: 'Beef with side (fries, fried yucca or rice with cheese).' }, price: 75 },
+        {
+          name: { es: 'Bife', en: 'Bife' },
+          description: {
+            es: 'Carne acompañada con guarnición (papa frita, yuca frita o arroz con queso).',
+            en: 'Beef with side (fries, fried yucca or rice with cheese).',
+          },
+          price: 75,
+        },
         { name: { es: 'Ojo de bife', en: 'Ribeye' }, price: 75 },
         { name: { es: 'Cuadril', en: 'Rump' }, price: 65 },
         { name: { es: 'Picaña', en: 'Picanha' }, price: 65 },
         { name: { es: 'Filete de pollo', en: 'Chicken fillet' }, price: 45 },
-        { name: { es: 'Tablita', en: 'Tablita' }, description: { es: 'Morcilla, chorizo parrillero, carne picada en cuadros con yuca y papa.', en: 'Blood sausage, grill chorizo, diced beef with yucca and potato.' }, price: 80 },
+        {
+          name: { es: 'Tablita', en: 'Tablita' },
+          description: {
+            es: 'Morcilla, chorizo parrillero, carne picada en cuadros con yuca y papa.',
+            en: 'Blood sausage, grill chorizo, diced beef with yucca and potato.',
+          },
+          price: 80,
+        },
       ],
       dietaryTags: [],
       delivery: true,
@@ -2566,8 +2838,8 @@ export const demoItems: Item[] = [
     categoryIds: catIds('international', 'meats'),
     categories: [cat('international'), cat('meats')],
     tags: ['international', 'chicken', 'steak', 'family'],
-    lat: -17.3890,
-    lng: -66.1560,
+    lat: -17.389,
+    lng: -66.156,
     address: 'Av. América, Cochabamba',
     phone: '+591 4 400 0015',
     whatsapp: '+591 70000015',
@@ -2598,7 +2870,12 @@ export const demoItems: Item[] = [
     createdAt: daysFromNow(-20),
     updatedAt: daysFromNow(-1),
     images: [
-      image('11111111-1111-4111-8111-111111111115', 'photo-1544025162-d76694265947', 'Platos variados', 0),
+      image(
+        '11111111-1111-4111-8111-111111111115',
+        'photo-1544025162-d76694265947',
+        'Platos variados',
+        0,
+      ),
     ],
     foodDetails: {
       dishes: [
@@ -2631,8 +2908,8 @@ export const demoItems: Item[] = [
     categoryIds: catIds('international', 'meats'),
     categories: [cat('international'), cat('meats')],
     tags: ['burger', 'fast food', 'broaster', 'combo'],
-    lat: -17.3860,
-    lng: -66.1590,
+    lat: -17.386,
+    lng: -66.159,
     address: 'Cochabamba',
     phone: '+591 4 400 0016',
     whatsapp: '+591 70000016',
@@ -2658,19 +2935,46 @@ export const demoItems: Item[] = [
     isFeatured: false,
     featuredUntil: null,
     sourceName: 'seed',
-    sourceUrl: 'https://www.pedidosya.com.bo/restaurantes/cochabamba/burger-factory-cochabamba-menu',
+    sourceUrl:
+      'https://www.pedidosya.com.bo/restaurantes/cochabamba/burger-factory-cochabamba-menu',
     verifiedAt: daysFromNow(-1),
     createdAt: daysFromNow(-20),
     updatedAt: daysFromNow(-1),
     images: [
-      image('11111111-1111-4111-8111-111111111116', 'photo-1568901346375-23c9450c58cd', 'Hamburguesa con papas', 0),
+      image(
+        '11111111-1111-4111-8111-111111111116',
+        'photo-1568901346375-23c9450c58cd',
+        'Hamburguesa con papas',
+        0,
+      ),
     ],
     foodDetails: {
       dishes: [
-        { name: { es: 'Pollo broaster 1 presa', en: 'Broasted chicken 1 piece' }, description: { es: 'Pollo broaster con papas fritas y arroz con frijol.', en: 'Broasted chicken with fries and rice with beans.' }, price: 29 },
+        {
+          name: { es: 'Pollo broaster 1 presa', en: 'Broasted chicken 1 piece' },
+          description: {
+            es: 'Pollo broaster con papas fritas y arroz con frijol.',
+            en: 'Broasted chicken with fries and rice with beans.',
+          },
+          price: 29,
+        },
         { name: { es: 'Pollo broaster 4 presas', en: 'Broasted chicken 4 pieces' }, price: 67 },
-        { name: { es: 'Burger Factory rellena', en: 'Stuffed Burger Factory' }, description: { es: 'Hamburguesa de res rellena de queso con tocino, lechuga, tomate y pepinillos.', en: 'Beef burger stuffed with cheese, bacon, lettuce, tomato and pickles.' }, price: 42 },
-        { name: { es: 'Monster burger', en: 'Monster burger' }, description: { es: 'Doble hamburguesa de res, queso, cebolla, pepinillos y tomate.', en: 'Double beef burger, cheese, onion, pickles and tomato.' }, price: 44 },
+        {
+          name: { es: 'Burger Factory rellena', en: 'Stuffed Burger Factory' },
+          description: {
+            es: 'Hamburguesa de res rellena de queso con tocino, lechuga, tomate y pepinillos.',
+            en: 'Beef burger stuffed with cheese, bacon, lettuce, tomato and pickles.',
+          },
+          price: 42,
+        },
+        {
+          name: { es: 'Monster burger', en: 'Monster burger' },
+          description: {
+            es: 'Doble hamburguesa de res, queso, cebolla, pepinillos y tomate.',
+            en: 'Double beef burger, cheese, onion, pickles and tomato.',
+          },
+          price: 44,
+        },
         { name: { es: 'Mega rellena', en: 'Mega stuffed' }, price: 83 },
         { name: { es: 'Hawaiana', en: 'Hawaiian' }, price: 56 },
       ],
@@ -2726,13 +3030,36 @@ export const demoItems: Item[] = [
     verifiedAt: daysFromNow(-1),
     createdAt: daysFromNow(-20),
     updatedAt: daysFromNow(-1),
-    images: [image('11111111-1111-4111-8111-111111111117', 'photo-1626082927389-6cd097cdc6ec', 'Pollo frito con papas', 0)],
+    images: [
+      image(
+        '11111111-1111-4111-8111-111111111117',
+        'photo-1626082927389-6cd097cdc6ec',
+        'Pollo frito con papas',
+        0,
+      ),
+    ],
     foodDetails: {
       dishes: [
-        { name: { es: '1 presa + papas + plátano', en: '1 piece + fries + plantain' }, description: { es: 'Presa de pollo a elección con papas fritas y plátano frito.', en: 'Choice chicken piece with fries and fried plantain.' }, price: 23 },
-        { name: { es: '2 presas + papas + plátano', en: '2 pieces + fries + plantain' }, price: 40 },
+        {
+          name: { es: '1 presa + papas + plátano', en: '1 piece + fries + plantain' },
+          description: {
+            es: 'Presa de pollo a elección con papas fritas y plátano frito.',
+            en: 'Choice chicken piece with fries and fried plantain.',
+          },
+          price: 23,
+        },
+        {
+          name: { es: '2 presas + papas + plátano', en: '2 pieces + fries + plantain' },
+          price: 40,
+        },
         { name: { es: '3 presas (súper porción)', en: '3 pieces (super portion)' }, price: 54 },
-        { name: { es: 'Cuarteto (4 presas + súper guarnición)', en: 'Quartet (4 pieces + super side)' }, price: 75 },
+        {
+          name: {
+            es: 'Cuarteto (4 presas + súper guarnición)',
+            en: 'Quartet (4 pieces + super side)',
+          },
+          price: 75,
+        },
         { name: { es: '6 alitas + papas', en: '6 wings + fries' }, price: 44 },
         { name: { es: '12 alitas + papas', en: '12 wings + fries' }, price: 64 },
         { name: { es: 'Papas tradicionales', en: 'Traditional fries' }, price: 16 },
@@ -2789,17 +3116,44 @@ export const demoItems: Item[] = [
     verifiedAt: daysFromNow(-1),
     createdAt: daysFromNow(-20),
     updatedAt: daysFromNow(-1),
-    images: [wikiImage('11111111-1111-4111-8111-111111111118', 'Salteñas (Plaza Mayor)-2011-01.JPG', 'Salteñas bolivianas', 0)],
+    images: [
+      wikiImage(
+        '11111111-1111-4111-8111-111111111118',
+        'Salteñas (Plaza Mayor)-2011-01.JPG',
+        'Salteñas bolivianas',
+        0,
+      ),
+    ],
     foodDetails: {
       dishes: [
         { name: { es: 'Salteña de pollo picante', en: 'Spicy chicken salteña' }, price: 11 },
         { name: { es: 'Salteña de pollo dulce', en: 'Sweet chicken salteña' }, price: 11 },
         { name: { es: 'Salteña de carne picante', en: 'Spicy beef salteña' }, price: 12 },
-        { name: { es: 'Salteña de pique', en: 'Pique salteña' }, description: { es: 'Carne de res, papas fritas y chorizo. Viernes, sábado y domingo.', en: 'Beef, fries and chorizo. Friday to Sunday.' }, price: 12 },
-        { name: { es: 'Salteña de fricase', en: 'Fricase salteña' }, description: { es: 'Carne de cerdo y mote. Viernes, sábado y domingo.', en: 'Pork and mote. Friday to Sunday.' }, price: 12 },
+        {
+          name: { es: 'Salteña de pique', en: 'Pique salteña' },
+          description: {
+            es: 'Carne de res, papas fritas y chorizo. Viernes, sábado y domingo.',
+            en: 'Beef, fries and chorizo. Friday to Sunday.',
+          },
+          price: 12,
+        },
+        {
+          name: { es: 'Salteña de fricase', en: 'Fricase salteña' },
+          description: {
+            es: 'Carne de cerdo y mote. Viernes, sábado y domingo.',
+            en: 'Pork and mote. Friday to Sunday.',
+          },
+          price: 12,
+        },
         { name: { es: 'Salteña de charque', en: 'Charque salteña' }, price: 12 },
-        { name: { es: 'Combo 2 salteñas + jugo 500 ml', en: '2 salteñas + 500 ml juice combo' }, price: 29 },
-        { name: { es: 'Combo 5 salteñas + jugo 1 L', en: '5 salteñas + 1 L juice combo' }, price: 69 },
+        {
+          name: { es: 'Combo 2 salteñas + jugo 500 ml', en: '2 salteñas + 500 ml juice combo' },
+          price: 29,
+        },
+        {
+          name: { es: 'Combo 5 salteñas + jugo 1 L', en: '5 salteñas + 1 L juice combo' },
+          price: 69,
+        },
       ],
       dietaryTags: [],
       delivery: true,
@@ -2853,12 +3207,29 @@ export const demoItems: Item[] = [
     verifiedAt: daysFromNow(-1),
     createdAt: daysFromNow(-20),
     updatedAt: daysFromNow(-1),
-    images: [image('11111111-1111-4111-8111-111111111119', 'photo-1563245372-f21724e3856d', 'Dumplings al vapor', 0)],
+    images: [
+      image(
+        '11111111-1111-4111-8111-111111111119',
+        'photo-1563245372-f21724e3856d',
+        'Dumplings al vapor',
+        0,
+      ),
+    ],
     foodDetails: {
       dishes: [
-        { name: { es: 'Dumpling res barbacoa', en: 'BBQ beef dumpling' }, description: { es: 'Bollito al vapor relleno de carne mechada con salsa barbacoa casera.', en: 'Steamed bun stuffed with shredded beef and homemade BBQ sauce.' }, price: 20 },
+        {
+          name: { es: 'Dumpling res barbacoa', en: 'BBQ beef dumpling' },
+          description: {
+            es: 'Bollito al vapor relleno de carne mechada con salsa barbacoa casera.',
+            en: 'Steamed bun stuffed with shredded beef and homemade BBQ sauce.',
+          },
+          price: 20,
+        },
         { name: { es: 'Dumpling pollo strogonoff', en: 'Chicken stroganoff dumpling' }, price: 20 },
-        { name: { es: 'Baozi lentejas y hongos vegano', en: 'Vegan lentil and mushroom baozi' }, price: 20 },
+        {
+          name: { es: 'Baozi lentejas y hongos vegano', en: 'Vegan lentil and mushroom baozi' },
+          price: 20,
+        },
         { name: { es: 'Dumpling dulce de leche', en: 'Dulce de leche dumpling' }, price: 20 },
         { name: { es: '6 mini taiyaki Nutella', en: '6 mini Nutella taiyaki' }, price: 38 },
         { name: { es: 'Cappuccino', en: 'Cappuccino' }, price: 22 },
@@ -2885,12 +3256,13 @@ export const demoItems: Item[] = [
     categoryIds: catIds('meats', 'international'),
     categories: [cat('meats'), cat('international')],
     tags: ['pollo frito', 'tenders', 'fast food', 'combo'],
-    lat: -17.3840,
-    lng: -66.1610,
+    lat: -17.384,
+    lng: -66.161,
     address: 'Av. Pando, Cochabamba',
     phone: '+591 4 400 0020',
     whatsapp: '+591 70000020',
-    website: 'https://www.pedidosya.com.bo/restaurantes/cochabamba/roastandrollxpress-203708e2-76ef-40b1-aced-2bc1264533ae-menu',
+    website:
+      'https://www.pedidosya.com.bo/restaurantes/cochabamba/roastandrollxpress-203708e2-76ef-40b1-aced-2bc1264533ae-menu',
     instagram: '@rfccochabamba',
     facebook: 'rfccochabamba',
     tiktok: undefined,
@@ -2912,16 +3284,33 @@ export const demoItems: Item[] = [
     isFeatured: false,
     featuredUntil: null,
     sourceName: 'seed',
-    sourceUrl: 'https://www.pedidosya.com.bo/restaurantes/cochabamba/roastandrollxpress-203708e2-76ef-40b1-aced-2bc1264533ae-menu',
+    sourceUrl:
+      'https://www.pedidosya.com.bo/restaurantes/cochabamba/roastandrollxpress-203708e2-76ef-40b1-aced-2bc1264533ae-menu',
     verifiedAt: daysFromNow(-1),
     createdAt: daysFromNow(-20),
     updatedAt: daysFromNow(-1),
-    images: [image('11111111-1111-4111-8111-111111111120', 'photo-1562967914-608f82629710', 'Pollo frito crocante', 0)],
+    images: [
+      image(
+        '11111111-1111-4111-8111-111111111120',
+        'photo-1562967914-608f82629710',
+        'Pollo frito crocante',
+        0,
+      ),
+    ],
     foodDetails: {
       dishes: [
-        { name: { es: 'Pipocas + papas + salsa golf', en: 'Popcorn chicken + fries + golf sauce' }, price: 27 },
-        { name: { es: 'Doble presa + papa + salsa golf', en: 'Double piece + fries + golf sauce' }, price: 29 },
-        { name: { es: 'Rosty mix (4 presas + 6 tenders)', en: 'Rosty mix (4 pieces + 6 tenders)' }, price: 75 },
+        {
+          name: { es: 'Pipocas + papas + salsa golf', en: 'Popcorn chicken + fries + golf sauce' },
+          price: 27,
+        },
+        {
+          name: { es: 'Doble presa + papa + salsa golf', en: 'Double piece + fries + golf sauce' },
+          price: 29,
+        },
+        {
+          name: { es: 'Rosty mix (4 presas + 6 tenders)', en: 'Rosty mix (4 pieces + 6 tenders)' },
+          price: 75,
+        },
         { name: { es: 'Xtreme duo (6 presas)', en: 'Xtreme duo (6 pieces)' }, price: 95 },
         { name: { es: '6 tenders + papas', en: '6 tenders + fries' }, price: 31 },
         { name: { es: '10 tenders + papas', en: '10 tenders + fries' }, price: 41 },
@@ -2979,7 +3368,14 @@ export const demoItems: Item[] = [
     verifiedAt: daysFromNow(-1),
     createdAt: daysFromNow(-20),
     updatedAt: daysFromNow(-1),
-    images: [wikiImage('11111111-1111-4111-8111-111111111121', 'Salteñas in Urbarí - Santa Cruz de la Sierra, Bolivia.jpg', 'Salteñas y empanadas', 0)],
+    images: [
+      wikiImage(
+        '11111111-1111-4111-8111-111111111121',
+        'Salteñas in Urbarí - Santa Cruz de la Sierra, Bolivia.jpg',
+        'Salteñas y empanadas',
+        0,
+      ),
+    ],
     foodDetails: {
       dishes: [
         { name: { es: 'Salteña de carne', en: 'Beef salteña' }, price: 10 },
@@ -3040,10 +3436,24 @@ export const demoItems: Item[] = [
     verifiedAt: daysFromNow(-1),
     createdAt: daysFromNow(-20),
     updatedAt: daysFromNow(-1),
-    images: [wikiImage('11111111-1111-4111-8111-111111111122', 'Pique Macho Bolivia.jpg', 'Pique macho', 0)],
+    images: [
+      wikiImage(
+        '11111111-1111-4111-8111-111111111122',
+        'Pique Macho Bolivia.jpg',
+        'Pique macho',
+        0,
+      ),
+    ],
     foodDetails: {
       dishes: [
-        { name: { es: 'Pique macho', en: 'Pique macho' }, description: { es: 'Carne de res, salchicha, papas fritas, cebolla, tomate, locoto y huevo.', en: 'Beef, sausage, fries, onion, tomato, locoto and egg.' }, price: 70 },
+        {
+          name: { es: 'Pique macho', en: 'Pique macho' },
+          description: {
+            es: 'Carne de res, salchicha, papas fritas, cebolla, tomate, locoto y huevo.',
+            en: 'Beef, sausage, fries, onion, tomato, locoto and egg.',
+          },
+          price: 70,
+        },
         { name: { es: 'Pique especial', en: 'Special pique' }, price: 90 },
         { name: { es: 'Silpancho', en: 'Silpancho' }, price: 35 },
         { name: { es: 'Chicharrón', en: 'Chicharrón' }, price: 55 },
@@ -3069,8 +3479,8 @@ export const demoItems: Item[] = [
     categoryIds: catIds('traditional', 'meats'),
     categories: [cat('traditional'), cat('meats')],
     tags: ['pique macho', 'silpancho', 'quinta', 'family'],
-    lat: -17.3760,
-    lng: -66.1510,
+    lat: -17.376,
+    lng: -66.151,
     address: 'Miraflores, Cochabamba',
     phone: '+591 4 400 0023',
     whatsapp: '+591 70000023',
@@ -3100,7 +3510,14 @@ export const demoItems: Item[] = [
     verifiedAt: daysFromNow(-1),
     createdAt: daysFromNow(-20),
     updatedAt: daysFromNow(-1),
-    images: [wikiImage('11111111-1111-4111-8111-111111111123', 'Pique macho.jpg', 'Pique macho tradicional', 0)],
+    images: [
+      wikiImage(
+        '11111111-1111-4111-8111-111111111123',
+        'Pique macho.jpg',
+        'Pique macho tradicional',
+        0,
+      ),
+    ],
     foodDetails: {
       dishes: [
         { name: { es: 'Pique macho', en: 'Pique macho' }, price: 65 },
@@ -3129,8 +3546,8 @@ export const demoItems: Item[] = [
     categoryIds: catIds('traditional', 'meats'),
     categories: [cat('traditional'), cat('meats')],
     tags: ['silpancho', 'traditional', 'almuerzo', 'económico'],
-    lat: -17.3950,
-    lng: -66.1630,
+    lat: -17.395,
+    lng: -66.163,
     address: 'Cochabamba',
     phone: '+591 4 400 0024',
     whatsapp: '+591 70000024',
@@ -3160,12 +3577,22 @@ export const demoItems: Item[] = [
     verifiedAt: daysFromNow(-1),
     createdAt: daysFromNow(-20),
     updatedAt: daysFromNow(-1),
-    images: [wikiImage('11111111-1111-4111-8111-111111111124', 'Silpancho Cochabambino.jpg', 'Silpancho con arroz y papa', 0)],
+    images: [
+      wikiImage(
+        '11111111-1111-4111-8111-111111111124',
+        'Silpancho Cochabambino.jpg',
+        'Silpancho con arroz y papa',
+        0,
+      ),
+    ],
     foodDetails: {
       dishes: [
         { name: { es: 'Silpancho personal', en: 'Personal silpancho' }, price: 30 },
         { name: { es: 'Súper silpancho', en: 'Super silpancho' }, price: 45 },
-        { name: { es: 'Mega silpancho (para compartir)', en: 'Mega silpancho (to share)' }, price: 75 },
+        {
+          name: { es: 'Mega silpancho (para compartir)', en: 'Mega silpancho (to share)' },
+          price: 75,
+        },
         { name: { es: 'Silpancho de pollo', en: 'Chicken silpancho' }, price: 35 },
       ],
       dietaryTags: [],
@@ -3190,7 +3617,7 @@ export const demoItems: Item[] = [
     categories: [cat('international'), cat('meats')],
     tags: ['burger', 'artesanal', 'papas cajun', 'fast food'],
     lat: -17.3833,
-    lng: -66.1580,
+    lng: -66.158,
     address: 'Cochabamba',
     phone: '+591 4 400 0025',
     whatsapp: '+591 70000025',
@@ -3220,11 +3647,32 @@ export const demoItems: Item[] = [
     verifiedAt: daysFromNow(-1),
     createdAt: daysFromNow(-20),
     updatedAt: daysFromNow(-1),
-    images: [image('11111111-1111-4111-8111-111111111125', 'photo-1550547660-d9450f859349', 'Hamburguesa artesanal', 0)],
+    images: [
+      image(
+        '11111111-1111-4111-8111-111111111125',
+        'photo-1550547660-d9450f859349',
+        'Hamburguesa artesanal',
+        0,
+      ),
+    ],
     foodDetails: {
       dishes: [
-        { name: { es: 'Americana con papas', en: 'American with fries' }, description: { es: 'Pan de papa, doble carne, doble queso americano, cebolla, pepinillos, ketchup y mostaza. Incluye papas cajun.', en: 'Potato bun, double patty, double American cheese, onion, pickles, ketchup and mustard. Includes cajun fries.' }, price: 44 },
-        { name: { es: 'NYC con papas', en: 'NYC with fries' }, description: { es: 'Doble carne, doble queso americano, cebolla grillada, pepinillos y doble salsa original.', en: 'Double patty, double American cheese, grilled onion, pickles and double original sauce.' }, price: 48 },
+        {
+          name: { es: 'Americana con papas', en: 'American with fries' },
+          description: {
+            es: 'Pan de papa, doble carne, doble queso americano, cebolla, pepinillos, ketchup y mostaza. Incluye papas cajun.',
+            en: 'Potato bun, double patty, double American cheese, onion, pickles, ketchup and mustard. Includes cajun fries.',
+          },
+          price: 44,
+        },
+        {
+          name: { es: 'NYC con papas', en: 'NYC with fries' },
+          description: {
+            es: 'Doble carne, doble queso americano, cebolla grillada, pepinillos y doble salsa original.',
+            en: 'Double patty, double American cheese, grilled onion, pickles and double original sauce.',
+          },
+          price: 48,
+        },
         { name: { es: 'Papas cajun', en: 'Cajun fries' }, price: 18 },
       ],
       dietaryTags: [],
@@ -3248,8 +3696,8 @@ export const demoItems: Item[] = [
     categoryIds: catIds('traditional', 'meats'),
     categories: [cat('traditional'), cat('meats')],
     tags: ['planchita', 'charque', 'pique macho', 'tradición'],
-    lat: -17.4030,
-    lng: -66.1420,
+    lat: -17.403,
+    lng: -66.142,
     address: 'Calle Pacara, Pasaje E, lado Campo Ferial, Cochabamba',
     phone: '+591 779 090 38',
     whatsapp: '+591 77909038',
@@ -3279,10 +3727,24 @@ export const demoItems: Item[] = [
     verifiedAt: daysFromNow(-1),
     createdAt: daysFromNow(-20),
     updatedAt: daysFromNow(-1),
-    images: [image('11111111-1111-4111-8111-111111111126', 'photo-1558030006-450675393462', 'Carne a la plancha', 0)],
+    images: [
+      image(
+        '11111111-1111-4111-8111-111111111126',
+        'photo-1558030006-450675393462',
+        'Carne a la plancha',
+        0,
+      ),
+    ],
     foodDetails: {
       dishes: [
-        { name: { es: 'Planchita', en: 'Planchita' }, description: { es: 'Carne a la plancha con papas, ensalada y llajua.', en: 'Grilled beef with potatoes, salad and llajua.' }, price: 35 },
+        {
+          name: { es: 'Planchita', en: 'Planchita' },
+          description: {
+            es: 'Carne a la plancha con papas, ensalada y llajua.',
+            en: 'Grilled beef with potatoes, salad and llajua.',
+          },
+          price: 35,
+        },
         { name: { es: 'Planchita especial', en: 'Special planchita' }, price: 50 },
         { name: { es: 'Charque', en: 'Charque' }, price: 45 },
         { name: { es: 'Pique macho', en: 'Pique macho' }, price: 65 },
@@ -3339,7 +3801,14 @@ export const demoItems: Item[] = [
     verifiedAt: daysFromNow(-1),
     createdAt: daysFromNow(-20),
     updatedAt: daysFromNow(-1),
-    images: [wikiImage('11111111-1111-4111-8111-111111111127', 'Silpancho cochalo.jpg', 'Silpancho cochabambino', 0)],
+    images: [
+      wikiImage(
+        '11111111-1111-4111-8111-111111111127',
+        'Silpancho cochalo.jpg',
+        'Silpancho cochabambino',
+        0,
+      ),
+    ],
     foodDetails: {
       dishes: [
         { name: { es: 'Silpancho', en: 'Silpancho' }, price: 30 },
