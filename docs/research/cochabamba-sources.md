@@ -217,3 +217,43 @@ Prices in BOB where published. **UPCOMING** = after 2026-11-24; **PAST** = befor
 | 15       | Bolivia Digna (volunteer)                | Volunteer  | First-party schedule, central address, direct email/phone, low-commitment local fit           |
 
 **Next batch after QA:** FEXCO 2027 (Apr–May 2027) for the events category, plus TodoTix-verified Airbag/Steve Aoki/OFC once browser checks confirm dates and prices.
+
+---
+
+## 8. Second sourced batch — Google Maps + Wikipedia (2026-11-24)
+
+These 24 additions were read from public Google Maps results and Spanish Wikipedia articles on 2026-11-24. Google Maps was used **only** for existence, category, address fragment, rating and the coordinates embedded in the place links; no phone number, price, dish or opening hour was inferred from a "closed/opens at" snippet. Wikipedia supplied existence, history, address/area and article coordinates; the Museo Francisco de Viedma coordinate came from OSM way 577946443 because its article has no coordinate. All rows are `status: published` in the demo catalogue with `sourceName`, `sourceUrl` and `verifiedAt`; they are leads for field verification, not verified real businesses.
+
+### 8.1 Restaurants from Google Maps
+
+| Name                              | Category                       | Address / area                            | Rating (reviews) | Coords                   | Source      |
+| --------------------------------- | ------------------------------ | ----------------------------------------- | ---------------- | ------------------------ | ----------- |
+| Kansas Grill & Bar                | Restaurante                    | Trinidad                                  | 4.3 (1,306)      | -17.3758743, -66.1578637 | Google Maps |
+| Restaurant Suiza                  | Restaurante                    | Av. José Ballivián 820                    | 4.5 (330)        | -17.3833970, -66.1586428 | Google Maps |
+| Las Moras Parrilla                | Barbacoa                       | Av. Melchor Urquidi 1249                  | 4.2 (1,526)      | -17.3761190, -66.1499290 | Google Maps |
+| Marvinos Restaurant               | Restaurante                    | JRGW+C85, centro                          | 4.6 (364)        | -17.3739836, -66.1541334 | Google Maps |
+| Da Vinci Restaurante              | Restaurante                    | C. Antezana 763                           | 4.4 (1,090)      | -17.3840997, -66.1552616 | Google Maps |
+| Denver Restaurant                 | Pub restaurante                | Felix Aranibar 1439                       | 4.3 (558)        | -17.3804135, -66.1658822 | Google Maps |
+| BURGERHAUS & CAFÉ                 | Hamburguesería                 | JVF2+F59                                  | 4.5 (859)        | -17.3763294, -66.1495292 | Google Maps |
+| El Bosque de las Hadas            | Restaurante familiar           | Av. Uyuni / Blvd. Recoleta                | 4.4 (1,634)      | -17.3793067, -66.1533927 | Google Maps |
+| Paqui's Restaurant sucursal Pando | Restaurante                    | Pando                                     | 4.8 (4,659)      | -17.3629698, -66.1507722 | Google Maps |
+| La Playa Cevichería y Marisquería | Cocina latinoamericana moderna | Pje. Vicuña 1438, frente a Mercado Ingavi | 4.3 (1,857)      | -17.3900552, -66.1701242 | Google Maps |
+| Patanegra, cocina española        | Restaurante                    | Paseo Aranjuez, Av. América 488           | 4.3 (204)        | -17.3731677, -66.1549130 | Google Maps |
+| 1941 Gastroteca                   | Restaurante                    | Av. Salamanca                             | 4.5 (97)         | -17.3849023, -66.1537442 | Google Maps |
+| Roast & Roll                      | Restaurante                    | Ayacucho 0781                             | 4.4 (1,934)      | -17.3844198, -66.1606265 | Google Maps |
+| La Cochabambina Restaurante       | Restaurante                    | Felix Aranibar 1450                       | 4.1 (238)        | -17.3802509, -66.1654281 | Google Maps |
+
+### 8.2 Heritage places from Wikipedia
+
+| Place                      | Article facts used                                                                                                                  | Coords                   | Image file                                                                         | Source                               |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | ---------------------------------------------------------------------------------- | ------------------------------------ |
+| Casona Santivañez          | Museo histórico y centro cultural municipal; casona colonial de 1770–1845                                                           | -17.3945860, -66.1590710 | `Casona_Santivañez_de_Cochabamba.jpg`                                              | es.wikipedia.org                     |
+| Catedral de San Sebastián  | Templo principal de la arquidiócesis; construida a principios del siglo XVIII sobre un templo del siglo XVI; Plaza 14 de Septiembre | -17.3945333, -66.1571389 | `Catedral_de_San_Sebastián,_Cochabamba_full.jpg`                                   | es.wikipedia.org                     |
+| Templo de La Merced        | Iglesia en Juan de la Rosa y Beijing, Sarco; monumento nacional (1967)                                                              | -17.3735150, -66.1814060 | `Templo_Sarco.jpg`                                                                 | es.wikipedia.org                     |
+| Plaza del Granado          | Plaza colonial en Baptista y Ecuador; convento de Santa Teresa y monumento de 1909                                                  | -17.3905000, -66.1579000 | `Estatua_del_obispo_al_frente_al_convento_de_Santa_Teresa,_construido_en_1760.jpg` | es.wikipedia.org                     |
+| Templo de San Francisco    | Templo del siglo XVI; monumento nacional (1967)                                                                                     | -17.3924150, -66.1554430 | `IGLESIA_SAN_FRANCISCO,_HOGAR_DE_DESAMPARADOS.JPG`                                 | es.wikipedia.org                     |
+| Museo Francisco de Viedma  | Museo de historia de la medicina fundado en 1996; 10 salas y >1,000 objetos                                                         | -17.3874098, -66.1503671 | `Museo_de_la_historia_de_la_medicina_Don_Francisco_Viedma.jpg`                     | es.wikipedia.org + OSM way 577946443 |
+| Templo de Santa Clara      | Templo neogótico reconstruido 1912–1918; atractivo histórico                                                                        | -17.3923340, -66.1550560 | `Iglesia_Santa_Clara_Cochabamba_-_Bolivia.jpg`                                     | es.wikipedia.org                     |
+| Teatro Achá                | Teatro 1862–1864; fachada art nouveau 1918–1919; monumento nacional                                                                 | -17.3927280, -66.1568260 | `Interior_teatro_Acha.jpg`                                                         | es.wikipedia.org                     |
+| Templo de San Juan de Dios | Templo católico patrimonial de Cochabamba                                                                                           | -17.3967150, -66.1557860 | `Iglesia_de_San_Juan_de_Dios_de_la_Ciudad_de_Cochabamba_7.jpg`                     | es.wikipedia.org                     |
+| Capilla del Señor de Wilke | Capilla católica patrimonial de Cochabamba                                                                                          | -17.3954167, -66.1512500 | `Croquis_de_la_capilla_del_señor_de_wilke.jpg`                                     | es.wikipedia.org                     |

@@ -7,7 +7,11 @@ import { demoItems, seedMeta } from '@/lib/demo/seed';
 const additions =
   process.env.QUEPLAN_FULL_SEED === '1'
     ? demoItems
-    : demoItems.filter((item) => item.id.startsWith('55555555-'));
+    : demoItems.filter((item) =>
+        process.env.QUEPLAN_SEED_GROUP === 'new-sources'
+          ? /^(66666666|77777777)-/.test(item.id)
+          : /^(55555555|66666666|77777777)-/.test(item.id),
+      );
 const reference = new Date(seedMeta.generatedAt).getTime();
 
 function imageUuid(id: string): string {

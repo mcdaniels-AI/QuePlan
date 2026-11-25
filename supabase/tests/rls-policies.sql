@@ -125,7 +125,7 @@ begin
 end $$;
 
 select
-  case when count(*) = 61 then 'PASS' else 'FAIL' end as seed_parity,
+  case when count(*) = 85 then 'PASS' else 'FAIL' end as seed_parity,
   count(*) as items
 from public.items;
 

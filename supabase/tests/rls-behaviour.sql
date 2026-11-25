@@ -40,7 +40,7 @@ values ('manual', 'rls-test', '{"name":"RLS test","type":"food"}'::jsonb);
 -- ── Anonymous ────────────────────────────────────────────────────────────────
 set local role anon;
 select pg_temp.assert(
-  (select count(*) from public.items where status = 'published') = 60,
+  (select count(*) from public.items where status = 'published') = 84,
   'anon sees exactly the published items'
 );
 select pg_temp.assert(

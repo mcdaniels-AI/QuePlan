@@ -15,7 +15,7 @@ This document consolidates the four research streams into one contract. Detailed
 
 1. **Anonymous-first.** Swipe, save, map, filters, reports and missions work with no login. Spanish is the default; English is opt-in and persisted locally and in the profile.
 2. **Two modes, one contract.** Demo mode (local seed + localStorage) and Supabase mode (PostGIS + RLS) both implement `QuePlanApi`. Demo mode is the public deployment; cloud mode is the production path once environment variables and migrations are applied.
-3. **Real, sourced catalogue.** Demo seed is canonical for the demo (61 Cochabamba items). Items carry `sourceName`, `sourceUrl` and `verifiedAt`; placeholder phone numbers and URLs are stripped. Coordinates are used only when OSM-verified or documented by a first-party source.
+3. **Real, sourced catalogue.** Demo seed is canonical for the demo (85 Cochabamba items). Items carry `sourceName`, `sourceUrl` and `verifiedAt`; placeholder phone numbers and URLs are stripped. Coordinates are used only when OSM-verified or documented by a first-party source.
 4. **Map contract.** Google Maps is primary; Leaflet + Esri dark tiles are the automatic fallback. Marker contract: food red, free place green, paid place blue, event orange + glow, volunteering violet + glow. Mini-card → shared detail sheet, directions deep link.
 5. **Ingestion never publishes.** Google Places, OSM, events and caption extraction create pending candidates only; approval creates a **draft** for human review.
 6. **Explainability over gamification.** The swipe card shows why it appeared (distance, price, rating, event date). Undo stays free. `$bombones` rewards are local and login-free.
@@ -46,7 +46,7 @@ Completed this cycle:
 - Google Maps primary map with dark style, typed SVG markers, clustering and Leaflet fallback.
 - Shared map explorer: search, type chips with counts, legend, result list, recentre and location.
 - Marker unit tests, swipe explainability chip, English localization on cards/detail.
-- 61 sourced Cochabamba items (restaurants, places, events, volunteer missions), placeholder contacts removed; all 61 generated into `supabase/seed.sql`.
+- 85 sourced Cochabamba items (restaurants, places, events, volunteer missions), placeholder contacts removed; all 85 generated into `supabase/seed.sql`.
 - P0 cloud fixes: `is_volunteer` in the base migration, security-definer report rate-limit trigger.
 - Candidate approval now creates a draft; city is preserved on remote saves.
 - Profile language sync on login; mission claim state now refreshes immediately; entry chunk reduced from 532 kB to 311 kB via new manual chunks.
@@ -54,9 +54,9 @@ Completed this cycle:
 
 Completed in later cycles:
 
-- SQL seed parity: 61 rows in `supabase/seed.sql` and in the remote database, generated from the demo catalogue.
+- SQL seed parity: 85 rows in `supabase/seed.sql` and in the remote database, generated from the demo catalogue.
 - Editor/admin least privilege applied in `20261124000000_least_privilege.sql`; the admin UI now hides candidate approvals and feature flags from editors, and a demo editor login is available for verification.
-- Applied to remote: RLS hardening, least privilege, remote sync, deck volunteering and the full 61-item seed. Remote matches demo mode (61 items, 2 volunteer missions).
+- Applied to remote: RLS hardening, least privilege, remote sync, deck volunteering and the full 85-item seed. Remote matches demo mode (85 items, 2 volunteer missions).
 - `get_deck` exposes `isVolunteer`/`bombonesReward` after remote re-application.
 - SQL/TypeScript date presets aligned; Esri tiles cached in the service worker; admin form validates `priceMin <= priceMax` and ISO event dates.
 - Vercel SPA rewrite added so `/map`, `/saved`, `/admin`, `/p/:slug` and other deep links return 200 instead of 404.
@@ -73,11 +73,11 @@ Open build items:
 
 ### Phase 3 — Verify (continuous)
 
-Green gates at last run: `typecheck`, `lint`, `format:check`, 64 unit tests, `build`, `check:secrets`, 80 demo-mode Playwright passes (26 skipped), 74 cloud-mode passes (32 demo/Leaflet-only skips), remote RLS structural, behavioural and rate-limit checks. Cloud-mode reports/analytics written with the `e2e-cloud-` session prefix were deleted; table counts returned to baseline (0 reports, 272 analytics events, 0 actions).
+Green gates at last run: `typecheck`, `lint`, `format:check`, 64 unit tests, `build`, `check:secrets`, 80 demo-mode Playwright passes (26 skipped), 74 cloud-mode passes (32 demo/Leaflet-only skips), remote RLS structural, behavioural and rate-limit checks. The remote database was synced to the 85-item catalogue. Cloud-mode reports/analytics written with the `e2e-cloud-` session prefix were deleted; table counts returned to baseline (85 published items, 0 reports, 272 analytics events, 0 actions).
 
 Required before release:
 
-- Executed evidence for AT-33…37: production browser check confirmed the dark Google map with 61 markers on 2026-11-24; Playwright verifies the Leaflet fallback, marker legend, keyboard marker activation, mini-card → shared detail, type chips/count sync, recentre and geolocation coordinates.
+- Executed evidence for AT-33…37: production browser check confirmed the dark Google map with 85 markers on 2026-11-25; Playwright verifies the Leaflet fallback, marker legend, keyboard marker activation, mini-card → shared detail, type chips/count sync, recentre and geolocation coordinates.
 - Keyboard/gesture/undo/reset, detail CTAs, reports, CSV, candidate approval, missions, offline and `/?item=` deep links covered; cloud-mode E2E verifies the anonymous remote deck, local action storage, remote analytics and anonymous report insertion (rows cleaned up afterwards).
 - axe AA audit executed for six routes in light and dark themes (serious/critical violations resolved).
 - RLS isolation for anonymous/user/editor/admin covered by structural and transactional behavioural checks, plus the anonymous report rate-limit test; popup escaping, URL schemes, forged localStorage, negative bombones and server-key leakage have unit/bundle checks.

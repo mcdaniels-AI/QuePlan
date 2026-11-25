@@ -29,7 +29,7 @@ npm run dev
 # http://localhost:5173
 ```
 
-That's it. The app opens on the swipe deck with 61 Cochabamba items (real, sourced restaurants, places, events and volunteer missions).
+That's it. The app opens on the swipe deck with 85 Cochabamba items (sourced restaurants, places, events and volunteer missions; see `docs/research/cochabamba-sources.md`).
 
 To explore the admin panel in demo mode: **Perfil → Entrar como admin demo**, then `/admin`.
 
@@ -112,7 +112,7 @@ src/
 └── i18n locales         es.json / en.json (all UI strings)
 supabase/
 ├── migrations/          Schema, RLS, RPCs, storage policies
-├── seed.sql             61 Cochabamba items generated from the demo catalogue + taxonomy + flags
+├── seed.sql             85 Cochabamba items generated from the demo catalogue + taxonomy + flags
 └── functions/           Google Places, OSM, events, extraction, proxy, freshness
 ```
 
@@ -158,11 +158,11 @@ The SQL responses are camelCase JSON that matches the Zod domain schemas — cha
 
 ### 3. Seed
 
-`supabase/seed.sql` is idempotent for seed rows (`source_name = 'seed'`) and inserts:
+`supabase/seed.sql` is idempotent for generated rows (`source_name = 'seed'` plus explicit sourced ids) and inserts:
 
 - Bolivia + Cochabamba / La Paz / Santa Cruz
 - 19 categories across food/place/event
-- 61 published Cochabamba items with images and type details, generated from `src/lib/demo/seed.ts` (`QUEPLAN_FULL_SEED=1 npx vite-node scripts/generate-sql-additions.ts`)
+- 85 published Cochabamba items with images and type details, generated from `src/lib/demo/seed.ts` (`QUEPLAN_FULL_SEED=1 npx vite-node scripts/generate-sql-additions.ts`)
 - Feature flags (sponsored off, analytics on)
 - Two example event sources
 
