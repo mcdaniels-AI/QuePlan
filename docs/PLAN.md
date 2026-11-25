@@ -73,7 +73,7 @@ Open build items:
 
 ### Phase 3 — Verify (continuous)
 
-Green gates at last run: `typecheck`, `lint`, `format:check`, 55 unit tests, `build`, 60 Playwright runs (33 scenarios: 26 on both devices, 6 mobile-only touch-target checks, 1 offline check on both devices), remote RLS structural, behavioural and rate-limit checks.
+Green gates at last run: `typecheck`, `lint`, `format:check`, 55 unit tests, `build`, 64 Playwright runs (35 scenarios: 28 on both devices, 6 mobile-only touch-target checks, 1 offline check on both devices), remote RLS structural, behavioural and rate-limit checks.
 
 Required before release:
 
