@@ -1,0 +1,43 @@
+import { expect, test, type Page } from '@playwright/test';
+
+async function openMap(page: Page) {
+  await page.addInitScript(() => {
+    window.localStorage.setItem('queplan.consent.v1', JSON.stringify('essential'));
+    window.localStorage.setItem('queplan.hint-seen.v1', JSON.stringify(true));
+    window.localStorage.setItem('queplan.lang', JSON.stringify('es'));
+  });
+  await page.goto('/map');
+  await expect(page.locator('.leaflet-container, .gm-style').first()).toBeVisible();
+  await expect(page.getByText('61 planes en el mapa')).toBeVisible();
+  // Let the initial fitBounds animation settle before interacting with markers.
+  await page.waitForTimeout(400);
+}
+
+test('a marker mini-card opens the shared detail sheet', async ({ page }) => {
+  await openMap(page);
+  const marker = page.locator('.queplan-marker').first();
+  await expect(marker).toBeVisible();
+  await marker.focus();
+  await page.keyboard.press('Enter');
+
+  const popup = page.locator('.leaflet-popup');
+  await expect(popup).toBeVisible();
+  await expect(popup.getByRole('button', { name: 'Ver detalles' })).toBeVisible();
+  await expect(async () => {
+    await popup.locator('[data-detail]').click({ force: true });
+  }).toPass();
+  await expect(page.getByRole('dialog')).toBeVisible();
+});
+
+test('type chips and legend keep the map result count in sync', async ({ page }) => {
+  await openMap(page);
+  await expect(page.getByText('61 planes en el mapa')).toBeVisible();
+  await page
+    .getByRole('button', { name: /Comida/ })
+    .first()
+    .click();
+  await expect(page.getByText('29 de 61 planes')).toBeVisible();
+  await expect(page.getByText('Voluntariado (misión)', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Centrar en la ciudad' }).click();
+  await expect(page.getByText('29 de 61 planes')).toBeVisible();
+});
