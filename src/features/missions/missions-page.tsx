@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Seo } from '@/components/common/seo';
 import { PageHeader } from '@/components/common/page-header';
@@ -85,7 +85,7 @@ function MissionCard({
   locale: 'es' | 'en';
   t: (key: string, opts?: Record<string, unknown>) => string;
 }) {
-  const claimed = hasClaimedMission(mission.id);
+  const [claimed, setClaimed] = useState(() => hasClaimedMission(mission.id));
   const reward = mission.bombonesReward ?? 0;
 
   return (
@@ -123,6 +123,7 @@ function MissionCard({
             if (claimed) return;
             const result = claimMission(mission.id, reward);
             if (result.claimed) {
+              setClaimed(true);
               toast.success(t('detail.missionReward', { amount: reward, balance: result.balance }));
             }
           }}

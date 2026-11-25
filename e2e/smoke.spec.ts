@@ -48,6 +48,35 @@ test.describe('QuePlan smoke', () => {
     await expect(page.getByRole('heading', { name: 'Perfil', level: 1 })).toBeVisible();
   });
 
+  test('keyboard shortcuts skip and undo a card', async ({ page }) => {
+    await page.goto('/');
+    await dismissOverlays(page);
+    const original = await page.getByRole('heading', { level: 2 }).first().innerText();
+
+    await page.keyboard.press('ArrowLeft');
+    await expect(page.getByText('Plan descartado')).toBeVisible();
+
+    await page.keyboard.press('z');
+    await expect(page.getByText('Tarjeta recuperada')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2 }).first()).toHaveText(original);
+  });
+
+  test('a volunteer mission can be claimed and stays claimed', async ({ page }) => {
+    await page.goto('/missions');
+    await dismissOverlays(page);
+    await expect(
+      page.getByRole('heading', { name: 'Misiones voluntarias', level: 1 }),
+    ).toBeVisible();
+
+    await page
+      .getByRole('button', { name: /Completar misión/ })
+      .first()
+      .click();
+    await expect(page.getByText('Misión completada').first()).toBeVisible();
+    await page.reload();
+    await expect(page.getByText('Misión completada').first()).toBeVisible();
+  });
+
   test('map search narrows the result list', async ({ page }) => {
     await page.goto('/map');
     await dismissOverlays(page);
