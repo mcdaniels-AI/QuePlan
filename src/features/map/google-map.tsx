@@ -101,6 +101,9 @@ export function GoogleMapCanvas({
             styles: DARK_STYLES,
           });
           mapRef.current = map;
+          // Google orders InfoWindows by latitude by default, which can render the
+          // marker card behind the tile layer in the southern hemisphere. Pin a high
+          // explicit zIndex so the selected info card always sits on top of the map.
           infoWindowRef.current = new google.maps.InfoWindow({ maxWidth: 280, zIndex: 1000 });
 
           void import('@googlemaps/markerclusterer')
