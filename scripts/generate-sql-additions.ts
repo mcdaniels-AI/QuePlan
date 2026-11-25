@@ -4,7 +4,10 @@
 import { createHash } from 'node:crypto';
 import { demoItems, seedMeta } from '@/lib/demo/seed';
 
-const additions = demoItems.filter((item) => item.id.startsWith('55555555-'));
+const additions =
+  process.env.QUEPLAN_FULL_SEED === '1'
+    ? demoItems
+    : demoItems.filter((item) => item.id.startsWith('55555555-'));
 const reference = new Date(seedMeta.generatedAt).getTime();
 
 function imageUuid(id: string): string {
