@@ -73,7 +73,7 @@ Open build items:
 
 ### Phase 3 — Verify (continuous)
 
-Green gates at last run: `typecheck`, `lint`, `format:check`, 64 unit tests, `build`, `check:secrets`, 64 demo-mode Playwright passes (10 skipped), 58 cloud-mode passes (16 demo/Leaflet-only skips), remote RLS structural, behavioural and rate-limit checks. Cloud-mode reports/analytics written with the `e2e-cloud-` session prefix were deleted; table counts returned to baseline (0 reports, 272 analytics events, 0 actions).
+Green gates at last run: `typecheck`, `lint`, `format:check`, 64 unit tests, `build`, `check:secrets`, 80 demo-mode Playwright passes (26 skipped), 74 cloud-mode passes (32 demo/Leaflet-only skips), remote RLS structural, behavioural and rate-limit checks. Cloud-mode reports/analytics written with the `e2e-cloud-` session prefix were deleted; table counts returned to baseline (0 reports, 272 analytics events, 0 actions).
 
 Required before release:
 
@@ -82,7 +82,7 @@ Required before release:
 - axe AA audit executed for six routes in light and dark themes (serious/critical violations resolved).
 - RLS isolation for anonymous/user/editor/admin covered by structural and transactional behavioural checks, plus the anonymous report rate-limit test; popup escaping, URL schemes, forged localStorage, negative bombones and server-key leakage have unit/bundle checks.
 - Core Web Vitals budgets (LCP < 2.5 s, CLS < 0.1, INP < 200 ms) verified on swipe and map.
-- 24 px WCAG 2.2 AA touch targets verified on six mobile routes; offline app-shell/deep-link navigation verified on both devices.
+- 24 px WCAG 2.2 AA touch targets verified on six mobile routes; layout verified at 360/390/768/1280/1440 px in both themes and locales with a 320 px detail-sheet check; offline app-shell/deep-link navigation verified on both devices.
 - Lighthouse budgets enforced by `npm run lighthouse`; last run scored performance 78, accessibility 100, best practices 100, SEO 100 (LCP 4.2 s, CLS 0, TBT 140 ms) on the throttled mobile preview.
 
 ## 5. Release gate

@@ -297,12 +297,12 @@ npm test            # 64 unit tests: filters, ranking, CSV, calendar, captions, 
 npm run lint
 npm run format:check
 npm run check:secrets
-npx playwright test # 64 passed, 10 skipped across Pixel 7 + Desktop Chrome
+npx playwright test # 80 passed, 26 skipped across Pixel 7 + Desktop Chrome
 ```
 
-Playwright covers: deck + skip, saved/map/profile routes, map mini-card → detail and filter/recentre sync, public item page and `/?item=` deep links, demo admin/editor roles, language toggle, plus axe AA audits of six routes in light and dark themes, 24 px mobile touch-target checks, offline/service-worker navigation, and Core Web Vitals budgets on swipe and map.
+Playwright covers: deck + skip, saved/map/profile routes, map mini-card → detail and filter/recentre sync, public item page and `/?item=` deep links, demo admin/editor roles, language toggle, plus axe AA audits of six routes in light and dark themes, 24 px mobile touch-target checks, viewport/theme/locale layout invariants (360–1440 px plus a 320 px detail sheet), offline/service-worker navigation, and Core Web Vitals budgets on swipe and map.
 
-To exercise the Supabase adapter instead, build with `.env.local` present and run `PLAYWRIGHT_CLOUD=1 npx playwright test`. That run passed 58 checks and skipped 16 demo-only/Leaflet-only expectations. Anonymous actions remain in `localStorage`; the two cloud checks deliberately write reports and analytics using an `e2e-cloud-` session prefix. Remove those rows afterwards:
+To exercise the Supabase adapter instead, build with `.env.local` present and run `PLAYWRIGHT_CLOUD=1 npx playwright test`. That run passed 74 checks and skipped 32 demo-only/Leaflet-only expectations. Anonymous actions remain in `localStorage`; the two cloud checks deliberately write reports and analytics using an `e2e-cloud-` session prefix. Remove those rows afterwards:
 
 ```bash
 SUPABASE_ACCESS_TOKEN=... supabase db query --remote --yes \
