@@ -69,7 +69,7 @@ Open build items:
 
 ### Phase 3 — Verify (continuous)
 
-Green gates at last run: `typecheck`, `lint`, `format:check`, 52 unit tests, `build`, 42 Playwright runs (21 scenarios × 2 devices), remote RLS structural checks.
+Green gates at last run: `typecheck`, `lint`, `format:check`, 52 unit tests, `build`, 46 Playwright runs (23 scenarios × 2 devices), remote RLS structural checks.
 
 Required before release:
 
@@ -77,7 +77,7 @@ Required before release:
 - Keyboard/gesture/undo/reset, detail CTAs, reports, CSV, candidate approval, missions, offline and cloud-mode E2E.
 - axe AA audit executed for six routes in light and dark themes (serious/critical violations resolved); Lighthouse and 44 px target checks still open.
 - RLS isolation tests for anonymous/user/editor/admin (structural checks executed; behavioural role tests still open).
-- Performance check: LCP < 2.5 s, CLS < 0.1, INP < 200 ms on mid-tier mobile.
+- Core Web Vitals budgets (LCP < 2.5 s, CLS < 0.1, INP < 200 ms) verified on swipe and map; Lighthouse still open.
 
 ## 5. Release gate
 
