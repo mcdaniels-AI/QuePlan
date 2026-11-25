@@ -47,6 +47,10 @@ async function assertVitals(page: Page) {
 }
 
 test('swipe deck stays within Core Web Vitals budgets', async ({ page }) => {
+  test.skip(
+    !!process.env.PLAYWRIGHT_CLOUD,
+    'remote API latency is excluded from the local demo budgets',
+  );
   await page.goto('/');
   await page.waitForLoadState('networkidle');
   await page.getByRole('button', { name: 'Pasar este plan' }).click();
@@ -54,6 +58,10 @@ test('swipe deck stays within Core Web Vitals budgets', async ({ page }) => {
 });
 
 test('map stays within Core Web Vitals budgets', async ({ page }) => {
+  test.skip(
+    !!process.env.PLAYWRIGHT_CLOUD,
+    'remote API latency is excluded from the local demo budgets',
+  );
   await page.goto('/map');
   await page.waitForLoadState('networkidle');
   await page

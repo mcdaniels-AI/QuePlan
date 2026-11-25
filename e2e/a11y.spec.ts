@@ -19,7 +19,11 @@ test.describe('Accessibility', () => {
       test(`${route} in ${theme} has no serious or critical axe violations`, async ({ page }) => {
         await prepare(page, theme);
         await page.goto(route);
-        await page.waitForLoadState('networkidle');
+        // Remote analytics/fetch connections never settle to networkidle in cloud mode.
+        await page.waitForLoadState(
+          process.env.PLAYWRIGHT_CLOUD ? 'domcontentloaded' : 'networkidle',
+        );
+        await expect(page.locator('main')).toBeVisible();
         const results = await new AxeBuilder({ page })
           .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
           .analyze();

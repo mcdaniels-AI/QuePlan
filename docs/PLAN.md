@@ -69,16 +69,16 @@ Completed in verification cycles:
 
 Open build items:
 
-- Deploy updated Edge Functions (`photo-proxy`, `event-ingest`, shared guards) once external deployment is authorised.
+- ~~Deploy updated Edge Functions (`photo-proxy`, `event-ingest`, shared guards) once external deployment is authorised.~~ Deployed on 2026-11-24; photo proxy returns an allowlisted WebP, blocks private hosts with 422, and all protected functions return 401 without auth.
 
 ### Phase 3 — Verify (continuous)
 
-Green gates at last run: `typecheck`, `lint`, `format:check`, 55 unit tests, `build`, 64 Playwright runs (35 scenarios: 28 on both devices, 6 mobile-only touch-target checks, 1 offline check on both devices), remote RLS structural, behavioural and rate-limit checks.
+Green gates at last run: `typecheck`, `lint`, `format:check`, 55 unit tests, `build`, 64 demo-mode Playwright passes (10 skipped), 58 cloud-mode passes (16 demo/Leaflet-only skips), remote RLS structural, behavioural and rate-limit checks. Cloud-mode reports/analytics written with the `e2e-cloud-` session prefix were deleted; table counts returned to baseline (0 reports, 272 analytics events, 0 actions).
 
 Required before release:
 
 - Executed evidence for AT-33…37: production browser check confirmed the dark Google map with 61 markers on 2026-11-24; Playwright verifies the Leaflet fallback, marker legend, keyboard marker activation, mini-card → shared detail, type chips/count sync, recentre and geolocation coordinates.
-- Keyboard/gesture/undo/reset, detail CTAs, reports, CSV, candidate approval, missions, offline and cloud-mode E2E.
+- Keyboard/gesture/undo/reset, detail CTAs, reports, CSV, candidate approval, missions, offline and `/?item=` deep links covered; cloud-mode E2E verifies the anonymous remote deck, local action storage, remote analytics and anonymous report insertion (rows cleaned up afterwards).
 - axe AA audit executed for six routes in light and dark themes (serious/critical violations resolved).
 - RLS isolation for anonymous/user/editor/admin covered by structural and transactional behavioural checks, plus the anonymous report rate-limit test.
 - Core Web Vitals budgets (LCP < 2.5 s, CLS < 0.1, INP < 200 ms) verified on swipe and map.

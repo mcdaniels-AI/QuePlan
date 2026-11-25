@@ -35,22 +35,23 @@ To explore the admin panel in demo mode: **Perfil → Entrar como admin demo**, 
 
 ### Scripts
 
-| Command                      | What it does                                                                            |
-| ---------------------------- | --------------------------------------------------------------------------------------- |
-| `npm run dev`                | Vite dev server on port 5173                                                            |
-| `npm run build`              | Type-check and produce a production build in `dist`                                     |
-| `npm run preview`            | Serve the production build on port 4173                                                 |
-| `npm run typecheck`          | Strict TypeScript, no emit                                                              |
-| `npm test`                   | Vitest unit tests                                                                       |
-| `npm run test:watch`         | Vitest in watch mode                                                                    |
-| `npm run e2e`                | Playwright smoke tests (mobile + desktop Chrome)                                        |
-| `npm run lighthouse`         | Lighthouse budgets against a running preview on :4173 (uses Playwright Chromium)        |
-| `npm run lint`               | ESLint, zero warnings allowed                                                           |
-| `npm run format`             | Prettier write                                                                          |
-| `npm run format:check`       | Prettier check                                                                          |
-| `npm run test:rls`           | Structural RLS checks on the linked Supabase project (requires `SUPABASE_ACCESS_TOKEN`) |
-| `npm run test:rls:behaviour` | Transactional anon/user/editor/admin RLS isolation checks (rolled back)                 |
-| `npm run icons`              | Regenerate PWA icons from the brand mark                                                |
+| Command                       | What it does                                                                            |
+| ----------------------------- | --------------------------------------------------------------------------------------- |
+| `npm run dev`                 | Vite dev server on port 5173                                                            |
+| `npm run build`               | Type-check and produce a production build in `dist`                                     |
+| `npm run preview`             | Serve the production build on port 4173                                                 |
+| `npm run typecheck`           | Strict TypeScript, no emit                                                              |
+| `npm test`                    | Vitest unit tests                                                                       |
+| `npm run test:watch`          | Vitest in watch mode                                                                    |
+| `npm run e2e`                 | Playwright smoke tests (mobile + desktop Chrome)                                        |
+| `npm run lighthouse`          | Lighthouse budgets against a running preview on :4173 (uses Playwright Chromium)        |
+| `npm run lint`                | ESLint, zero warnings allowed                                                           |
+| `npm run format`              | Prettier write                                                                          |
+| `npm run format:check`        | Prettier check                                                                          |
+| `npm run test:rls`            | Structural RLS checks on the linked Supabase project (requires `SUPABASE_ACCESS_TOKEN`) |
+| `npm run test:rls:behaviour`  | Transactional anon/user/editor/admin RLS isolation checks (rolled back)                 |
+| `npm run test:rls:rate-limit` | Transactional anonymous report rate-limit check (rolled back)                           |
+| `npm run icons`               | Regenerate PWA icons from the brand mark                                                |
 
 `npm run e2e` builds and previews automatically. Install browsers once with `npx playwright install chromium`.
 
@@ -294,10 +295,18 @@ npm run typecheck   # strict TS, no any
 npm test            # 55 unit tests: filters, ranking, CSV, calendar, captions, utils, markers, edge guards, dedupe
 npm run lint
 npm run format:check
-npx playwright test # 10 smoke tests on Pixel 7 + Desktop Chrome
+npx playwright test # 64 passed, 10 skipped across Pixel 7 + Desktop Chrome
 ```
 
 Playwright covers: deck + skip, saved/map/profile routes, map mini-card → detail and filter/recentre sync, public item page and `/?item=` deep links, demo admin/editor roles, language toggle, plus axe AA audits of six routes in light and dark themes, 24 px mobile touch-target checks, offline/service-worker navigation, and Core Web Vitals budgets on swipe and map.
+
+To exercise the Supabase adapter instead, build with `.env.local` present and run `PLAYWRIGHT_CLOUD=1 npx playwright test`. That run passed 58 checks and skipped 16 demo-only/Leaflet-only expectations. Anonymous actions remain in `localStorage`; the two cloud checks deliberately write reports and analytics using an `e2e-cloud-` session prefix. Remove those rows afterwards:
+
+```bash
+SUPABASE_ACCESS_TOKEN=... supabase db query --remote --yes \
+  "delete from public.reports where session_id like 'e2e-cloud-%'; \
+   delete from public.analytics_events where session_id like 'e2e-cloud-%';"
+```
 
 ---
 

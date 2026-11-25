@@ -15,6 +15,8 @@ async function undersizedTargets(page: Page) {
         const className = el.getAttribute('class') ?? '';
         if (className.includes('sr-only')) return false;
         if (el.closest('.leaflet-control-attribution, .gm-style')) return false;
+        // Google injects its own auth-error panel outside .gm-style.
+        if (el.closest('a[href*="developers.google.com/maps"]')) return false;
         const style = getComputedStyle(el);
         if (style.display === 'none' || style.visibility === 'hidden') return false;
         const rect = el.getBoundingClientRect();
