@@ -1,15 +1,16 @@
 import { z } from 'zod';
 import { storageKeys } from '@/lib/env';
 import { safeJsonParse } from '@/lib/utils';
-import type {
-  ActionMap,
-  AnalyticsEvent,
-  Category,
-  City,
-  FeatureFlags,
-  Filters,
-  Profile,
-  UserAction,
+import {
+  filtersSchema,
+  type ActionMap,
+  type AnalyticsEvent,
+  type Category,
+  type City,
+  type FeatureFlags,
+  type Filters,
+  type Profile,
+  type UserAction,
 } from '@/types';
 
 /** localStorage helpers that never throw (Safari private mode, quota, corrupted JSON). */
@@ -104,7 +105,8 @@ export function appendAnalytics(event: AnalyticsEvent): void {
 }
 
 export function readSavedFilters(): Filters | null {
-  return readJson<Filters | null>(storageKeys.filters, null);
+  const parsed = filtersSchema.safeParse(readJson<unknown>(storageKeys.filters, null));
+  return parsed.success ? parsed.data : null;
 }
 
 export function writeSavedFilters(filters: Filters): void {

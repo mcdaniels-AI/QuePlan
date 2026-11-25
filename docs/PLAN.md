@@ -39,7 +39,7 @@ This document consolidates the four research streams into one contract. Detailed
 
 All four research documents are written and consolidated here.
 
-### Phase 2 — Build (in progress)
+### Phase 2 — Build (complete)
 
 Completed this cycle:
 
@@ -73,14 +73,14 @@ Open build items:
 
 ### Phase 3 — Verify (continuous)
 
-Green gates at last run: `typecheck`, `lint`, `format:check`, 55 unit tests, `build`, 64 demo-mode Playwright passes (10 skipped), 58 cloud-mode passes (16 demo/Leaflet-only skips), remote RLS structural, behavioural and rate-limit checks. Cloud-mode reports/analytics written with the `e2e-cloud-` session prefix were deleted; table counts returned to baseline (0 reports, 272 analytics events, 0 actions).
+Green gates at last run: `typecheck`, `lint`, `format:check`, 64 unit tests, `build`, `check:secrets`, 64 demo-mode Playwright passes (10 skipped), 58 cloud-mode passes (16 demo/Leaflet-only skips), remote RLS structural, behavioural and rate-limit checks. Cloud-mode reports/analytics written with the `e2e-cloud-` session prefix were deleted; table counts returned to baseline (0 reports, 272 analytics events, 0 actions).
 
 Required before release:
 
 - Executed evidence for AT-33…37: production browser check confirmed the dark Google map with 61 markers on 2026-11-24; Playwright verifies the Leaflet fallback, marker legend, keyboard marker activation, mini-card → shared detail, type chips/count sync, recentre and geolocation coordinates.
 - Keyboard/gesture/undo/reset, detail CTAs, reports, CSV, candidate approval, missions, offline and `/?item=` deep links covered; cloud-mode E2E verifies the anonymous remote deck, local action storage, remote analytics and anonymous report insertion (rows cleaned up afterwards).
 - axe AA audit executed for six routes in light and dark themes (serious/critical violations resolved).
-- RLS isolation for anonymous/user/editor/admin covered by structural and transactional behavioural checks, plus the anonymous report rate-limit test.
+- RLS isolation for anonymous/user/editor/admin covered by structural and transactional behavioural checks, plus the anonymous report rate-limit test; popup escaping, URL schemes, forged localStorage, negative bombones and server-key leakage have unit/bundle checks.
 - Core Web Vitals budgets (LCP < 2.5 s, CLS < 0.1, INP < 200 ms) verified on swipe and map.
 - 24 px WCAG 2.2 AA touch targets verified on six mobile routes; offline app-shell/deep-link navigation verified on both devices.
 - Lighthouse budgets enforced by `npm run lighthouse`; last run scored performance 78, accessibility 100, best practices 100, SEO 100 (LCP 4.2 s, CLS 0, TBT 140 ms) on the throttled mobile preview.

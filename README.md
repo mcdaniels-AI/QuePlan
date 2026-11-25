@@ -48,6 +48,7 @@ To explore the admin panel in demo mode: **Perfil → Entrar como admin demo**, 
 | `npm run lint`                | ESLint, zero warnings allowed                                                           |
 | `npm run format`              | Prettier write                                                                          |
 | `npm run format:check`        | Prettier check                                                                          |
+| `npm run check:secrets`       | Fail if server credentials appear in `dist/`                                            |
 | `npm run test:rls`            | Structural RLS checks on the linked Supabase project (requires `SUPABASE_ACCESS_TOKEN`) |
 | `npm run test:rls:behaviour`  | Transactional anon/user/editor/admin RLS isolation checks (rolled back)                 |
 | `npm run test:rls:rate-limit` | Transactional anonymous report rate-limit check (rolled back)                           |
@@ -292,9 +293,10 @@ Uploads are resized to **WebP, max 1600 px**, with a **480 px thumbnail**, and s
 
 ```bash
 npm run typecheck   # strict TS, no any
-npm test            # 55 unit tests: filters, ranking, CSV, calendar, captions, utils, markers, edge guards, dedupe
+npm test            # 64 unit tests: filters, ranking, CSV, calendar, captions, utils, markers, edge guards, dedupe, tampered storage
 npm run lint
 npm run format:check
+npm run check:secrets
 npx playwright test # 64 passed, 10 skipped across Pixel 7 + Desktop Chrome
 ```
 
@@ -307,6 +309,8 @@ SUPABASE_ACCESS_TOKEN=... supabase db query --remote --yes \
   "delete from public.reports where session_id like 'e2e-cloud-%'; \
    delete from public.analytics_events where session_id like 'e2e-cloud-%';"
 ```
+
+Adversarial coverage includes HTML/attribute escaping for map popups, http(s)-only link checks, Zod rejection of forged action maps and out-of-range saved filters, non-negative local bombones, SSRF guards, CSV validation and a bundle scan that fails on any server credential. RLS and rate-limit checks run transactionally against the live project and roll back.
 
 ---
 

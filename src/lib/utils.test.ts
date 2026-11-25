@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { haversineKm, slugify, formatPriceRange } from './utils';
+import {
+  escapeHtml,
+  haversineKm,
+  isProbablyUrl,
+  safeJsonParse,
+  slugify,
+  formatPriceRange,
+} from './utils';
 import { countActiveFilters, defaultFilters } from '@/types';
 import { demoItems } from '@/lib/demo/seed';
 
@@ -42,6 +49,26 @@ describe('countActiveFilters', () => {
         eventDate: 'weekend',
       }),
     ).toBe(4);
+  });
+});
+
+describe('map popup sanitisation', () => {
+  it('escapes markup and attribute breakouts from item names', () => {
+    expect(escapeHtml('<img src=x onerror=alert(1)>')).toBe('&lt;img src=x onerror=alert(1)&gt;');
+    expect(escapeHtml(`" onfocus="alert(1)`)).toBe('&quot; onfocus=&quot;alert(1)');
+    expect(escapeHtml(`'/><script>bad()</script>`)).toBe(
+      '&#039;/&gt;&lt;script&gt;bad()&lt;/script&gt;',
+    );
+  });
+
+  it('only accepts http(s) links', () => {
+    expect(isProbablyUrl('https://queplan.app/p/paprika')).toBe(true);
+    expect(isProbablyUrl('javascript:alert(1)')).toBe(false);
+    expect(isProbablyUrl('data:text/html,<script>bad()</script>')).toBe(false);
+  });
+
+  it('falls back on corrupted cached JSON', () => {
+    expect(safeJsonParse('{broken', { safe: true })).toEqual({ safe: true });
   });
 });
 
