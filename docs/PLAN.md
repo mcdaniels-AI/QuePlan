@@ -64,7 +64,7 @@ Open build items:
 
 ### Phase 3 — Verify (continuous)
 
-Green gates at last run: `typecheck`, `lint`, `format:check`, 40 unit tests, `build`, 16 Playwright runs (8 scenarios × 2 devices).
+Green gates at last run: `typecheck`, `lint`, `format:check`, 45 unit tests, `build`, 16 Playwright runs (8 scenarios × 2 devices).
 
 Required before release:
 
