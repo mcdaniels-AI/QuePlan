@@ -92,11 +92,16 @@ export function ImageCarousel({
                 aria-label={t('swipe.imageOf', { current: imageIndex + 1, total })}
                 onClick={() => setIndex(imageIndex)}
                 onPointerDown={(event) => event.stopPropagation()}
-                className={cn(
-                  'h-1.5 rounded-full bg-white/50 transition-all',
-                  imageIndex === index ? 'w-5 bg-white' : 'w-1.5 hover:bg-white/80',
-                )}
-              />
+                className="flex h-6 min-w-6 items-center justify-center rounded-full hover:bg-white/10"
+              >
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'h-1.5 rounded-full bg-white/50 transition-all',
+                    imageIndex === index ? 'w-5 bg-white' : 'w-1.5',
+                  )}
+                />
+              </button>
             ))}
           </div>
           <span className="absolute right-2 top-2 rounded-full bg-black/45 px-2 py-0.5 text-[11px] font-medium text-white backdrop-blur">

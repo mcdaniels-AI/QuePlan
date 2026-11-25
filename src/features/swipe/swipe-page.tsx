@@ -262,10 +262,10 @@ export function SwipePage() {
         />
         <div className="flex items-center justify-center gap-3 text-xs text-muted-foreground">
           <span className="hidden sm:inline">{t('swipe.keyboard')}</span>
-          <Link to="/map" className="font-medium text-primary hover:underline">
+          <Link to="/map" className="py-1 font-medium text-primary hover:underline">
             {t('nav.map')}
           </Link>
-          <Link to="/saved" className="font-medium text-primary hover:underline">
+          <Link to="/saved" className="py-1 font-medium text-primary hover:underline">
             {t('nav.saved')}
           </Link>
         </div>

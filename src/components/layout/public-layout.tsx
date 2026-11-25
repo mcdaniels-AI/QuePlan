@@ -45,13 +45,13 @@ export function PublicLayout({
         <div className="mx-auto flex w-full max-w-4xl flex-wrap items-center justify-between gap-2 px-4 text-xs text-muted-foreground">
           <span>© {new Date().getFullYear()} QuePlan · Cochabamba, Bolivia</span>
           <div className="flex gap-4">
-            <Link to="/privacy" className="hover:text-foreground">
+            <Link to="/privacy" className="py-1 hover:text-foreground">
               {t('profile.privacy')}
             </Link>
-            <Link to="/terms" className="hover:text-foreground">
+            <Link to="/terms" className="py-1 hover:text-foreground">
               {t('profile.terms')}
             </Link>
-            <Link to="/cookies" className="hover:text-foreground">
+            <Link to="/cookies" className="py-1 hover:text-foreground">
               {t('profile.cookies')}
             </Link>
           </div>

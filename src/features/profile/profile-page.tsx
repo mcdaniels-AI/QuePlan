@@ -433,16 +433,16 @@ export function ProfilePage() {
         </CardHeader>
         <CardContent className="space-y-2 text-sm">
           <div className="flex flex-wrap gap-x-4 gap-y-2">
-            <Link to="/privacy" className="text-primary hover:underline">
+            <Link to="/privacy" className="py-1 text-primary hover:underline">
               {t('profile.privacy')}
             </Link>
-            <Link to="/terms" className="text-primary hover:underline">
+            <Link to="/terms" className="py-1 text-primary hover:underline">
               {t('profile.terms')}
             </Link>
-            <Link to="/cookies" className="text-primary hover:underline">
+            <Link to="/cookies" className="py-1 text-primary hover:underline">
               {t('profile.cookies')}
             </Link>
-            <Link to="/for-businesses" className="text-primary hover:underline">
+            <Link to="/for-businesses" className="py-1 text-primary hover:underline">
               {t('business.title')}
             </Link>
           </div>

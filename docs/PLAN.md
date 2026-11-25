@@ -62,22 +62,27 @@ Completed in later cycles:
 - Vercel SPA rewrite added so `/map`, `/saved`, `/admin`, `/p/:slug` and other deep links return 200 instead of 404.
 - Edge Function event-extraction helpers covered by unit tests.
 
-Open build items:
+Completed in verification cycles:
 
 - Edge Function tests cover event extraction, URL/SSRF guards and candidate dedupe.
 - Behavioural anon/user/editor/admin RLS isolation checks and the anonymous report rate-limit test execute in rolled-back transactions against the remote project.
 
+Open build items:
+
+- Deploy updated Edge Functions (`photo-proxy`, `event-ingest`, shared guards) once external deployment is authorised.
+
 ### Phase 3 — Verify (continuous)
 
-Green gates at last run: `typecheck`, `lint`, `format:check`, 52 unit tests, `build`, 46 Playwright runs (23 scenarios × 2 devices), remote RLS structural, behavioural and rate-limit checks.
+Green gates at last run: `typecheck`, `lint`, `format:check`, 52 unit tests, `build`, 54 Playwright runs (30 scenarios: 23 on both devices, 6 mobile-only touch-target checks, 1 offline check on both devices), remote RLS structural, behavioural and rate-limit checks.
 
 Required before release:
 
 - Executed evidence for AT-33…37 (map providers, markers, popup→detail, fallback, location).
 - Keyboard/gesture/undo/reset, detail CTAs, reports, CSV, candidate approval, missions, offline and cloud-mode E2E.
-- axe AA audit executed for six routes in light and dark themes (serious/critical violations resolved); Lighthouse and 44 px target checks still open.
-- RLS isolation tests for anonymous/user/editor/admin (structural checks executed; behavioural role tests still open).
-- Core Web Vitals budgets (LCP < 2.5 s, CLS < 0.1, INP < 200 ms) verified on swipe and map; Lighthouse still open.
+- axe AA audit executed for six routes in light and dark themes (serious/critical violations resolved).
+- RLS isolation for anonymous/user/editor/admin covered by structural and transactional behavioural checks, plus the anonymous report rate-limit test.
+- Core Web Vitals budgets (LCP < 2.5 s, CLS < 0.1, INP < 200 ms) verified on swipe and map.
+- 24 px WCAG 2.2 AA touch targets verified on six mobile routes; offline app-shell/deep-link navigation verified on both devices. Lighthouse still open.
 
 ## 5. Release gate
 
