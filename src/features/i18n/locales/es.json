@@ -504,6 +504,9 @@
     "signInTitle": "Necesitas acceso de administrador",
     "signInBody": "Inicia sesión con una cuenta que tenga el rol admin o editor, o entra con la cuenta demo.",
     "signInAdmin": "Entrar como admin demo",
+    "signInEditor": "Entrar como editor demo",
+    "editorRights": "Tu rol de editor permite editar planes y moderar reportes. Solo un administrador puede aprobar candidatos o cambiar la configuración.",
+    "approved": "Candidato aprobado y publicado",
     "tabs": {
       "items": "Contenido",
       "reports": "Reportes",
@@ -537,7 +540,6 @@
     "noLeads": "Aún no hay negocios interesados.",
     "approve": "Aprobar",
     "reject": "Rechazar",
-    "approved": "Candidato aprobado y publicado",
     "rejected": "Candidato rechazado",
     "duplicate": "Duplicado",
     "possibleDuplicate": "Posible duplicado",
@@ -652,7 +654,7 @@
         "contacted": "Contactado",
         "listed": "Publicado"
       },
-      "featureFlags": "Feature flags",
+      "featureFlags": "Configuración",
       "sponsored": "Anuncios patrocinados",
       "sponsoredHint": "Muestra como máximo 1 tarjeta patrocinada cada 8. Desactivado en el MVP.",
       "flagsSaved": "Configuración guardada",

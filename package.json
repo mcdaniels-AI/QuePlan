@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "QuePlan — swipe-based discovery of food, places and events. Cochabamba, Bolivia.",
+  "description": "QuePlan \u2014 swipe-based discovery of food, places and events. Cochabamba, Bolivia.",
   "engines": {
     "node": ">=20"
   },
@@ -19,7 +19,8 @@
     "test:watch": "vitest",
     "e2e": "playwright test",
     "sitemap": "node scripts/generate-sitemap.mjs",
-    "icons": "node scripts/generate-icons.mjs"
+    "icons": "node scripts/generate-icons.mjs",
+    "test:rls": "supabase db query --remote --yes --file supabase/tests/rls-policies.sql"
   },
   "dependencies": {
     "@googlemaps/markerclusterer": "^2.6.2",

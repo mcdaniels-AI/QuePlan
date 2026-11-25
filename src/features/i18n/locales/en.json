@@ -504,6 +504,9 @@
     "signInTitle": "Admin access required",
     "signInBody": "Sign in with an account that has the admin or editor role, or use the demo admin.",
     "signInAdmin": "Enter as demo admin",
+    "signInEditor": "Enter as demo editor",
+    "editorRights": "Your editor role lets you edit plans and moderate reports. Only an administrator can approve candidates or change settings.",
+    "approved": "Candidate approved and published",
     "tabs": {
       "items": "Content",
       "reports": "Reports",
@@ -537,7 +540,6 @@
     "noLeads": "No business leads yet.",
     "approve": "Approve",
     "reject": "Reject",
-    "approved": "Candidate approved and published",
     "rejected": "Candidate rejected",
     "duplicate": "Duplicate",
     "possibleDuplicate": "Possible duplicate",

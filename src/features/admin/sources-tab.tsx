@@ -33,6 +33,7 @@ import {
   useSetFeatureFlag,
 } from '@/lib/api/hooks';
 import { api } from '@/lib/api';
+import { useAuth } from '@/features/auth/auth-context';
 import { useCity } from '@/hooks/use-city';
 import { useLocale } from '@/features/i18n/use-locale';
 import { formatDate, getLocalized, isProbablyUrl } from '@/lib/utils';
@@ -50,6 +51,7 @@ type CaptionValues = z.infer<typeof captionSchema>;
 /** Data sources, human-review ingestion, business leads and feature flags. */
 export function AdminSourcesTab() {
   const { t } = useTranslation();
+  const { isFullAdmin } = useAuth();
   const locale = useLocale();
   const { city } = useCity();
   const queryClient = useQueryClient();
@@ -236,67 +238,69 @@ export function AdminSourcesTab() {
         </CardContent>
       </Card>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <ToggleRight className="size-4 text-primary" aria-hidden="true" />
-            {t('admin.sources.featureFlags')}
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          {flagsQuery.isLoading || !flags ? (
-            <Skeleton className="h-16 w-full" />
-          ) : (
-            <>
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <p className="flex items-center gap-1.5 text-sm font-medium">
-                    <Sparkles className="size-3.5 text-warning" aria-hidden="true" />
-                    {t('admin.sources.sponsored')}
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    {t('admin.sources.sponsoredHint')}
-                  </p>
+      {isFullAdmin && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <ToggleRight className="size-4 text-primary" aria-hidden="true" />
+              {t('admin.sources.featureFlags')}
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            {flagsQuery.isLoading || !flags ? (
+              <Skeleton className="h-16 w-full" />
+            ) : (
+              <>
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="flex items-center gap-1.5 text-sm font-medium">
+                      <Sparkles className="size-3.5 text-warning" aria-hidden="true" />
+                      {t('admin.sources.sponsored')}
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      {t('admin.sources.sponsoredHint')}
+                    </p>
+                  </div>
+                  <Switch
+                    checked={flags.sponsoredEnabled}
+                    aria-label={t('admin.sources.sponsored')}
+                    onCheckedChange={(value) =>
+                      setFlag.mutate(
+                        { key: 'sponsoredEnabled', value },
+                        {
+                          onSuccess: () => toast.success(t('admin.sources.flagsSaved')),
+                          onError: () => toast.error(t('errors.generic')),
+                        },
+                      )
+                    }
+                  />
                 </div>
-                <Switch
-                  checked={flags.sponsoredEnabled}
-                  aria-label={t('admin.sources.sponsored')}
-                  onCheckedChange={(value) =>
-                    setFlag.mutate(
-                      { key: 'sponsoredEnabled', value },
-                      {
-                        onSuccess: () => toast.success(t('admin.sources.flagsSaved')),
-                        onError: () => toast.error(t('errors.generic')),
-                      },
-                    )
-                  }
-                />
-              </div>
-              <div className="flex items-start justify-between gap-3 border-t pt-3">
-                <div>
-                  <p className="text-sm font-medium">{t('admin.analytics.totals')}</p>
-                  <p className="text-xs text-muted-foreground">
-                    {getLocalized(city?.name ?? { es: 'Cochabamba' }, locale)}
-                  </p>
+                <div className="flex items-start justify-between gap-3 border-t pt-3">
+                  <div>
+                    <p className="text-sm font-medium">{t('admin.analytics.totals')}</p>
+                    <p className="text-xs text-muted-foreground">
+                      {getLocalized(city?.name ?? { es: 'Cochabamba' }, locale)}
+                    </p>
+                  </div>
+                  <Switch
+                    checked={flags.analyticsEnabled}
+                    aria-label={t('admin.analytics.totals')}
+                    onCheckedChange={(value) =>
+                      setFlag.mutate(
+                        { key: 'analyticsEnabled', value },
+                        {
+                          onSuccess: () => toast.success(t('admin.sources.flagsSaved')),
+                          onError: () => toast.error(t('errors.generic')),
+                        },
+                      )
+                    }
+                  />
                 </div>
-                <Switch
-                  checked={flags.analyticsEnabled}
-                  aria-label={t('admin.analytics.totals')}
-                  onCheckedChange={(value) =>
-                    setFlag.mutate(
-                      { key: 'analyticsEnabled', value },
-                      {
-                        onSuccess: () => toast.success(t('admin.sources.flagsSaved')),
-                        onError: () => toast.error(t('errors.generic')),
-                      },
-                    )
-                  }
-                />
-              </div>
-            </>
-          )}
-        </CardContent>
-      </Card>
+              </>
+            )}
+          </CardContent>
+        </Card>
+      )}
     </div>
   );
 }

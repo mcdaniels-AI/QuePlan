@@ -29,7 +29,7 @@ const tabs = [
 /** Admin console, gated by the admin/editor role. */
 export function AdminPage() {
   const { t } = useTranslation();
-  const { isAdmin, loading, signInDemo, user } = useAuth();
+  const { isAdmin, isFullAdmin, loading, signInDemo, user } = useAuth();
   const [signingIn, setSigningIn] = useState(false);
   const [tab, setTab] = useState<string>('items');
 
@@ -44,11 +44,11 @@ export function AdminPage() {
   }
 
   if (!isAdmin) {
-    const handleDemoSignIn = async () => {
+    const handleDemoSignIn = async (role: 'editor' | 'admin') => {
       setSigningIn(true);
       try {
-        await signInDemo('admin');
-        toast.success(t('admin.signInAdmin'));
+        await signInDemo(role);
+        toast.success(t(role === 'admin' ? 'admin.signInAdmin' : 'admin.signInEditor'));
       } catch {
         toast.error(t('errors.generic'));
       } finally {
@@ -69,14 +69,25 @@ export function AdminPage() {
           </CardHeader>
           <CardContent className="space-y-3">
             {!isCloudMode() && (
-              <Button
-                className="w-full"
-                onClick={() => void handleDemoSignIn()}
-                disabled={signingIn}
-              >
-                <ShieldCheck className="size-4" aria-hidden="true" />
-                {t('admin.signInAdmin')}
-              </Button>
+              <div className="space-y-2">
+                <Button
+                  className="w-full"
+                  onClick={() => void handleDemoSignIn('admin')}
+                  disabled={signingIn}
+                >
+                  <ShieldCheck className="size-4" aria-hidden="true" />
+                  {t('admin.signInAdmin')}
+                </Button>
+                <Button
+                  className="w-full"
+                  variant="outline"
+                  onClick={() => void handleDemoSignIn('editor')}
+                  disabled={signingIn}
+                >
+                  <ShieldCheck className="size-4" aria-hidden="true" />
+                  {t('admin.signInEditor')}
+                </Button>
+              </div>
             )}
             {user && <p className="text-center text-xs text-muted-foreground">{user.email}</p>}
           </CardContent>
@@ -98,6 +109,12 @@ export function AdminPage() {
           <Badge variant="secondary">{user?.role}</Badge>
         </div>
       </header>
+
+      {isAdmin && !isFullAdmin && (
+        <p className="rounded-xl border border-primary/30 bg-primary/5 p-3 text-xs text-muted-foreground">
+          {t('admin.editorRights')}
+        </p>
+      )}
 
       {!isCloudMode() && (
         <p className="rounded-xl border border-warning/30 bg-warning/10 p-3 text-xs text-warning-foreground">

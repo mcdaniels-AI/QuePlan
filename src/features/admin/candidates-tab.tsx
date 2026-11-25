@@ -6,12 +6,14 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useCandidates, useReviewCandidate } from '@/lib/api/hooks';
+import { useAuth } from '@/features/auth/auth-context';
 import { useCity } from '@/hooks/use-city';
 import { useLocale } from '@/features/i18n/use-locale';
 import { formatDate } from '@/lib/utils';
 
 export function AdminCandidatesTab() {
   const { t } = useTranslation();
+  const { isFullAdmin } = useAuth();
   const locale = useLocale();
   const { city } = useCity();
   const query = useCandidates(true);
@@ -104,7 +106,7 @@ export function AdminCandidatesTab() {
             )}
           </div>
 
-          {candidate.status === 'pending' && (
+          {candidate.status === 'pending' && isFullAdmin && (
             <div className="flex flex-wrap gap-2 pt-1">
               <Button
                 size="sm"

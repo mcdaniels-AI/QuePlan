@@ -104,6 +104,20 @@ test.describe('QuePlan smoke', () => {
     await expect(page.getByText('Resumen')).toBeVisible();
   });
 
+  test('demo editor cannot approve candidates or change flags', async ({ page }) => {
+    await page.goto('/admin');
+    await page.getByRole('button', { name: 'Entrar como editor demo' }).click();
+    await expect(page.getByRole('heading', { name: 'Administración', level: 1 })).toBeVisible();
+    await expect(page.getByText('Tu rol de editor permite', { exact: false })).toBeVisible();
+
+    await page.getByRole('tab', { name: 'Candidatos' }).click();
+    await expect(page.getByRole('button', { name: 'Aprobar' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Rechazar' })).toHaveCount(0);
+
+    await page.getByRole('tab', { name: 'Fuentes' }).click();
+    await expect(page.getByText('Configuración', { exact: true })).toHaveCount(0);
+  });
+
   test('language toggle switches the interface to English', async ({ page }) => {
     await page.goto('/profile');
     await dismissOverlays(page);

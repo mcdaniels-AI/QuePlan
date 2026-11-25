@@ -35,20 +35,20 @@ To explore the admin panel in demo mode: **Perfil → Entrar como admin demo**, 
 
 ### Scripts
 
-| Command                | What it does                                        |
-| ---------------------- | --------------------------------------------------- |
-| `npm run dev`          | Vite dev server on port 5173                        |
-| `npm run build`        | Type-check and produce a production build in `dist` |
-| `npm run preview`      | Serve the production build on port 4173             |
-| `npm run typecheck`    | Strict TypeScript, no emit                          |
-| `npm test`             | Vitest unit tests                                   |
-| `npm run test:watch`   | Vitest in watch mode                                |
-| `npm run e2e`          | Playwright smoke tests (mobile + desktop Chrome)    |
-| `npm run lint`         | ESLint, zero warnings allowed                       |
-| `npm run format`       | Prettier write                                      |
-| `npm run format:check` | Prettier check                                      |
-| `npm run sitemap`      | Regenerate `public/sitemap.xml`                     |
-| `npm run icons`        | Regenerate PWA icons from the brand mark            |
+| Command                | What it does                                         |
+| ---------------------- | ---------------------------------------------------- |
+| `npm run dev`          | Vite dev server on port 5173                         |
+| `npm run build`        | Type-check and produce a production build in `dist`  |
+| `npm run preview`      | Serve the production build on port 4173              |
+| `npm run typecheck`    | Strict TypeScript, no emit                           |
+| `npm test`             | Vitest unit tests                                    |
+| `npm run test:watch`   | Vitest in watch mode                                 |
+| `npm run e2e`          | Playwright smoke tests (mobile + desktop Chrome)     |
+| `npm run lint`         | ESLint, zero warnings allowed                        |
+| `npm run format`       | Prettier write                                       |
+| `npm run format:check` | Prettier check                                       |
+| `npm run test:rls`     | Structural RLS checks on the linked Supabase project |
+| `npm run icons`        | Regenerate PWA icons from the brand mark             |
 
 `npm run e2e` builds and previews automatically. Install browsers once with `npx playwright install chromium`.
 

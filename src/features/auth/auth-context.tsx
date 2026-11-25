@@ -20,10 +20,13 @@ interface AuthContextValue {
   user: AppUser | null;
   profile: Profile | null;
   loading: boolean;
+  /** Staff access: full admins and restricted editors. */
   isAdmin: boolean;
+  /** Owner-level controls: roles, flags and candidate approvals. */
+  isFullAdmin: boolean;
   signInWithMagicLink: (email: string) => Promise<{ error?: string }>;
   signInWithGoogle: () => Promise<{ error?: string }>;
-  signInDemo: (role: 'user' | 'admin', email?: string) => Promise<void>;
+  signInDemo: (role: 'user' | 'editor' | 'admin', email?: string) => Promise<void>;
   signOut: () => Promise<void>;
   refreshProfile: () => Promise<void>;
 }
@@ -185,10 +188,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return error ? { error: error.message } : {};
   }, []);
 
-  const signInDemo = useCallback(async (role: 'user' | 'admin', email?: string) => {
+  const signInDemo = useCallback(async (role: 'user' | 'editor' | 'admin', email?: string) => {
+    const defaultEmail =
+      role === 'admin'
+        ? 'admin@queplan.app'
+        : role === 'editor'
+          ? 'editor@queplan.app'
+          : 'demo@queplan.app';
     const demoUser: AppUser = {
-      id: role === 'admin' ? 'demo-admin' : 'demo-user',
-      email: email ?? (role === 'admin' ? 'admin@queplan.app' : 'demo@queplan.app'),
+      id: role === 'user' ? 'demo-user' : `demo-${role}`,
+      email: email ?? defaultEmail,
       role,
       isDemo: true,
     };
@@ -225,6 +234,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       profile,
       loading,
       isAdmin: user?.role === 'admin' || user?.role === 'editor',
+      isFullAdmin: user?.role === 'admin',
       signInWithMagicLink,
       signInWithGoogle,
       signInDemo,
