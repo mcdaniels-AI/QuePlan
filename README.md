@@ -108,7 +108,7 @@ src/
 └── i18n locales         es.json / en.json (all UI strings)
 supabase/
 ├── migrations/          Schema, RLS, RPCs, storage policies
-├── seed.sql             Legacy 12-item canonical seed + taxonomy + flags
+├── seed.sql             25 Cochabamba items (12 legacy + 13 sourced) + taxonomy + flags
 └── functions/           Google Places, OSM, events, extraction, proxy, freshness
 ```
 
@@ -158,7 +158,7 @@ The SQL responses are camelCase JSON that matches the Zod domain schemas — cha
 
 - Bolivia + Cochabamba / La Paz / Santa Cruz
 - 19 categories across food/place/event
-- 12 legacy published Cochabamba items with images and type details (the richer, sourced demo catalogue lives in `src/lib/demo/seed.ts`; SQL parity is an open release item)
+- 25 published Cochabamba items with images and type details (12 legacy + 13 sourced additions generated from `src/lib/demo/seed.ts`; full SQL/demo parity remains an open release item)
 - Feature flags (sponsored off, analytics on)
 - Two example event sources
 

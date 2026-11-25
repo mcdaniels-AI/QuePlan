@@ -4119,7 +4119,7 @@ rawDemoItems.push(
       es: 'Iglesia colonial en Gerónimo de Osorio, patrimonio arquitectónico del centro.',
       en: 'Colonial church in Gerónimo de Osorio, part of the city’s architectural heritage.',
     },
-    categorySlugs: ['historical', 'religious'],
+    categorySlugs: ['historical', 'parks'],
     tags: ['gratis', 'iglesia', 'historico'],
     lat: -17.3948296,
     lng: -66.1587976,
