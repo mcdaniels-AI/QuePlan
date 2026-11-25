@@ -289,7 +289,7 @@ Uploads are resized to **WebP, max 1600 px**, with a **480 px thumbnail**, and s
 
 ```bash
 npm run typecheck   # strict TS, no any
-npm test            # 49 unit tests: filters, ranking, CSV, calendar, captions, utils, markers, edge guards
+npm test            # 52 unit tests: filters, ranking, CSV, calendar, captions, utils, markers, edge guards, dedupe
 npm run lint
 npm run format:check
 npx playwright test # 10 smoke tests on Pixel 7 + Desktop Chrome

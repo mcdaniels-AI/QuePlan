@@ -64,12 +64,12 @@ Completed in later cycles:
 
 Open build items:
 
-- Expand Edge Function tests to SSRF guards and candidate dedupe.
+- Edge Function tests cover event extraction, URL/SSRF guards and candidate dedupe.
 - Full pgTAP-style role-isolation suite (SEC-01…20) beyond the structural checks in `supabase/tests/rls-policies.sql`.
 
 ### Phase 3 — Verify (continuous)
 
-Green gates at last run: `typecheck`, `lint`, `format:check`, 49 unit tests, `build`, 42 Playwright runs (21 scenarios × 2 devices), remote RLS structural checks.
+Green gates at last run: `typecheck`, `lint`, `format:check`, 52 unit tests, `build`, 42 Playwright runs (21 scenarios × 2 devices), remote RLS structural checks.
 
 Required before release:
 
