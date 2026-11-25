@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 interface Vitals {
   lcp?: number;
@@ -36,7 +36,7 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(instrumentVitals);
 });
 
-async function assertVitals(page: import('@playwright/test').Page) {
+async function assertVitals(page: Page) {
   await page.waitForTimeout(800);
   const vitals = await page.evaluate(() => (window as unknown as { __vitals: Vitals }).__vitals);
   expect(vitals.lcp, 'LCP must be under 2.5s').toBeLessThan(2500);
