@@ -69,13 +69,13 @@ Open build items:
 
 ### Phase 3 — Verify (continuous)
 
-Green gates at last run: `typecheck`, `lint`, `format:check`, 49 unit tests, `build`, 18 Playwright runs (9 scenarios × 2 devices), remote RLS structural checks.
+Green gates at last run: `typecheck`, `lint`, `format:check`, 49 unit tests, `build`, 42 Playwright runs (21 scenarios × 2 devices), remote RLS structural checks.
 
 Required before release:
 
 - Executed evidence for AT-33…37 (map providers, markers, popup→detail, fallback, location).
 - Keyboard/gesture/undo/reset, detail CTAs, reports, CSV, candidate approval, missions, offline and cloud-mode E2E.
-- axe/Lighthouse run for AA contrast, focus and 44 px targets.
+- axe AA audit executed for six routes in light and dark themes (serious/critical violations resolved); Lighthouse and 44 px target checks still open.
 - RLS isolation tests for anonymous/user/editor/admin (structural checks executed; behavioural role tests still open).
 - Performance check: LCP < 2.5 s, CLS < 0.1, INP < 200 ms on mid-tier mobile.
 

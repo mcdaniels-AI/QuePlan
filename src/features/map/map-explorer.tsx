@@ -153,7 +153,9 @@ export function MapExplorer({
                       : filter === 'event'
                         ? t('map.filterEvents')
                         : t('map.filterVolunteer')}
-                <span className="text-muted-foreground/80">{counts[filter]}</span>
+                <span className={active ? 'text-primary-foreground' : 'text-muted-foreground'}>
+                  {counts[filter]}
+                </span>
               </button>
             );
           })}

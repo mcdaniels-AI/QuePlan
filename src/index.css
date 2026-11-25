@@ -10,7 +10,7 @@
     --card-foreground: 240 10% 8%;
     --popover: 0 0% 100%;
     --popover-foreground: 240 10% 8%;
-    --primary: 13 100% 62%;
+    --primary: 16 90% 41%;
     --primary-foreground: 0 0% 100%;
     --secondary: 30 20% 94%;
     --secondary-foreground: 240 6% 20%;
@@ -20,13 +20,13 @@
     --accent-foreground: 13 80% 38%;
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
-    --success: 152 55% 36%;
+    --success: 152 55% 28%;
     --success-foreground: 0 0% 100%;
     --warning: 38 92% 45%;
     --warning-foreground: 0 0% 100%;
     --border: 30 12% 88%;
     --input: 30 12% 86%;
-    --ring: 13 100% 62%;
+    --ring: 16 90% 41%;
     --radius: 1rem;
   }
 

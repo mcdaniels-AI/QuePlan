@@ -295,7 +295,7 @@ npm run format:check
 npx playwright test # 10 smoke tests on Pixel 7 + Desktop Chrome
 ```
 
-Playwright covers: deck + skip, saved/map/profile routes, public item page, demo admin tabs, language toggle.
+Playwright covers: deck + skip, saved/map/profile routes, public item page, demo admin/editor roles, language toggle, plus axe AA audits of six routes in light and dark themes.
 
 ---
 

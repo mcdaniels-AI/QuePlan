@@ -224,6 +224,7 @@ export function SwipeCard({
             size="sm"
             className="bg-white/95 text-zinc-900 hover:bg-white"
             onClick={onOpen}
+            disabled={disabled}
           >
             {t('common.seeMore')}
           </Button>
@@ -233,6 +234,7 @@ export function SwipeCard({
               size="iconSm"
               className="rounded-full border-white/25 bg-white/15 text-white hover:bg-white/25"
               onClick={onSave}
+              disabled={disabled}
               aria-label={t('swipe.saveHint')}
               title={t('swipe.saveHint')}
             >
