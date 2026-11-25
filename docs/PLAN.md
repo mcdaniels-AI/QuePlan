@@ -73,11 +73,11 @@ Open build items:
 
 ### Phase 3 — Verify (continuous)
 
-Green gates at last run: `typecheck`, `lint`, `format:check`, 55 unit tests, `build`, 58 Playwright runs (32 scenarios: 25 on both devices, 6 mobile-only touch-target checks, 1 offline check on both devices), remote RLS structural, behavioural and rate-limit checks.
+Green gates at last run: `typecheck`, `lint`, `format:check`, 55 unit tests, `build`, 60 Playwright runs (33 scenarios: 26 on both devices, 6 mobile-only touch-target checks, 1 offline check on both devices), remote RLS structural, behavioural and rate-limit checks.
 
 Required before release:
 
-- Executed evidence for AT-33…37: production browser check confirmed the dark Google map with 61 markers on 2026-11-24; Playwright verifies the Leaflet fallback, marker legend, keyboard marker activation, mini-card → shared detail, type chips/count sync and recentre. Geolocation permission prompt remains manual.
+- Executed evidence for AT-33…37: production browser check confirmed the dark Google map with 61 markers on 2026-11-24; Playwright verifies the Leaflet fallback, marker legend, keyboard marker activation, mini-card → shared detail, type chips/count sync, recentre and geolocation coordinates.
 - Keyboard/gesture/undo/reset, detail CTAs, reports, CSV, candidate approval, missions, offline and cloud-mode E2E.
 - axe AA audit executed for six routes in light and dark themes (serious/critical violations resolved).
 - RLS isolation for anonymous/user/editor/admin covered by structural and transactional behavioural checks, plus the anonymous report rate-limit test.

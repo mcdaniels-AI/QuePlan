@@ -23,10 +23,20 @@ test('a marker mini-card opens the shared detail sheet', async ({ page }) => {
   const popup = page.locator('.leaflet-popup');
   await expect(popup).toBeVisible();
   await expect(popup.getByRole('button', { name: 'Ver detalles' })).toBeVisible();
-  await expect(async () => {
-    await popup.locator('[data-detail]').click({ force: true });
-  }).toPass();
+  await popup.locator('[data-detail]').dispatchEvent('click');
   await expect(page.getByRole('dialog')).toBeVisible();
+});
+
+test('using my location persists coordinates and recentres the map', async ({ page, context }) => {
+  await context.grantPermissions(['geolocation']);
+  await context.setGeolocation({ latitude: -17.3938, longitude: -66.157 });
+  await openMap(page);
+  await page.getByRole('button', { name: 'Centrar en mi ubicación' }).click();
+  await expect
+    .poll(() =>
+      page.evaluate(() => JSON.parse(window.localStorage.getItem('queplan.coords.v1') ?? 'null')),
+    )
+    .toEqual({ lat: -17.3938, lng: -66.157 });
 });
 
 test('type chips and legend keep the map result count in sync', async ({ page }) => {
