@@ -83,7 +83,7 @@ Required before release:
 - RLS isolation for anonymous/user/editor/admin covered by structural and transactional behavioural checks, plus the anonymous report rate-limit test; popup escaping, URL schemes, forged localStorage, negative bombones and server-key leakage have unit/bundle checks.
 - Core Web Vitals budgets (LCP < 2.5 s, CLS < 0.1, INP < 200 ms) verified on swipe and map.
 - 24 px WCAG 2.2 AA touch targets verified on six mobile routes; layout verified at 360/390/768/1280/1440 px in both themes and locales with a 320 px detail-sheet check; offline app-shell/deep-link navigation verified on both devices.
-- Lighthouse budgets enforced by `npm run lighthouse`; last run scored performance 78, accessibility 100, best practices 100, SEO 100 (LCP 4.2 s, CLS 0, TBT 140 ms) on the throttled mobile preview.
+- Lighthouse budgets enforced by `npm run lighthouse`; last run scored performance 79, accessibility 100, best practices 100, SEO 100 (LCP 4.1 s, CLS 0, TBT 120 ms) on the throttled mobile preview.
 
 ## 5. Release gate
 
