@@ -71,6 +71,8 @@ Open build items:
 
 - ~~Deploy updated Edge Functions (`photo-proxy`, `event-ingest`, shared guards) once external deployment is authorised.~~ Deployed on 2026-11-24; photo proxy returns an allowlisted WebP, blocks private hosts with 422, and all protected functions return 401 without auth.
 
+- Map fix: the Google Maps info window now pins an explicit high `zIndex` (1000) so the marker card renders on top of the map instead of falling behind it (Google orders info windows by latitude by default, which can place Cochabamba cards behind the tile layer).
+
 ### Phase 3 — Verify (continuous)
 
 Green gates at last run: `typecheck`, `lint`, `format:check`, 64 unit tests, `build`, `check:secrets`, 80 demo-mode Playwright passes (26 skipped), 74 cloud-mode passes (32 demo/Leaflet-only skips), remote RLS structural, behavioural and rate-limit checks. The remote database was synced to the 85-item catalogue. Cloud-mode reports/analytics written with the `e2e-cloud-` session prefix were deleted; table counts returned to baseline (85 published items, 0 reports, 272 analytics events, 0 actions).

@@ -101,7 +101,7 @@ export function GoogleMapCanvas({
             styles: DARK_STYLES,
           });
           mapRef.current = map;
-          infoWindowRef.current = new google.maps.InfoWindow({ maxWidth: 280 });
+          infoWindowRef.current = new google.maps.InfoWindow({ maxWidth: 280, zIndex: 1000 });
 
           void import('@googlemaps/markerclusterer')
             .then(({ MarkerClusterer }) => {
