@@ -612,7 +612,9 @@
       "eventFields": "Detalles del evento",
       "validationError": "Revisa los campos marcados.",
       "imageError": "No pudimos procesar la imagen.",
-      "englishFallback": "Si falta el inglés, se muestra el español."
+      "englishFallback": "Si falta el inglés, se muestra el español.",
+      "priceRangeError": "El precio máximo debe ser mayor o igual al mínimo",
+      "invalidDate": "Fecha ISO no válida"
     },
     "analytics": {
       "topLiked": "Planes con más me gusta",

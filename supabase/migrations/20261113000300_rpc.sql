@@ -80,20 +80,20 @@ begin
       start_date := today;
       end_date := today + 1;
     when 'weekend' then
-      start_date := date_trunc('week', today::timestamp)::date + 4; -- Friday
-      if today > start_date + 2 then
+      start_date := date_trunc('week', today::timestamp)::date + 5; -- Saturday
+      if today > start_date + 1 then
         start_date := start_date + 7;
       end if;
-      end_date := start_date + 3;
+      end_date := start_date + 2; -- Sunday (exclusive end)
     when 'next7' then
       start_date := today;
-      end_date := today + 7;
+      end_date := today + 8;
     when 'month' then
       start_date := date_trunc('month', today::timestamp)::date;
       end_date := (date_trunc('month', today::timestamp) + interval '1 month')::date;
     when 'custom' then
       start_date := coalesce(p_from, today);
-      end_date := coalesce(p_to, start_date) + 1;
+      end_date := coalesce(p_to, start_date + 30) + 1;
     else
       return null;
   end case;

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import i18n from '@/features/i18n';
 import { z } from 'zod';
 import { useTranslation } from 'react-i18next';
 import { Loader2, Plus, Save, Trash2, Upload } from 'lucide-react';
@@ -49,38 +50,58 @@ const urlOrEmpty = z
   .trim()
   .refine((value) => value === '' || isProbablyUrl(value));
 
-const itemFormSchema = z.object({
-  type: z.enum(itemTypes),
-  nameEs: z.string().trim().min(1),
-  nameEn: z.string().trim().optional(),
-  descriptionEs: z.string().trim().min(1),
-  descriptionEn: z.string().trim().optional(),
-  slug: z.string().trim().optional(),
-  categoryId: z.string().optional(),
-  address: z.string().trim().optional(),
-  lat: requiredNumber,
-  lng: requiredNumber,
-  phone: z.string().trim().optional(),
-  whatsapp: z.string().trim().optional(),
-  website: urlOrEmpty,
-  instagram: z.string().trim().optional(),
-  facebook: z.string().trim().optional(),
-  tiktok: z.string().trim().optional(),
-  priceMin: numberOrEmpty,
-  priceMax: numberOrEmpty,
-  isFree: z.boolean(),
-  status: z.enum(itemStatuses),
-  sourceName: z.string().trim().optional(),
-  sourceUrl: urlOrEmpty,
-  isPaid: z.boolean(),
-  entryPrice: numberOrEmpty,
-  startsAt: z.string().optional(),
-  endsAt: z.string().optional(),
-  venueName: z.string().trim().optional(),
-  organizer: z.string().trim().optional(),
-  ticketUrl: urlOrEmpty,
-  dishesText: z.string().optional(),
-});
+const itemFormSchema = z
+  .object({
+    type: z.enum(itemTypes),
+    nameEs: z.string().trim().min(1),
+    nameEn: z.string().trim().optional(),
+    descriptionEs: z.string().trim().min(1),
+    descriptionEn: z.string().trim().optional(),
+    slug: z.string().trim().optional(),
+    categoryId: z.string().optional(),
+    address: z.string().trim().optional(),
+    lat: requiredNumber,
+    lng: requiredNumber,
+    phone: z.string().trim().optional(),
+    whatsapp: z.string().trim().optional(),
+    website: urlOrEmpty,
+    instagram: z.string().trim().optional(),
+    facebook: z.string().trim().optional(),
+    tiktok: z.string().trim().optional(),
+    priceMin: numberOrEmpty,
+    priceMax: numberOrEmpty,
+    isFree: z.boolean(),
+    status: z.enum(itemStatuses),
+    sourceName: z.string().trim().optional(),
+    sourceUrl: urlOrEmpty,
+    isPaid: z.boolean(),
+    entryPrice: numberOrEmpty,
+    startsAt: z.string().optional(),
+    endsAt: z.string().optional(),
+    venueName: z.string().trim().optional(),
+    organizer: z.string().trim().optional(),
+    ticketUrl: urlOrEmpty,
+    dishesText: z.string().optional(),
+  })
+  .superRefine((value, context) => {
+    if (value.priceMin != null && value.priceMax != null && value.priceMin > value.priceMax) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['priceMax'],
+        message: i18n.t('admin.form.priceRangeError'),
+      });
+    }
+    for (const field of ['startsAt', 'endsAt'] as const) {
+      const raw = value[field];
+      if (raw && Number.isNaN(Date.parse(raw))) {
+        context.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: [field],
+          message: i18n.t('admin.form.invalidDate'),
+        });
+      }
+    }
+  });
 
 type FormValues = z.infer<typeof itemFormSchema>;
 

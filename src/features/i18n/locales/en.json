@@ -612,7 +612,9 @@
       "eventFields": "Event details",
       "validationError": "Check the highlighted fields.",
       "imageError": "We couldn't process the image.",
-      "englishFallback": "Spanish is shown when English is missing."
+      "englishFallback": "Spanish is shown when English is missing.",
+      "priceRangeError": "Maximum price must be greater than or equal to minimum",
+      "invalidDate": "Invalid ISO date"
     },
     "analytics": {
       "topLiked": "Most liked plans",
