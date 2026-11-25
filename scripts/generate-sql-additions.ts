@@ -1,10 +1,16 @@
 /* Generates SQL inserts for the sourced Cochabamba additions in the demo seed.
  * Run with: npx vite-node scripts/generate-sql-additions.ts > /tmp/additions.sql
  */
+import { createHash } from 'node:crypto';
 import { demoItems, seedMeta } from '@/lib/demo/seed';
 
 const additions = demoItems.filter((item) => item.id.startsWith('55555555-'));
 const reference = new Date(seedMeta.generatedAt).getTime();
+
+function imageUuid(id: string): string {
+  const hash = createHash('sha256').update(id).digest('hex');
+  return `${hash.slice(0, 8)}-${hash.slice(8, 12)}-4${hash.slice(13, 16)}-a${hash.slice(17, 20)}-${hash.slice(20, 32)}`;
+}
 
 function text(value: string | null | undefined): string {
   return value == null ? 'null' : `'${value.replace(/'/g, "''")}'`;
@@ -98,7 +104,7 @@ const images = additions.flatMap((item) =>
     (image) =>
       '(' +
       [
-        text(image.id),
+        text(imageUuid(image.id)),
         text(item.id),
         text(image.url),
         text(image.alt ?? null),

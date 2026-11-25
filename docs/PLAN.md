@@ -55,8 +55,8 @@ Completed this cycle:
 Open build items:
 
 - SQL seed parity: 25 SQL rows vs 61 demo items — generator (`scripts/generate-sql-additions.ts`) exists; full catalogue generation and applying it to the remote DB are open.
-- Tighten editor vs admin least privilege; add automated RLS tests (SEC-01…20).
-- Apply the pending `20261121000100_rls_hardening.sql` to the remote project after review.
+- Editor/admin least privilege applied in `20261124000000_least_privilege.sql`; automated RLS tests (SEC-01…20) still to be written.
+- Applied to remote: RLS hardening, least privilege, remote sync, deck volunteering and 13 sourced seed items. Remote now has 25 items (1 volunteer).
 - Add Edge Function unit tests (SSRF guards, event parsing, candidate dedupe).
 - Fix weekend/next7/custom date-range divergence between SQL and TypeScript.
 - Cache Esri tiles in the service worker; remove stale OSM cache entries.

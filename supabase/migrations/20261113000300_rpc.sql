@@ -268,6 +268,7 @@ as $$
           'isFeatured', o.is_featured,
           'featuredUntil', o.featured_until,
           'isVolunteer', o.is_volunteer,
+          'bombonesReward', o.bombones_reward,
           'sourceName', o.source_name,
           'sourceUrl', o.source_url,
           'verifiedAt', o.verified_at,
