@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ImageOff } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { responsiveImageSrc, responsiveImageSrcSet } from '@/lib/image-srcset';
 
 interface SafeImageProps {
   src?: string | null;
@@ -34,7 +35,8 @@ export function SafeImage({
     <div className={cn('relative overflow-hidden bg-muted', wrapperClassName)}>
       {hasSource ? (
         <img
-          src={src ?? undefined}
+          src={responsiveImageSrc(src) ?? src ?? undefined}
+          srcSet={responsiveImageSrcSet(src)}
           alt={alt}
           className={cn('size-full object-cover', className)}
           loading={loading}

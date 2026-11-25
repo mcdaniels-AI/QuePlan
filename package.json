@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "QuePlan \u2014 swipe-based discovery of food, places and events. Cochabamba, Bolivia.",
+  "description": "QuePlan — swipe-based discovery of food, places and events. Cochabamba, Bolivia.",
   "engines": {
     "node": ">=20"
   },
@@ -22,7 +22,8 @@
     "icons": "node scripts/generate-icons.mjs",
     "test:rls": "supabase db query --remote --yes --file supabase/tests/rls-policies.sql",
     "test:rls:behaviour": "supabase db query --remote --yes --file supabase/tests/rls-behaviour.sql",
-    "test:rls:rate-limit": "supabase db query --remote --yes --file supabase/tests/report-rate-limit.sql"
+    "test:rls:rate-limit": "supabase db query --remote --yes --file supabase/tests/report-rate-limit.sql",
+    "lighthouse": "node scripts/lighthouse.mjs"
   },
   "dependencies": {
     "@googlemaps/markerclusterer": "^2.6.2",
@@ -73,11 +74,13 @@
     "@typescript-eslint/parser": "^8.13.0",
     "@vitejs/plugin-react": "^4.3.3",
     "autoprefixer": "^10.4.20",
+    "chrome-launcher": "^1.2.3",
     "eslint": "^8.57.1",
     "eslint-config-prettier": "^9.1.0",
     "eslint-plugin-react-hooks": "^4.6.2",
     "eslint-plugin-react-refresh": "^0.4.14",
     "jsdom": "^25.0.1",
+    "lighthouse": "^12.8.2",
     "postcss": "^8.4.49",
     "prettier": "^3.3.3",
     "tailwindcss": "^3.4.15",

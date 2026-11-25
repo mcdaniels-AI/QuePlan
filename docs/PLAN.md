@@ -73,7 +73,7 @@ Open build items:
 
 ### Phase 3 — Verify (continuous)
 
-Green gates at last run: `typecheck`, `lint`, `format:check`, 52 unit tests, `build`, 54 Playwright runs (30 scenarios: 23 on both devices, 6 mobile-only touch-target checks, 1 offline check on both devices), remote RLS structural, behavioural and rate-limit checks.
+Green gates at last run: `typecheck`, `lint`, `format:check`, 55 unit tests, `build`, 54 Playwright runs (30 scenarios: 23 on both devices, 6 mobile-only touch-target checks, 1 offline check on both devices), remote RLS structural, behavioural and rate-limit checks.
 
 Required before release:
 
@@ -82,7 +82,8 @@ Required before release:
 - axe AA audit executed for six routes in light and dark themes (serious/critical violations resolved).
 - RLS isolation for anonymous/user/editor/admin covered by structural and transactional behavioural checks, plus the anonymous report rate-limit test.
 - Core Web Vitals budgets (LCP < 2.5 s, CLS < 0.1, INP < 200 ms) verified on swipe and map.
-- 24 px WCAG 2.2 AA touch targets verified on six mobile routes; offline app-shell/deep-link navigation verified on both devices. Lighthouse still open.
+- 24 px WCAG 2.2 AA touch targets verified on six mobile routes; offline app-shell/deep-link navigation verified on both devices.
+- Lighthouse budgets enforced by `npm run lighthouse`; last run scored performance 78, accessibility 100, best practices 100, SEO 100 (LCP 4.2 s, CLS 0, TBT 140 ms) on the throttled mobile preview.
 
 ## 5. Release gate
 

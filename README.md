@@ -44,6 +44,7 @@ To explore the admin panel in demo mode: **Perfil → Entrar como admin demo**, 
 | `npm test`                   | Vitest unit tests                                                                       |
 | `npm run test:watch`         | Vitest in watch mode                                                                    |
 | `npm run e2e`                | Playwright smoke tests (mobile + desktop Chrome)                                        |
+| `npm run lighthouse`         | Lighthouse budgets against a running preview on :4173 (uses Playwright Chromium)        |
 | `npm run lint`               | ESLint, zero warnings allowed                                                           |
 | `npm run format`             | Prettier write                                                                          |
 | `npm run format:check`       | Prettier check                                                                          |
@@ -290,7 +291,7 @@ Uploads are resized to **WebP, max 1600 px**, with a **480 px thumbnail**, and s
 
 ```bash
 npm run typecheck   # strict TS, no any
-npm test            # 52 unit tests: filters, ranking, CSV, calendar, captions, utils, markers, edge guards, dedupe
+npm test            # 55 unit tests: filters, ranking, CSV, calendar, captions, utils, markers, edge guards, dedupe
 npm run lint
 npm run format:check
 npx playwright test # 10 smoke tests on Pixel 7 + Desktop Chrome

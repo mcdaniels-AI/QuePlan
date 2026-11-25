@@ -51,6 +51,7 @@ test.describe('QuePlan smoke', () => {
   test('keyboard shortcuts skip and undo a card', async ({ page }) => {
     await page.goto('/');
     await dismissOverlays(page);
+    await expect(page.getByRole('button', { name: 'Pasar este plan' })).toBeEnabled();
     const original = await page.getByRole('heading', { level: 2 }).first().innerText();
 
     await page.keyboard.press('ArrowLeft');
