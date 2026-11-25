@@ -8,10 +8,11 @@ import {
 } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Bookmark, Heart, MapPin, Pause, Sparkles, Star, X } from 'lucide-react';
+import { useLocale } from '@/features/i18n/use-locale';
 import { SafeImage } from '@/components/common/safe-image';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
+import { cn, formatDateTime, formatDistance, formatPriceRange, getLocalized } from '@/lib/utils';
 import type { Item } from '@/types';
 
 const SWIPE_THRESHOLD = 110;
@@ -45,6 +46,7 @@ export function SwipeCard({
   top = true,
 }: SwipeCardProps) {
   const { t } = useTranslation();
+  const locale = useLocale();
   const reduceMotion = useReducedMotion();
   const x = useMotionValue(0);
   const rotate = useTransform(x, [-260, 0, 260], [-11, 0, 11]);
@@ -53,6 +55,27 @@ export function SwipeCard({
   const actionLock = useRef(false);
 
   const cover = item.images.find((image) => image.isCover) ?? item.images[0];
+
+  const whyReasons: string[] = [];
+  if (item.distanceKm != null) {
+    whyReasons.push(t('swipe.whyDistance', { distance: formatDistance(item.distanceKm, locale) }));
+  }
+  if (item.isFree) {
+    whyReasons.push(t('common.free'));
+  } else {
+    const price = formatPriceRange(item, locale);
+    if (price) whyReasons.push(price);
+  }
+  if (item.rating != null) {
+    whyReasons.push(t('swipe.whyRating', { rating: item.rating.toFixed(1) }));
+  }
+  if (item.type === 'event' && item.eventDetails?.startsAt) {
+    whyReasons.push(
+      t('swipe.whyEvent', {
+        date: formatDateTime(item.eventDetails.startsAt, locale, 'America/La_Paz'),
+      }),
+    );
+  }
 
   const commit = (handler: () => void) => {
     if (disabled || actionLock.current) return;
@@ -98,13 +121,13 @@ export function SwipeCard({
       <div className="absolute inset-0">
         <SafeImage
           src={cover?.url}
-          alt={cover?.alt ?? t('swipe.imageAlt', { name: item.name.es })}
+          alt={cover?.alt ?? t('swipe.imageAlt', { name: getLocalized(item.name, locale) })}
           wrapperClassName="size-full"
           className="size-full"
           loading={top ? 'eager' : 'lazy'}
           fetchPriority={top ? 'high' : 'auto'}
           sizes="(min-width: 768px) 560px, 100vw"
-          fallbackLabel={item.name.es}
+          fallbackLabel={getLocalized(item.name, locale)}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/10" />
       </div>
@@ -151,8 +174,19 @@ export function SwipeCard({
       </motion.div>
 
       <div className="absolute inset-x-0 bottom-0 space-y-2 p-4 text-white">
+        {whyReasons.length > 0 && (
+          <div
+            className="inline-flex max-w-full items-center gap-1 rounded-full bg-white/12 px-2.5 py-1 text-[10px] font-medium text-white/90 backdrop-blur"
+            title={`${t('swipe.whyLabel')}: ${whyReasons.join(' · ')}`}
+          >
+            <Sparkles className="size-3 shrink-0" aria-hidden="true" />
+            <span className="truncate">
+              {t('swipe.whyLabel')}: {whyReasons.join(' · ')}
+            </span>
+          </div>
+        )}
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-white/85">
-          {item.categories[0] && <span>{item.categories[0].name.es}</span>}
+          {item.categories[0] && <span>{getLocalized(item.categories[0].name, locale)}</span>}
           {item.distanceKm != null && (
             <span className="inline-flex items-center gap-1">
               <MapPin className="size-3" aria-hidden="true" />
@@ -178,9 +212,11 @@ export function SwipeCard({
         </div>
 
         <h2 className="text-pretty text-2xl font-bold leading-tight drop-shadow-sm">
-          {item.name.es}
+          {getLocalized(item.name, locale)}
         </h2>
-        <p className="line-clamp-2 text-sm text-white/85">{item.description.es}</p>
+        <p className="line-clamp-2 text-sm text-white/85">
+          {getLocalized(item.description, locale)}
+        </p>
 
         <div className="flex flex-wrap items-center gap-2 pt-1">
           <Button

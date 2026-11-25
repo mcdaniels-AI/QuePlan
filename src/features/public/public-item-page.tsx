@@ -235,7 +235,7 @@ function PublicItem({ item }: { item: Item }) {
             <ul className="divide-y rounded-card border">
               {item.foodDetails.dishes.slice(0, 6).map((dish, index) => (
                 <li
-                  key={`${dish.name.es}-${index}`}
+                  key={`${getLocalized(dish.name, locale)}-${index}`}
                   className="flex items-start justify-between gap-3 p-3"
                 >
                   <span className="text-sm">{getLocalized(dish.name, locale)}</span>

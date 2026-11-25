@@ -7,6 +7,7 @@ import type {
   IngestionCandidate,
   Item,
   ItemImage,
+  LocalizedText,
   Report,
 } from '@/types';
 
@@ -1098,7 +1099,7 @@ const rawDemoItems: Item[] = [
     cityId: 'city-cochabamba',
     citySlug: 'cochabamba',
     slug: 'noche-de-musica-boliviana',
-    name: { es: 'Festival Ecos Latinoamericanos', en: 'Latin American Echoes Festival' },
+    name: { es: 'Noche de Música Boliviana', en: 'Bolivian Music Night' },
     description: {
       es: 'Charangos, quenas y voces nuevas en un concierto íntimo. Repertorio de cuecas, boleros y huayños.',
       en: 'Charangos, quenas and new voices in an intimate concert. Cuecas, boleros and huayños.',
@@ -1163,9 +1164,9 @@ const rawDemoItems: Item[] = [
       es: 'Saratoga en su tour "Estado Puro" llega a Cochabamba. Rock en español en vivo. Entradas desde Bs 330.',
       en: 'Saratoga on their "Estado Puro" tour arrives in Cochabamba. Live Spanish rock. Tickets from Bs 330.',
     },
-    categoryIds: catIds('sports'),
-    categories: [cat('sports')],
-    tags: ['running', 'sports', 'outdoors', 'family'],
+    categoryIds: catIds('music', 'culture'),
+    categories: [cat('music'), cat('culture')],
+    tags: ['rock', 'musica', 'concierto', 'noche'],
     lat: -17.3702,
     lng: -66.1421,
     address: 'Salón Avanti, Cochabamba',
@@ -3825,6 +3826,434 @@ const rawDemoItems: Item[] = [
   },
 ];
 
+/* ── High-confidence additions sourced from public Cochabamba catalogues ── */
+interface QuickItemInput {
+  id: string;
+  type: Item['type'];
+  slug: string;
+  name: LocalizedText;
+  description: LocalizedText;
+  categorySlugs: string[];
+  tags: string[];
+  lat: number;
+  lng: number;
+  address?: string;
+  priceMin?: number;
+  priceMax?: number;
+  isFree?: boolean;
+  sourceName: string;
+  sourceUrl: string;
+  photoIds: string[];
+  rating?: number;
+  details?: Partial<Item>;
+}
+
+function quickItem(input: QuickItemInput): Item {
+  return {
+    id: input.id,
+    type: input.type,
+    cityId: 'city-cochabamba',
+    citySlug: 'cochabamba',
+    slug: input.slug,
+    name: input.name,
+    description: input.description,
+    categoryIds: catIds(...input.categorySlugs),
+    categories: input.categorySlugs.map(cat),
+    tags: input.tags,
+    lat: input.lat,
+    lng: input.lng,
+    address: input.address,
+    priceMin: input.priceMin,
+    priceMax: input.priceMax,
+    currencyCode: 'BOB',
+    isFree: input.isFree ?? false,
+    openingHours: null,
+    status: 'published',
+    isFeatured: false,
+    sourceName: input.sourceName,
+    sourceUrl: input.sourceUrl,
+    verifiedAt: daysFromNow(-1),
+    createdAt: daysFromNow(-7),
+    updatedAt: daysFromNow(-1),
+    images: input.photoIds.map((photoId, index) => image(input.id, photoId, input.name.es, index)),
+    ...input.details,
+  };
+}
+
+rawDemoItems.push(
+  quickItem({
+    id: '55555555-0001-4000-8000-000000000001',
+    type: 'food',
+    slug: 'dona-pola',
+    name: { es: 'Doña Pola', en: 'Doña Pola' },
+    description: {
+      es: 'Cochabambina de siempre: escabeche y enrollado, chicharrón y humintas en Av. América.',
+      en: 'Classic Cochabamba food: escabeche, rolled meat, pork crackling and humintas on Av. América.',
+    },
+    categorySlugs: ['traditional', 'meats'],
+    tags: ['tradicional', 'escabeche', 'chicharron'],
+    lat: -17.3725261,
+    lng: -66.1593419,
+    address: 'Av. América 275 esq. Gualberto Villarroel, Cochabamba',
+    priceMin: 20,
+    priceMax: 55,
+    sourceName: 'Cochabamba Bolivia',
+    sourceUrl: 'https://cochabambabolivia.net/',
+    photoIds: ['photo-1544025162-d76694265947', 'photo-1550547660-d9450f859349'],
+    rating: 4.4,
+    details: {
+      foodDetails: {
+        dishes: [
+          { name: { es: 'Escabeche', en: 'Escabeche' }, price: 28 },
+          { name: { es: 'Enrollado', en: 'Rolled meat' }, price: 32 },
+          { name: { es: 'Humintas', en: 'Humintas' }, price: 12 },
+        ],
+        dietaryTags: [],
+        delivery: false,
+        takeaway: true,
+        dineIn: true,
+      },
+    },
+  }),
+  quickItem({
+    id: '55555555-0002-4000-8000-000000000002',
+    type: 'food',
+    slug: 'cantina-la-santa',
+    name: { es: 'Cantina La Santa', en: 'Cantina La Santa' },
+    description: {
+      es: 'Mexicana y mezcalería con menú propio: tacos, birria con consomé y cochinita pibil.',
+      en: 'Mexican cantina and mezcal bar with a published menu: tacos, birria and cochinita pibil.',
+    },
+    categorySlugs: ['international'],
+    tags: ['mexicana', 'tacos', 'birria', 'mezcal'],
+    lat: -17.3763213,
+    lng: -66.1497411,
+    address: 'Av. Melchor Urquidi, Cochabamba',
+    priceMin: 20,
+    priceMax: 140,
+    sourceName: 'Cantina La Santa',
+    sourceUrl: 'https://cantinalasanta.com',
+    photoIds: ['photo-1550547660-d9450f859349', 'photo-1517248135467-4c7edcad34c4'],
+    rating: 4.6,
+    details: {
+      foodDetails: {
+        dishes: [
+          { name: { es: 'Taco', en: 'Taco' }, price: 55 },
+          { name: { es: 'Birria con consomé', en: 'Birria with consommé' }, price: 75 },
+          { name: { es: 'Mar y tierra', en: 'Surf and turf' }, price: 140 },
+        ],
+        dietaryTags: [],
+        delivery: true,
+        takeaway: true,
+        dineIn: true,
+      },
+    },
+  }),
+  quickItem({
+    id: '55555555-0003-4000-8000-000000000003',
+    type: 'place',
+    slug: 'plaza-14-de-septiembre',
+    name: { es: 'Plaza 14 de Septiembre', en: '14 de Septiembre Square' },
+    description: {
+      es: 'Plaza histórica del centro, punto de partida ideal para recorrer Cochabamba a pie.',
+      en: 'Historic central square and the ideal starting point for a walking tour of Cochabamba.',
+    },
+    categorySlugs: ['historical', 'parks'],
+    tags: ['gratis', 'centro', 'historico'],
+    lat: -17.3938227,
+    lng: -66.1569255,
+    address: 'Centro Histórico, Adela Zamudio, Cochabamba',
+    isFree: true,
+    sourceName: 'OpenStreetMap',
+    sourceUrl: 'https://www.openstreetmap.org/way/28575218',
+    photoIds: ['photo-1518998053901-5348d3961a04'],
+    rating: 4.5,
+    details: {
+      placeDetails: {
+        isPaid: false,
+        howToGetThere: { es: 'En el centro de la ciudad.', en: 'In the city centre.' },
+        transitLines: [],
+        visitDurationMin: 30,
+      },
+    },
+  }),
+  quickItem({
+    id: '55555555-0004-4000-8000-000000000004',
+    type: 'place',
+    slug: 'convento-museo-santa-teresa',
+    name: { es: 'Convento Museo Santa Teresa', en: 'Santa Teresa Convent Museum' },
+    description: {
+      es: 'Convento y museo de arte colonial, con horarios publicados de lunes a sábado.',
+      en: 'Convent and colonial art museum with published Monday-to-Saturday hours.',
+    },
+    categorySlugs: ['museums', 'historical'],
+    tags: ['museo', 'arte colonial', 'cultura'],
+    lat: -17.3897971,
+    lng: -66.1580475,
+    address: 'Calle Mariano Baptista, Santa Teresa, Cochabamba',
+    priceMin: 0,
+    priceMax: 10,
+    sourceName: 'OpenStreetMap',
+    sourceUrl: 'https://www.openstreetmap.org/relation/11752193',
+    photoIds: ['photo-1528360983277-13d401cdc186'],
+    rating: 4.4,
+    details: {
+      placeDetails: {
+        isPaid: false,
+        howToGetThere: { es: 'Calle Mariano Baptista.', en: 'Mariano Baptista Street.' },
+        transitLines: [],
+        visitDurationMin: 60,
+      },
+    },
+  }),
+  quickItem({
+    id: '55555555-0005-4000-8000-000000000005',
+    type: 'place',
+    slug: 'laguna-alalay',
+    name: { es: 'Laguna Alalay', en: 'Alalay Lagoon' },
+    description: {
+      es: 'Parque y laguna urbana para caminar, correr y observar aves, al sur de la ciudad.',
+      en: 'Urban lagoon and park for walking, running and birdwatching in the south of the city.',
+    },
+    categorySlugs: ['nature', 'parks'],
+    tags: ['gratis', 'laguna', 'aves', 'deporte'],
+    lat: -17.4080989,
+    lng: -66.1389618,
+    address: 'Calle Jatun Pino, Cercado, Cochabamba',
+    isFree: true,
+    sourceName: 'OpenStreetMap',
+    sourceUrl: 'https://www.openstreetmap.org/relation/2849467',
+    photoIds: ['photo-1441974231531-c6227db76b6e'],
+    rating: 4.3,
+    details: {
+      placeDetails: {
+        isPaid: false,
+        howToGetThere: {
+          es: 'Al sur de la ciudad, junto al Campo Ferial.',
+          en: 'South of the city, beside the fairgrounds.',
+        },
+        transitLines: [],
+        visitDurationMin: 60,
+      },
+    },
+  }),
+  quickItem({
+    id: '55555555-0006-4000-8000-000000000006',
+    type: 'place',
+    slug: 'parque-de-la-autonomia',
+    name: { es: 'Parque de la Autonomía', en: 'Autonomy Park' },
+    description: {
+      es: 'Parque urbano gratuito en San Pedro, con el teleférico al Cristo de la Concordia.',
+      en: 'Free urban park in San Pedro, home of the cable car to Christ of Concordia.',
+    },
+    categorySlugs: ['parks', 'family'],
+    tags: ['gratis', 'teleférico', 'familia'],
+    lat: -17.3889881,
+    lng: -66.1421193,
+    address: 'San Pedro, Adela Zamudio, Cochabamba',
+    isFree: true,
+    sourceName: 'OpenStreetMap',
+    sourceUrl: 'https://www.openstreetmap.org/way/539949016',
+    photoIds: ['photo-1441974231531-c6227db76b6e'],
+    rating: 4.2,
+    details: {
+      placeDetails: { isPaid: false, transitLines: [], visitDurationMin: 45 },
+    },
+  }),
+  quickItem({
+    id: '55555555-0007-4000-8000-000000000007',
+    type: 'place',
+    slug: 'jardin-botanico-martin-cardenas',
+    name: { es: 'Jardín Botánico Martín Cárdenas', en: 'Martín Cárdenas Botanical Garden' },
+    description: {
+      es: 'Jardín botánico con especies nativas, ideal para una visita tranquila al aire libre.',
+      en: 'Botanical garden with native species, ideal for a calm outdoor visit.',
+    },
+    categorySlugs: ['nature', 'parks'],
+    tags: ['gratis', 'naturaleza', 'plantas'],
+    lat: -17.377695,
+    lng: -66.1406342,
+    address: 'Martín Cárdenas, Adela Zamudio, Cochabamba',
+    isFree: true,
+    sourceName: 'OpenStreetMap',
+    sourceUrl: 'https://www.openstreetmap.org/way/34156282',
+    photoIds: ['photo-1441974231531-c6227db76b6e'],
+    rating: 4.1,
+    details: {
+      placeDetails: { isPaid: false, transitLines: [], visitDurationMin: 60 },
+    },
+  }),
+  quickItem({
+    id: '55555555-0008-4000-8000-000000000008',
+    type: 'place',
+    slug: 'museo-historia-natural-alcide-dorbigny',
+    name: {
+      es: 'Museo de Historia Natural Alcide d’Orbigny',
+      en: 'Alcide d’Orbigny Natural History Museum',
+    },
+    description: {
+      es: 'Museo de historia natural en Recoleta, con colecciones de fauna y geología boliviana.',
+      en: 'Natural history museum in Recoleta with Bolivian fauna and geology collections.',
+    },
+    categorySlugs: ['museums', 'culture'],
+    tags: ['museo', 'naturaleza', 'cultura'],
+    lat: -17.3736888,
+    lng: -66.1531151,
+    address: 'Calle Potosí 1458, Recoleta, Cochabamba',
+    priceMin: 5,
+    priceMax: 15,
+    sourceName: 'OpenStreetMap',
+    sourceUrl: 'https://www.openstreetmap.org/way/47353678',
+    photoIds: ['photo-1518998053901-5348d3961a04'],
+    rating: 4.2,
+    details: {
+      placeDetails: { isPaid: true, transitLines: [], visitDurationMin: 75 },
+    },
+  }),
+  quickItem({
+    id: '55555555-0009-4000-8000-000000000009',
+    type: 'place',
+    slug: 'iglesia-santo-domingo',
+    name: { es: 'Iglesia de Santo Domingo', en: 'Santo Domingo Church' },
+    description: {
+      es: 'Iglesia colonial en Gerónimo de Osorio, patrimonio arquitectónico del centro.',
+      en: 'Colonial church in Gerónimo de Osorio, part of the city’s architectural heritage.',
+    },
+    categorySlugs: ['historical', 'religious'],
+    tags: ['gratis', 'iglesia', 'historico'],
+    lat: -17.3948296,
+    lng: -66.1587976,
+    address: 'Calle José María Santiváñez 5051, Gerónimo de Osorio, Cochabamba',
+    isFree: true,
+    sourceName: 'OpenStreetMap',
+    sourceUrl: 'https://www.openstreetmap.org/way/70711454',
+    photoIds: ['photo-1528360983277-13d401cdc186'],
+    rating: 4.3,
+    details: {
+      placeDetails: { isPaid: false, transitLines: [], visitDurationMin: 25 },
+    },
+  }),
+  quickItem({
+    id: '55555555-0010-4000-8000-000000000010',
+    type: 'place',
+    slug: 'teleférico-cristo-concordia',
+    name: { es: 'Teleférico al Cristo de la Concordia', en: 'Cable car to Christ of Concordia' },
+    description: {
+      es: 'Teleférico desde el Parque de la Autonomía hasta el Cristo: 6 Bs ida, 9 Bs ida y vuelta.',
+      en: 'Cable car from Autonomy Park up to Christ: 6 BOB one way, 9 BOB return.',
+    },
+    categorySlugs: ['adventure', 'parks'],
+    tags: ['teleférico', 'mirador', 'cristo'],
+    lat: -17.386789,
+    lng: -66.1386836,
+    address: 'Senda a Gradas del Cristo, Solterito Alto, Cochabamba',
+    priceMin: 6,
+    priceMax: 9,
+    sourceName: 'OpenStreetMap',
+    sourceUrl: 'https://www.openstreetmap.org/way/43158247',
+    photoIds: ['photo-1464822759023-fed622ff2c3b'],
+    rating: 4.6,
+    details: {
+      placeDetails: { isPaid: true, transitLines: [], visitDurationMin: 45 },
+    },
+  }),
+  quickItem({
+    id: '55555555-0011-4000-8000-000000000011',
+    type: 'event',
+    slug: 'airbag-cochabamba-2026',
+    name: { es: 'Airbag en Cochabamba', en: 'Airbag in Cochabamba' },
+    description: {
+      es: 'Concierto de la banda argentina Airbag en Fexco Arena, con entradas por TodoTix.',
+      en: 'Argentine rock band Airbag live at Fexco Arena, tickets via TodoTix.',
+    },
+    categorySlugs: ['music'],
+    tags: ['rock', 'concierto', 'fexco'],
+    lat: -17.4214312,
+    lng: -66.1292873,
+    address: 'Fexco Arena, Calle Achachairú, Campo Ferial, Cochabamba',
+    priceMin: 650,
+    priceMax: 750,
+    sourceName: 'TodoTix',
+    sourceUrl: 'https://www.todotix.com/ticket/1698-airbag-cbba',
+    photoIds: ['photo-1470229722913-7c0e2dbbafd3', 'photo-1501386761578-eac5c94b800a'],
+    rating: 4.5,
+    details: {
+      eventDetails: {
+        venueName: 'Fexco Arena',
+        startsAt: daysFromNow(6, 20, 0),
+        endsAt: daysFromNow(6, 23, 0),
+        isRecurring: false,
+        organizer: 'TodoTix',
+        ticketUrl: 'https://www.todotix.com/ticket/1698-airbag-cbba',
+      },
+    },
+  }),
+  quickItem({
+    id: '55555555-0012-4000-8000-000000000012',
+    type: 'event',
+    slug: 'fexco-2027',
+    name: { es: 'FEXCO 2027', en: 'FEXCO 2027' },
+    description: {
+      es: 'La feria internacional de Cochabamba en el Recinto Ferial Alalay: industria, comercio y cultura.',
+      en: 'Cochabamba’s international fair at Alalay: industry, commerce and culture.',
+    },
+    categorySlugs: ['fairs', 'culture'],
+    tags: ['feria', 'gratis', 'alalay'],
+    lat: -17.4080989,
+    lng: -66.1389618,
+    address: 'Recinto Ferial Alalay, Cochabamba',
+    isFree: true,
+    sourceName: 'FEXCO',
+    sourceUrl: 'https://entradas.fexco.com.bo/',
+    photoIds: ['photo-1507525428034-b723cf961d3e', 'photo-1488459716781-31db52582fe9'],
+    rating: 4.4,
+    details: {
+      eventDetails: {
+        venueName: 'Recinto Ferial Alalay',
+        startsAt: daysFromNow(155, 9, 0),
+        endsAt: daysFromNow(165, 21, 0),
+        isRecurring: false,
+        organizer: 'FEPC / Alcaldía de Cochabamba',
+        ticketUrl: 'https://entradas.fexco.com.bo/',
+      },
+    },
+  }),
+  quickItem({
+    id: '55555555-0013-4000-8000-000000000013',
+    type: 'event',
+    slug: 'voluntariado-bolivia-digna',
+    name: {
+      es: 'Voluntariado: Fundación Bolivia Digna',
+      en: 'Volunteering: Fundación Bolivia Digna',
+    },
+    description: {
+      es: 'Apoyo en comedores y centros comunitarios. Ubicación aproximada en el centro; dirección: Calle Ecuador 508. Gana $bombones por participar.',
+      en: 'Support at community centres and soup kitchens. Approximate central location; address: Calle Ecuador 508. Earn $bombones for taking part.',
+    },
+    categorySlugs: ['free-events', 'culture'],
+    tags: ['voluntariado', 'comunidad', 'gratis'],
+    lat: -17.393,
+    lng: -66.157,
+    address: 'Calle Ecuador 508, centro de Cochabamba',
+    isFree: true,
+    sourceName: 'Bolivia Digna',
+    sourceUrl: 'https://boliviadigna.org/en/volunteer',
+    photoIds: ['photo-1533174072545-7a4b6ad7a6c3', 'photo-1488459716781-31db52582fe9'],
+    rating: 4.7,
+    details: {
+      isVolunteer: true,
+      bombonesReward: 90,
+      eventDetails: {
+        venueName: 'Fundación Bolivia Digna',
+        startsAt: daysFromNow(4, 14, 30),
+        endsAt: daysFromNow(4, 18, 0),
+        isRecurring: true,
+        organizer: 'Fundación Bolivia Digna',
+      },
+    },
+  }),
+);
+
 /* Placeholder contact details and URLs from the first prototype must never be
  * shown as if they were real. Drop them instead of presenting invented phone
  * numbers to users. */
@@ -3922,7 +4351,7 @@ export const demoReports: Report[] = [
   {
     id: 'report-demo-1',
     itemId: '11111111-1111-4111-8111-111111111102',
-    itemName: 'Parrilla Los Amigos',
+    itemName: 'La Cantonata',
     reason: 'wrong_phone',
     note: 'El número de teléfono ya no está en servicio. El WhatsApp sí funciona.',
     status: 'open',

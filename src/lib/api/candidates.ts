@@ -30,6 +30,7 @@ export function candidateToItemInput(
 
   return {
     type: candidate.data.type,
+    cityId: candidate.data.cityId,
     nameEs: candidate.data.name,
     descriptionEs: candidate.data.description ?? candidate.data.name,
     categoryIds,
@@ -41,7 +42,7 @@ export function candidateToItemInput(
     priceMin: isFree ? 0 : priceMatch ? Number(priceMatch[1]) : null,
     priceMax: isFree ? 0 : priceMatch ? Number(priceMatch[1]) : null,
     isFree,
-    status: 'published',
+    status: 'draft',
     sourceName: candidate.source,
     sourceUrl: candidate.data.sourceUrl,
     images: candidate.data.imageUrl

@@ -854,9 +854,13 @@ export const remoteApi: QuePlanApi = {
 
   async saveItem(input: ItemInput) {
     const [cities, categories] = await Promise.all([fetchCities(), fetchCategories()]);
-    const city = cities.find((entry) => entry.id === 'city-cochabamba') ?? cities[0];
-    if (!city) throw new ApiError('not_found', 'No city configured');
     const existing = input.id ? ((await remoteApi.getItemsByIds([input.id]))[0] ?? null) : null;
+    const preferredCityId = input.cityId ?? existing?.cityId;
+    const city =
+      cities.find((entry) => entry.id === preferredCityId) ??
+      cities.find((entry) => entry.isActive) ??
+      cities[0];
+    if (!city) throw new ApiError('not_found', 'No city configured');
     const built = buildItemFromInput(input, {
       categories,
       existing,

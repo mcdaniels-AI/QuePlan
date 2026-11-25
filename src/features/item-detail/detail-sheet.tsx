@@ -56,6 +56,7 @@ import { cn } from '@/lib/utils';
 export function DetailSheet() {
   const { t } = useTranslation();
   const { item, isOpen, closeDetail } = useDetail();
+  const locale = useLocale();
   const [reportOpen, setReportOpen] = useState(false);
 
   useEffect(() => {
@@ -73,8 +74,12 @@ export function DetailSheet() {
         {item ? (
           <DetailBody item={item} onClose={closeDetail} onReport={() => setReportOpen(true)} />
         ) : null}
-        <SheetTitle className="sr-only">{item ? item.name.es : t('detail.about')}</SheetTitle>
-        <SheetDescription className="sr-only">{item?.description.es}</SheetDescription>
+        <SheetTitle className="sr-only">
+          {item ? getLocalized(item.name, locale) : t('detail.about')}
+        </SheetTitle>
+        <SheetDescription className="sr-only">
+          {item ? getLocalized(item.description, locale) : undefined}
+        </SheetDescription>
       </SheetContent>
       <ReportDialog item={item} open={reportOpen} onOpenChange={setReportOpen} />
     </Sheet>

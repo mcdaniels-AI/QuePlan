@@ -76,7 +76,7 @@ values
     '{"es":"Cocina cochabambina de siempre: pique macho generoso, silpancho crocante y chicha de maíz. Un clásico de barrio para ir con hambre y sin apuro.","en":"Classic Cochabamba cooking: a generous pique macho, crispy silpancho and corn chicha. A neighbourhood staple for big appetites."}'::jsonb,
     array['cat-food-traditional', 'cat-food-meats'], array['pique macho', 'silpancho', 'traditional', 'family'],
     -17.3899, -66.1571, 'Av. Ayacucho #123, entre Heroínas y Colombia, Cochabamba',
-    '+591 4 452 1890', '+591 71234567', 'https://example.com/rincon-del-pique', '@rincondelpique', 'rincondelpiquecbba', null,
+    null, null, null, '@rincondelpique', 'rincondelpiquecbba', null,
     25, 70, 2, 'BOB', false,
     $j${"mon":[],"tue":[{"open":"11:30","close":"22:30"}],"wed":[{"open":"11:30","close":"22:30"}],"thu":[{"open":"11:30","close":"22:30"}],"fri":[{"open":"11:30","close":"23:00"}],"sat":[{"open":"11:30","close":"23:00"}],"sun":[{"open":"11:30","close":"21:00"}]}$j$::jsonb,
     'published', false, null, 'seed', null,
@@ -88,7 +88,7 @@ values
     '{"es":"Parrillada al carbón con cortes nacionales, chorizo criollo y una terraza tranquila en el norte de la ciudad. Ideal para compartir.","en":"Charcoal grill with national cuts, local chorizo and a quiet terrace in the north of the city. Made for sharing."}'::jsonb,
     array['cat-food-meats', 'cat-food-international'], array['parrilla', 'meats', 'terrace', 'dinner'],
     -17.3762, -66.1689, 'Calle Beni #455, zona Cala Cala, Cochabamba',
-    '+591 4 445 7720', '+591 79811223', null, '@parrillalosamigos', null, null,
+    null, null, null, '@parrillalosamigos', null, null,
     60, 160, 3, 'BOB', false,
     $j${"mon":[{"open":"18:00","close":"23:30"}],"tue":[],"wed":[{"open":"18:00","close":"23:30"}],"thu":[{"open":"18:00","close":"23:30"}],"fri":[{"open":"18:00","close":"00:30"}],"sat":[{"open":"12:00","close":"00:30"}],"sun":[{"open":"12:00","close":"22:00"}]}$j$::jsonb,
     'published', false, null, 'seed', null,
@@ -100,7 +100,7 @@ values
     '{"es":"Pastelería artesanal con buñuelos, suspiros, tortas de quinoa y chocolate boliviano. Café de especialidad para acompañar.","en":"Artisan bakery with buñuelos, suspiros, quinoa cakes and Bolivian chocolate. Specialty coffee on the side."}'::jsonb,
     array['cat-food-desserts'], array['desserts', 'coffee', 'sweet', 'vegetarian'],
     -17.3931, -66.1552, 'Calle España #230, Centro, Cochabamba',
-    '+591 4 411 3344', '+591 70099887', null, '@dulzuras.cocha', null, '@dulzurascocha',
+    null, null, null, '@dulzuras.cocha', null, '@dulzurascocha',
     8, 40, 1, 'BOB', false,
     $j${"mon":[{"open":"08:00","close":"20:30"}],"tue":[{"open":"08:00","close":"20:30"}],"wed":[{"open":"08:00","close":"20:30"}],"thu":[{"open":"08:00","close":"20:30"}],"fri":[{"open":"08:00","close":"21:30"}],"sat":[{"open":"08:00","close":"21:30"}],"sun":[{"open":"09:00","close":"18:00"}]}$j$::jsonb,
     'published', false, null, 'seed', null,
@@ -112,7 +112,7 @@ values
     '{"es":"Bowls frescos, jugos cold-pressed y opciones veganas con productos de mercados locales. Un respiro ligero en el centro.","en":"Fresh bowls, cold-pressed juices and vegan options sourced from local markets. A light break downtown."}'::jsonb,
     array['cat-food-vegetarian', 'cat-food-international'], array['vegan', 'healthy', 'bowls', 'vegetarian'],
     -17.3868, -66.1621, 'Av. América #160, Cochabamba',
-    '+591 4 466 2211', '+591 76544332', 'https://example.com/verde-vida', '@verdevida.bo', null, null,
+    null, null, null, '@verdevida.bo', null, null,
     25, 55, 2, 'BOB', false,
     $j${"mon":[{"open":"09:00","close":"21:00"}],"tue":[{"open":"09:00","close":"21:00"}],"wed":[{"open":"09:00","close":"21:00"}],"thu":[{"open":"09:00","close":"21:00"}],"fri":[{"open":"09:00","close":"21:00"}],"sat":[{"open":"10:00","close":"17:00"}],"sun":[]}$j$::jsonb,
     'published', false, null, 'seed', null,
@@ -125,7 +125,7 @@ values
     '{"es":"El mirador más icónico de Cochabamba. Sube al cerro San Pedro para ver la ciudad completa, especialmente al atardecer.","en":"Cochabamba''s most iconic viewpoint. Climb Cerro San Pedro for a full view of the city, especially at sunset."}'::jsonb,
     array['cat-place-parks', 'cat-place-historical', 'cat-place-family'], array['viewpoint', 'sunset', 'family', 'landmark'],
     -17.3841, -66.1346, 'Cerro San Pedro, Cochabamba',
-    '+591 4 450 2020', '+591 70777888', 'https://example.com/cristo-concordia', '@cristodelaconcordia', null, null,
+    null, null, null, '@cristodelaconcordia', null, null,
     0, 10, null, 'BOB', false,
     $j${"mon":[{"open":"08:00","close":"22:00"}],"tue":[{"open":"08:00","close":"22:00"}],"wed":[{"open":"08:00","close":"22:00"}],"thu":[{"open":"08:00","close":"22:00"}],"fri":[{"open":"08:00","close":"22:00"}],"sat":[{"open":"08:00","close":"22:00"}],"sun":[{"open":"08:00","close":"22:00"}]}$j$::jsonb,
     'published', true, now() + interval '14 days', 'seed', null,
@@ -137,7 +137,7 @@ values
     '{"es":"Reserva natural que abraza la ciudad: senderos, bosque andino y miradores. Perfecto para una caminata de medio día.","en":"A natural reserve embracing the city: trails, Andean forest and viewpoints. Perfect for a half-day hike."}'::jsonb,
     array['cat-place-nature', 'cat-place-adventure', 'cat-place-family'], array['hiking', 'nature', 'outdoors', 'family'],
     -17.3435, -66.2002, 'Camino a Tunari, Cochabamba',
-    '+591 4 441 9090', null, null, null, null, null,
+    null, null, null, null, null, null,
     0, 0, null, 'BOB', true,
     $j${"mon":[{"open":"06:00","close":"18:00"}],"tue":[{"open":"06:00","close":"18:00"}],"wed":[{"open":"06:00","close":"18:00"}],"thu":[{"open":"06:00","close":"18:00"}],"fri":[{"open":"06:00","close":"18:00"}],"sat":[{"open":"06:00","close":"18:00"}],"sun":[{"open":"06:00","close":"18:00"}]}$j$::jsonb,
     'published', false, null, 'seed', null,
@@ -149,7 +149,7 @@ values
     '{"es":"Colección de piezas prehispánicas de los valles cochabambinos, textiles e instrumentos. Visitas guiadas para grupos.","en":"A collection of pre-Hispanic pieces from the Cochabamba valleys, textiles and instruments. Guided visits for groups."}'::jsonb,
     array['cat-place-museums', 'cat-place-historical'], array['museum', 'culture', 'history', 'indoor'],
     -17.3935, -66.1468, 'Calle Jordán #234, Centro, Cochabamba',
-    '+591 4 425 3322', '+591 71929292', 'https://example.com/museo-umss', null, null, null,
+    null, null, null, null, null, null,
     0, 15, null, 'BOB', false,
     $j${"mon":[],"tue":[{"open":"09:00","close":"12:30"},{"open":"14:30","close":"18:00"}],"wed":[{"open":"09:00","close":"12:30"},{"open":"14:30","close":"18:00"}],"thu":[{"open":"09:00","close":"12:30"},{"open":"14:30","close":"18:00"}],"fri":[{"open":"09:00","close":"12:30"},{"open":"14:30","close":"18:00"}],"sat":[{"open":"09:00","close":"13:00"}],"sun":[]}$j$::jsonb,
     'published', false, null, 'seed', null,
@@ -161,7 +161,7 @@ values
     '{"es":"Un convento colonial del siglo XVIII convertido en museo. Patios, arte religioso y una colección de trajes históricos.","en":"An 18th-century colonial convent turned museum. Courtyards, religious art and a collection of historic garments."}'::jsonb,
     array['cat-place-historical', 'cat-place-museums'], array['colonial', 'museum', 'architecture', 'history'],
     -17.3931, -66.1575, 'Calle Santa Teresa #50, Centro, Cochabamba',
-    '+591 4 425 5151', null, null, null, null, null,
+    null, null, null, null, null, null,
     0, 20, null, 'BOB', false,
     $j${"mon":[],"tue":[{"open":"09:00","close":"12:30"},{"open":"14:30","close":"18:00"}],"wed":[{"open":"09:00","close":"12:30"},{"open":"14:30","close":"18:00"}],"thu":[{"open":"09:00","close":"12:30"},{"open":"14:30","close":"18:00"}],"fri":[{"open":"09:00","close":"12:30"},{"open":"14:30","close":"18:00"}],"sat":[{"open":"09:00","close":"13:00"}],"sun":[]}$j$::jsonb,
     'published', false, null, 'seed', null,
@@ -174,9 +174,9 @@ values
     '{"es":"Una tarde de salteñas de todos los barrios, música en vivo y talleres de masa. Entrada libre hasta las 18:00.","en":"An afternoon of salteñas from every neighbourhood, live music and dough workshops. Free entry until 18:00."}'::jsonb,
     array['cat-event-gastronomy', 'cat-event-free', 'cat-event-culture'], array['salteñas', 'food', 'free', 'family'],
     -17.3935, -66.1564, 'Plaza 14 de Septiembre, Cochabamba',
-    '+591 4 411 0000', '+591 70011122', null, '@feriadelasalttena', null, null,
+    null, null, null, '@feriadelasalttena', null, null,
     0, 0, null, 'BOB', true, null,
-    'published', false, null, 'seed', 'https://example.com/agenda/feria-saltena',
+    'published', false, null, 'seed', null,
     now() - interval '2 days', now() - interval '9 days', now() - interval '2 days', null
   ),
   (
@@ -185,9 +185,9 @@ values
     '{"es":"Charangos, quenas y voces nuevas en un concierto íntimo. Repertorio de cuecas, boleros y huayños.","en":"Charangos, quenas and new voices in an intimate concert. Cuecas, boleros and huayños."}'::jsonb,
     array['cat-event-music', 'cat-event-culture'], array['concert', 'music', 'culture', 'night'],
     -17.3954, -66.1601, 'Teatro Achá, Calle 25 de Mayo, Cochabamba',
-    '+591 4 422 5050', '+591 71122334', 'https://example.com/teatro-acha', '@teatroacha', null, null,
+    null, null, null, '@teatroacha', null, null,
     40, 80, null, 'BOB', false, null,
-    'published', false, null, 'seed', 'https://example.com/agenda/noche-musica',
+    'published', false, null, 'seed', null,
     now() - interval '1 day', now() - interval '7 days', now() - interval '1 day', null
   ),
   (
@@ -196,9 +196,9 @@ values
     '{"es":"Carrera abierta para todas las edades con circuitos de 3K, 5K y 10K. Kit de corredor, hidratación y premiación.","en":"Open race for all ages with 3K, 5K and 10K routes. Runner kit, hydration and awards."}'::jsonb,
     array['cat-event-sports'], array['running', 'sports', 'outdoors', 'family'],
     -17.3702, -66.1421, 'Parque de la Familia, Cochabamba',
-    '+591 4 433 9090', '+591 72233445', null, '@carrera10kcocha', null, null,
+    null, null, null, '@carrera10kcocha', null, null,
     50, 50, null, 'BOB', false, null,
-    'published', false, null, 'seed', 'https://example.com/agenda/carrera-10k',
+    'published', false, null, 'seed', null,
     now() - interval '3 days', now() - interval '12 days', now() - interval '3 days', null
   ),
   (
@@ -207,9 +207,9 @@ values
     '{"es":"Más de veinte fraternidades presentan danzas tradicionales de los valles y el altiplano. Feria de artesanías y comida típica.","en":"Over twenty troupes perform traditional dances from the valleys and the highlands. Craft fair and local food."}'::jsonb,
     array['cat-event-culture', 'cat-event-music', 'cat-place-family'], array['dance', 'culture', 'family', 'tradition'],
     -17.3794, -66.1604, 'Estadio Félix Capriles, Cochabamba',
-    '+591 4 452 8989', '+591 73344556', null, null, null, null,
+    null, null, null, null, null, null,
     30, 50, null, 'BOB', false, null,
-    'published', false, null, 'seed', 'https://example.com/agenda/festival-danzas',
+    'published', false, null, 'seed', null,
     now() - interval '5 days', now() - interval '15 days', now() - interval '5 days', null
   );
 
@@ -396,13 +396,13 @@ from (
       'noche-de-musica-boliviana', 'Teatro Achá',
       ((current_date + 3) + time '19:30') at time zone 'America/La_Paz',
       ((current_date + 3) + time '22:00') at time zone 'America/La_Paz',
-      false, null, 'Fundación Cultural Achá', 'https://example.com/tickets/noche-musica'
+      false, null, 'Fundación Cultural Achá', null
     ),
     (
       'carrera-10k-por-la-salud', 'Parque de la Familia',
       ((current_date + 6) + time '07:00') at time zone 'America/La_Paz',
       ((current_date + 6) + time '11:00') at time zone 'America/La_Paz',
-      false, null, 'Gobierno Autónomo Municipal de Cochabamba', 'https://example.com/tickets/10k'
+      false, null, 'Gobierno Autónomo Municipal de Cochabamba', null
     ),
     (
       'festival-de-danzas-folkloricas', 'Estadio Félix Capriles',
@@ -424,7 +424,7 @@ on conflict (key) do update set description = excluded.description;
 insert into public.event_sources (url, name, type, city_id, parser, is_active)
 values
   (
-    'https://example.com/agenda',
+    null,
     'Agenda cultural Cochabamba',
     'website',
     'city-cochabamba',

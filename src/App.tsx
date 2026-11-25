@@ -17,6 +17,7 @@ import { DetailSheet } from '@/features/item-detail/detail-sheet';
 import { FiltersSheetProvider } from '@/features/filters/filters-sheet-context';
 import { FiltersSheet } from '@/features/filters/filters-sheet';
 import { PwaProvider } from '@/features/pwa/pwa-context';
+import { ProfileLanguageSync } from '@/features/i18n/profile-language-sync';
 
 const SwipePage = lazy(() =>
   import('@/features/swipe/swipe-page').then((m) => ({ default: m.SwipePage })),
@@ -125,6 +126,7 @@ export function App() {
                         <FiltersSheetProvider>
                           <DetailProvider>
                             <AuthDialogProvider>
+                              <ProfileLanguageSync />
                               <AppRoutes />
                               <DetailSheet />
                               <FiltersSheet />

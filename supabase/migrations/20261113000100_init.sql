@@ -92,6 +92,8 @@ create table if not exists public.items (
   price_level integer check (price_level is null or price_level between 1 and 4),
   currency_code text not null default 'BOB',
   is_free boolean not null default false,
+  is_volunteer boolean not null default false,
+  bombones_reward integer check (bombones_reward is null or bombones_reward >= 0),
   opening_hours jsonb,
   status public.item_status not null default 'draft',
   is_featured boolean not null default false,
@@ -399,6 +401,8 @@ create trigger on_auth_user_created
 create or replace function public.enforce_report_rate_limit()
 returns trigger
 language plpgsql
+security definer
+set search_path = public, pg_temp
 as $$
 declare
   recent integer;

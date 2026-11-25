@@ -39,6 +39,7 @@ export interface DeckQuery {
 
 export interface ItemInput {
   id?: string;
+  cityId?: string;
   slug?: string;
   type: ItemType;
   nameEs: string;

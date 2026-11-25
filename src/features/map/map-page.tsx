@@ -1,4 +1,4 @@
-import { Suspense, useState } from 'react';
+import { Suspense, useCallback, useState } from 'react';
 import { env } from '@/lib/env';
 import { Skeleton } from '@/components/ui/skeleton';
 import { MapExplorer } from './map-explorer';
@@ -20,12 +20,13 @@ export function MapPage() {
     env.isGoogleMapsConfigured ? 'google' : 'leaflet',
   );
   const [centerSignal, setCenterSignal] = useState(0);
+  const handleProviderError = useCallback(() => setProvider('leaflet'), []);
 
   return (
     <Suspense fallback={<MapFallback />}>
       <MapExplorer
         provider={provider}
-        onProviderError={() => setProvider('leaflet')}
+        onProviderError={handleProviderError}
         centerSignal={centerSignal}
         onCenterSignal={() => setCenterSignal((value) => value + 1)}
       />

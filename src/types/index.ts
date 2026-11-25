@@ -230,7 +230,7 @@ export const filtersSchema = z.object({
 export type Filters = z.infer<typeof filtersSchema>;
 
 export const PRICE_FLOOR = 0;
-export const PRICE_CEILING = 400;
+export const PRICE_CEILING = 1000;
 
 export const defaultFilters: Filters = {
   types: ['food', 'place', 'event'],
@@ -340,6 +340,7 @@ export const candidateDataSchema = z.object({
   name: z.string().min(1),
   description: z.string().optional(),
   type: z.enum(itemTypes),
+  cityId: z.string().optional(),
   categorySlug: z.string().optional(),
   lat: z.number().optional(),
   lng: z.number().optional(),

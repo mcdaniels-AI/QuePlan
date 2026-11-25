@@ -8,7 +8,7 @@ QuePlan opens straight into a swipe deck. No sign-up required: anonymous visitor
 - **Spanish by default, English toggle** — persisted locally and in the profile.
 - **Food, places and events** — type-specific filters, GPS distance, city selector (Cochabamba default).
 - **Saved screen** — Liked / For later / Skipped tabs, merged on login.
-- **Map** — Leaflet + OpenStreetMap behind a `MapProvider` abstraction, clustered markers, mini-card → detail.
+- **Map** — Google Maps primary with a dark GTA-style theme, clustered typed markers, search/filters, mini-card → detail and directions; automatic Leaflet + Esri dark fallback when Google is unavailable.
 - **Detail sheets** — Maps, WhatsApp, call, website, socials, hours, share, report; events add-to-calendar with source attribution.
 - **Admin panel** — CRUD, CSV import with row validation, WebP image upload + thumbnail, moderation, ingestion candidates, analytics, sources, feature flags.
 - **Ingestion** — Google Places, OSM/Overpass, event websites and manual caption extraction; nothing publishes without human approval.
@@ -29,7 +29,7 @@ npm run dev
 # http://localhost:5173
 ```
 
-That's it. The app opens on the swipe deck with 12 seeded Cochabamba items (4 food, 4 places, 4 events).
+That's it. The app opens on the swipe deck with 61 Cochabamba items (real, sourced restaurants, places, events and volunteer missions).
 
 To explore the admin panel in demo mode: **Perfil → Entrar como admin demo**, then `/admin`.
 
@@ -91,7 +91,7 @@ src/
 │   ├── filters/         Pure filter pipeline + sheet
 │   ├── item-detail/     Type-specific detail sheet
 │   ├── items/           Shared item meta
-│   ├── map/             Leaflet map, clustering, mini-card
+│   ├── map/             Google Maps + Leaflet fallback, clustering, search, mini-card
 │   ├── profile/         Preferences, data reset, account
 │   ├── public/          Legal, business, public item, offline, 404
 │   ├── pwa/             Install prompt, connectivity, consent
@@ -103,12 +103,12 @@ src/
 │   ├── demo/            Seed data
 │   ├── calendar.ts      ICS generation and download
 │   ├── instagram-extract.ts  Client-side caption heuristic
-│   └── map/             MapProvider abstraction (OSM)
+│   └── map.ts / google-maps.ts / map-markers.ts   Map constants, loader and marker contract
 ├── types/               Zod schemas + domain types
 └── i18n locales         es.json / en.json (all UI strings)
 supabase/
 ├── migrations/          Schema, RLS, RPCs, storage policies
-├── seed.sql             12 Cochabamba items + taxonomy + flags
+├── seed.sql             Legacy 12-item canonical seed + taxonomy + flags
 └── functions/           Google Places, OSM, events, extraction, proxy, freshness
 ```
 
@@ -158,7 +158,7 @@ The SQL responses are camelCase JSON that matches the Zod domain schemas — cha
 
 - Bolivia + Cochabamba / La Paz / Santa Cruz
 - 19 categories across food/place/event
-- 12 published Cochabamba items with images and type details
+- 12 legacy published Cochabamba items with images and type details (the richer, sourced demo catalogue lives in `src/lib/demo/seed.ts`; SQL parity is an open release item)
 - Feature flags (sponsored off, analytics on)
 - Two example event sources
 
@@ -281,7 +281,7 @@ Uploads are resized to **WebP, max 1600 px**, with a **480 px thumbnail**, and s
 
 - `Seo` sets per-route title/description/canonical/OG tags; `/p/:slug` is crawlable and links back into discovery.
 - `robots.txt`, `sitemap.xml`, default OG image and PWA icons are in `public/`.
-- Legal pages: `/legal`, `/privacy`, `/cookies`, `/terms`, `/about`. Reports and business leads are available anonymously.
+- Legal pages: `/privacy`, `/cookies`, `/terms`. Reports and business leads are available anonymously.
 
 ---
 
@@ -289,7 +289,7 @@ Uploads are resized to **WebP, max 1600 px**, with a **480 px thumbnail**, and s
 
 ```bash
 npm run typecheck   # strict TS, no any
-npm test            # 32 unit tests: filters, ranking, CSV, calendar, captions, utils
+npm test            # 40 unit tests: filters, ranking, CSV, calendar, captions, utils, markers
 npm run lint
 npm run format:check
 npx playwright test # 10 smoke tests on Pixel 7 + Desktop Chrome
@@ -346,9 +346,9 @@ The city selector, deck RPC, map, filters and timezone-aware opening hours all r
 
 This repository is a **production-shaped starting point**, not a fully audited product:
 
-- **Seed content** is illustrative. Business names, phone numbers, prices, addresses and social handles are fictional examples. Replace them before launch.
+- **Seed content** mixes public-source data with illustrative examples. Phone numbers are omitted unless published by the source; every item carries `sourceName`/`sourceUrl` and `verifiedAt`. Review provenance before launch.
 - **Photos** are hotlinked Unsplash images with attribution/license fields (`source_url`, `attribution`, `license_note`) and a graceful fallback. Review the [Unsplash License](https://unsplash.com/license) and replace with owned/licensed photography for production.
-- **Map data** © OpenStreetMap contributors, available under the [ODbL](https://www.openstreetmap.org/copyright). Keep attribution visible.
+- **Map data** © Google and © Esri / OpenStreetMap contributors. Keep the provider attribution visible; the Google key must be HTTP-referrer restricted.
 - **Google Places** results remain subject to Google's Maps Platform terms, including caching/display restrictions. Candidates require manual review before publishing.
 - **OSM/Overpass** candidates retain ODbL attribution in `data.raw`.
 - **Instagram** is not scraped. The supported flow is manually pasted captions plus optional AI extraction.
@@ -373,4 +373,4 @@ No license file is included yet; add one (e.g. MIT for code) after deciding how 
 
 ---
 
-Built with React 18, TypeScript, Vite, Tailwind, Radix, TanStack Query, Zod, Leaflet and Supabase.
+Built with React 18, TypeScript, Vite, Tailwind, Radix, TanStack Query, Zod, Google Maps, Leaflet and Supabase.

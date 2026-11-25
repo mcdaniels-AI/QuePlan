@@ -1,4 +1,3 @@
-import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Crosshair, LocateFixed, MapPinned, Search, X } from 'lucide-react';
 import { Seo } from '@/components/common/seo';
@@ -56,8 +55,6 @@ export function MapExplorer({
     isLoading,
     refetch,
   } = useMapData();
-
-  const canvasRef = useRef<HTMLDivElement | null>(null);
 
   const Canvas = provider === 'google' ? GoogleMapCanvas : LeafletMapCanvas;
 
@@ -190,7 +187,7 @@ export function MapExplorer({
         />
       ) : (
         <div className="relative overflow-hidden rounded-card border shadow-soft">
-          <div ref={canvasRef} className="h-[calc(100dvh-22rem)] min-h-[320px] w-full bg-slate-950">
+          <div className="h-[calc(100dvh-22rem)] min-h-[320px] w-full bg-slate-950">
             <Canvas
               city={city}
               items={items}

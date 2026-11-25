@@ -198,7 +198,12 @@
     "likePromptTitle": "Keep your favourites safe?",
     "likePromptBody": "Sign in to have them on all your devices.",
     "likePromptCta": "Sign in",
-    "notNow": "Not now"
+    "notNow": "Not now",
+    "whyLabel": "Why this plan",
+    "whyDistance": "{{distance}} away",
+    "whyPrice": "Bs {{price}}",
+    "whyRating": "★ {{rating}}",
+    "whyEvent": "{{date}}"
   },
   "filters": {
     "title": "Filters",

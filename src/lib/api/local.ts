@@ -450,7 +450,7 @@ export const localApi: QuePlanApi = {
   async saveItem(input: ItemInput) {
     const all = allItems();
     const existing = input.id ? (all.find((item) => item.id === input.id) ?? null) : null;
-    const city = findCity(existing?.cityId ?? 'city-cochabamba');
+    const city = findCity(input.cityId ?? existing?.cityId ?? 'city-cochabamba');
     const built = buildItemFromInput(input, {
       categories: demoCategories,
       existing,

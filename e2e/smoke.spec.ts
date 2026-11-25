@@ -27,6 +27,7 @@ test.describe('QuePlan smoke', () => {
     await page.goto('/');
     await expect(page.getByRole('heading', { name: 'Desliza para decidir' })).toBeVisible();
     await dismissOverlays(page);
+    await expect(page.getByText('Por qué te sale', { exact: false }).first()).toBeVisible();
 
     const skip = page.getByRole('button', { name: 'Pasar este plan' });
     await expect(skip).toBeEnabled();
@@ -40,9 +41,19 @@ test.describe('QuePlan smoke', () => {
 
     await page.goto('/map');
     await expect(page.getByRole('heading', { name: 'Mapa', level: 1 })).toBeVisible();
+    await expect(page.locator('.leaflet-container, .gm-style').first()).toBeVisible();
+    await expect(page.getByText('Voluntariado (misión)', { exact: true })).toBeVisible();
 
     await page.goto('/profile');
     await expect(page.getByRole('heading', { name: 'Perfil', level: 1 })).toBeVisible();
+  });
+
+  test('map search narrows the result list', async ({ page }) => {
+    await page.goto('/map');
+    await dismissOverlays(page);
+    await page.getByPlaceholder('Buscar por nombre, barrio o categoría…').fill('Paprika');
+    await expect(page.getByText('Paprika', { exact: true }).first()).toBeVisible();
+    await expect(page.getByText(/de 61 planes/)).toBeVisible();
   });
 
   test('public item page is available logged out', async ({ page }) => {

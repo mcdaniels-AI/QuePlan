@@ -49,22 +49,22 @@ env.isSupabaseConfigured; // both VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY s
 
 ## Architecture map
 
-| Area              | Files                                                                                 |
-| ----------------- | ------------------------------------------------------------------------------------- |
-| Routing/providers | `src/App.tsx`, `src/main.tsx`                                                         |
-| Swipe/deck        | `src/features/swipe/*`, `src/features/swipe/use-deck.ts`                              |
-| Ranking           | `src/features/swipe/ranking.ts`                                                       |
-| Filters           | `src/features/filters/filtering.ts`, `filters-sheet.tsx`, `src/hooks/use-filters.tsx` |
-| Detail sheet      | `src/features/item-detail/*`                                                          |
-| Saved             | `src/features/saved/saved-page.tsx`                                                   |
-| Map               | `src/features/map/map-page.tsx`, `src/lib/map/*`                                      |
-| Auth/session      | `src/features/auth/*`, `src/lib/session.ts`                                           |
-| API               | `src/lib/api/{types,local,remote,hooks,item-builder,candidates}.ts`                   |
-| Admin             | `src/features/admin/*` (six tabs)                                                     |
-| CSV import        | `src/features/admin/csv.ts` (pure, unit-tested)                                       |
-| i18n              | `src/features/i18n/*`                                                                 |
-| Database          | `supabase/migrations/*.sql`, `supabase/seed.sql`                                      |
-| Edge Functions    | `supabase/functions/*`                                                                |
+| Area              | Files                                                                                                                         |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Routing/providers | `src/App.tsx`, `src/main.tsx`                                                                                                 |
+| Swipe/deck        | `src/features/swipe/*`, `src/features/swipe/use-deck.ts`                                                                      |
+| Ranking           | `src/features/swipe/ranking.ts`                                                                                               |
+| Filters           | `src/features/filters/filtering.ts`, `filters-sheet.tsx`, `src/hooks/use-filters.tsx`                                         |
+| Detail sheet      | `src/features/item-detail/*`                                                                                                  |
+| Saved             | `src/features/saved/saved-page.tsx`                                                                                           |
+| Map               | `src/features/map/*`, `src/lib/google-maps.ts`, `src/lib/map-markers.ts`, `src/lib/map.ts` (Google primary, Leaflet fallback) |
+| Auth/session      | `src/features/auth/*`, `src/lib/session.ts`                                                                                   |
+| API               | `src/lib/api/{types,local,remote,hooks,item-builder,candidates}.ts`                                                           |
+| Admin             | `src/features/admin/*` (six tabs)                                                                                             |
+| CSV import        | `src/features/admin/csv.ts` (pure, unit-tested)                                                                               |
+| i18n              | `src/features/i18n/*`                                                                                                         |
+| Database          | `supabase/migrations/*.sql`, `supabase/seed.sql`                                                                              |
+| Edge Functions    | `supabase/functions/*`                                                                                                        |
 
 ## Invariants
 

@@ -17,6 +17,7 @@ interface LeafletMapCanvasProps {
   coords: Coordinates | null;
   locale: Locale;
   openDetail: (item: Item) => void;
+  onError: () => void;
   centerSignal: number;
   className?: string;
 }
@@ -34,6 +35,7 @@ export function LeafletMapCanvas({
   coords,
   locale,
   openDetail,
+  onError,
   centerSignal,
   className,
 }: LeafletMapCanvasProps) {
@@ -72,6 +74,7 @@ export function LeafletMapCanvas({
       clusterRef.current = cluster;
     } catch (error) {
       console.warn('[QuePlan] Map failed to initialise', error);
+      onError();
       return;
     }
 
@@ -81,7 +84,7 @@ export function LeafletMapCanvas({
       mapRef.current = null;
       map.remove();
     };
-  }, [city]);
+  }, [city, onError]);
 
   useEffect(() => {
     const map = mapRef.current;
