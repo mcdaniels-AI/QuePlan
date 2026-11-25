@@ -65,11 +65,11 @@ Completed in later cycles:
 Open build items:
 
 - Edge Function tests cover event extraction, URL/SSRF guards and candidate dedupe.
-- Behavioural anon/user/editor/admin RLS isolation checks in `supabase/tests/rls-behaviour.sql` execute in a rolled-back transaction against the remote project.
+- Behavioural anon/user/editor/admin RLS isolation checks and the anonymous report rate-limit test execute in rolled-back transactions against the remote project.
 
 ### Phase 3 — Verify (continuous)
 
-Green gates at last run: `typecheck`, `lint`, `format:check`, 52 unit tests, `build`, 46 Playwright runs (23 scenarios × 2 devices), remote RLS structural and behavioural checks.
+Green gates at last run: `typecheck`, `lint`, `format:check`, 52 unit tests, `build`, 46 Playwright runs (23 scenarios × 2 devices), remote RLS structural, behavioural and rate-limit checks.
 
 Required before release:
 
