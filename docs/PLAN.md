@@ -46,15 +46,15 @@ Completed this cycle:
 - Google Maps primary map with dark style, typed SVG markers, clustering and Leaflet fallback.
 - Shared map explorer: search, type chips with counts, legend, result list, recentre and location.
 - Marker unit tests, swipe explainability chip, English localization on cards/detail.
-- 61 sourced Cochabamba items (restaurants, places, events, volunteer missions), placeholder contacts removed.
+- 61 sourced Cochabamba items (restaurants, places, events, volunteer missions), placeholder contacts removed; 13 of them also generated into `supabase/seed.sql`.
 - P0 cloud fixes: `is_volunteer` in the base migration, security-definer report rate-limit trigger.
 - Candidate approval now creates a draft; city is preserved on remote saves.
-- Profile language sync on login; entry chunk reduced from 532 kB to 311 kB via new manual chunks.
+- Profile language sync on login; mission claim state now refreshes immediately; entry chunk reduced from 532 kB to 311 kB via new manual chunks.
 - README and architecture docs updated.
 
 Open build items:
 
-- SQL seed parity (12 legacy rows vs 61 demo items) — decide the canonical published set and generate SQL from the demo catalogue.
+- SQL seed parity: 25 SQL rows vs 61 demo items — generator (`scripts/generate-sql-additions.ts`) exists; full catalogue generation and applying it to the remote DB are open.
 - Tighten editor vs admin least privilege; add automated RLS tests (SEC-01…20).
 - Apply the pending `20261121000100_rls_hardening.sql` to the remote project after review.
 - Add Edge Function unit tests (SSRF guards, event parsing, candidate dedupe).
@@ -64,7 +64,7 @@ Open build items:
 
 ### Phase 3 — Verify (continuous)
 
-Green gates at last run: `typecheck`, `lint`, `format:check`, 40 unit tests, `build`, 10 Playwright runs (5 scenarios × 2 devices).
+Green gates at last run: `typecheck`, `lint`, `format:check`, 40 unit tests, `build`, 16 Playwright runs (8 scenarios × 2 devices).
 
 Required before release:
 
