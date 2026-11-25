@@ -46,32 +46,37 @@ Completed this cycle:
 - Google Maps primary map with dark style, typed SVG markers, clustering and Leaflet fallback.
 - Shared map explorer: search, type chips with counts, legend, result list, recentre and location.
 - Marker unit tests, swipe explainability chip, English localization on cards/detail.
-- 61 sourced Cochabamba items (restaurants, places, events, volunteer missions), placeholder contacts removed; 13 of them also generated into `supabase/seed.sql`.
+- 61 sourced Cochabamba items (restaurants, places, events, volunteer missions), placeholder contacts removed; all 61 generated into `supabase/seed.sql`.
 - P0 cloud fixes: `is_volunteer` in the base migration, security-definer report rate-limit trigger.
 - Candidate approval now creates a draft; city is preserved on remote saves.
 - Profile language sync on login; mission claim state now refreshes immediately; entry chunk reduced from 532 kB to 311 kB via new manual chunks.
 - README and architecture docs updated.
 
+Completed in later cycles:
+
+- SQL seed parity: 61 rows in `supabase/seed.sql` and in the remote database, generated from the demo catalogue.
+- Editor/admin least privilege applied in `20261124000000_least_privilege.sql`; the admin UI now hides candidate approvals and feature flags from editors, and a demo editor login is available for verification.
+- Applied to remote: RLS hardening, least privilege, remote sync, deck volunteering and the full 61-item seed. Remote matches demo mode (61 items, 2 volunteer missions).
+- `get_deck` exposes `isVolunteer`/`bombonesReward` after remote re-application.
+- SQL/TypeScript date presets aligned; Esri tiles cached in the service worker; admin form validates `priceMin <= priceMax` and ISO event dates.
+- Vercel SPA rewrite added so `/map`, `/saved`, `/admin`, `/p/:slug` and other deep links return 200 instead of 404.
+- Edge Function event-extraction helpers covered by unit tests.
+
 Open build items:
 
-- SQL seed parity achieved: 61 rows in `supabase/seed.sql` and in the remote database, generated from the demo catalogue.
-- Editor/admin least privilege applied in `20261124000000_least_privilege.sql`; automated RLS tests (SEC-01…20) still to be written.
-- Applied to remote: RLS hardening, least privilege, remote sync, deck volunteering and the full 61-item seed. Remote now matches demo mode (61 items, 2 volunteer missions).
-- Add Edge Function unit tests (SSRF guards, event parsing, candidate dedupe).
-- Fix weekend/next7/custom date-range divergence between SQL and TypeScript.
-- Cache Esri tiles in the service worker; remove stale OSM cache entries.
-- Validate `priceMin <= priceMax` and ISO event dates in the admin form.
+- Expand Edge Function tests to SSRF guards and candidate dedupe.
+- Full pgTAP-style role-isolation suite (SEC-01…20) beyond the structural checks in `supabase/tests/rls-policies.sql`.
 
 ### Phase 3 — Verify (continuous)
 
-Green gates at last run: `typecheck`, `lint`, `format:check`, 45 unit tests, `build`, 16 Playwright runs (8 scenarios × 2 devices).
+Green gates at last run: `typecheck`, `lint`, `format:check`, 49 unit tests, `build`, 18 Playwright runs (9 scenarios × 2 devices), remote RLS structural checks.
 
 Required before release:
 
 - Executed evidence for AT-33…37 (map providers, markers, popup→detail, fallback, location).
 - Keyboard/gesture/undo/reset, detail CTAs, reports, CSV, candidate approval, missions, offline and cloud-mode E2E.
 - axe/Lighthouse run for AA contrast, focus and 44 px targets.
-- RLS isolation tests for anonymous/user/editor/admin.
+- RLS isolation tests for anonymous/user/editor/admin (structural checks executed; behavioural role tests still open).
 - Performance check: LCP < 2.5 s, CLS < 0.1, INP < 200 ms on mid-tier mobile.
 
 ## 5. Release gate

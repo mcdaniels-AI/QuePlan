@@ -8,17 +8,14 @@
  * redirects re-validated, image content type required, response size capped.
  */
 import { errorResponse, handleOptions, HttpError, requireMethod } from '../_shared/http.ts';
+import {
+  checkImageUrl,
+  clampWidth,
+  DEFAULT_PHOTO_HOSTS,
+  GOOGLE_PHOTO_PATTERN,
+  isPrivateHost,
+} from '../_shared/url-guard.ts';
 
-const DEFAULT_HOSTS = [
-  'images.unsplash.com',
-  'plus.unsplash.com',
-  'upload.wikimedia.org',
-  'commons.wikimedia.org',
-  'images.pexels.com',
-  'lh3.googleusercontent.com',
-];
-
-const GOOGLE_PHOTO_PATTERN = /^places\/[A-Za-z0-9_-]+\/photos\/[A-Za-z0-9_-]+$/;
 const MAX_BYTES = 12 * 1024 * 1024;
 const FETCH_TIMEOUT_MS = 15_000;
 
@@ -29,22 +26,8 @@ function allowedHosts(): Set<string> {
         .split(',')
         .map((host) => host.trim().toLowerCase())
         .filter(Boolean)
-    : DEFAULT_HOSTS;
+    : DEFAULT_PHOTO_HOSTS;
   return new Set(hosts);
-}
-
-function isPrivateHost(hostname: string): boolean {
-  const host = hostname.toLowerCase();
-  if (host === 'localhost' || host.endsWith('.local') || host.endsWith('.internal')) return true;
-  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) return true; // IPv4 literal
-  if (host.startsWith('[') || host.includes(':')) return true; // IPv6 literal
-  return false;
-}
-
-function clampWidth(value: string | null): number {
-  const parsed = Number(value ?? 1200);
-  if (!Number.isFinite(parsed)) return 1200;
-  return Math.min(Math.max(Math.round(parsed), 200), 1600);
 }
 
 function imageResponse(body: ArrayBuffer, contentType: string): Response {
@@ -104,24 +87,14 @@ async function proxyGoogle(photoName: string, width: number): Promise<Response> 
   return readImage(response);
 }
 
-function parseRemoteUrl(rawUrl: string): URL {
-  let url: URL;
-  try {
-    url = new URL(rawUrl);
-  } catch {
-    throw new HttpError('Invalid url', 422);
-  }
-  if (url.protocol !== 'https:') throw new HttpError('Only https URLs are allowed', 422);
-  if (url.username || url.password) throw new HttpError('URL credentials are not allowed', 422);
-  if (isPrivateHost(url.hostname)) throw new HttpError('Host is not allowed', 403);
-  if (!allowedHosts().has(url.hostname.toLowerCase())) {
-    throw new HttpError('Host is not in the photo proxy allowlist', 403);
-  }
-  return url;
-}
-
 async function proxyRemote(rawUrl: string): Promise<Response> {
-  const url = parseRemoteUrl(rawUrl);
+  const checked = checkImageUrl(rawUrl, allowedHosts());
+  if (!checked.ok) {
+    const status =
+      checked.reason === 'Host is not allowed' || checked.reason.includes('allowlist') ? 403 : 422;
+    throw new HttpError(checked.reason, status);
+  }
+  const url = checked.url;
   const response = await fetchWithTimeout(url.toString());
   if (!response.ok) throw new HttpError(`Upstream image error (${response.status})`, 404);
 

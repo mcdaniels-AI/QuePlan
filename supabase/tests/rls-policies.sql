@@ -77,6 +77,53 @@ begin
   end if;
 end $$;
 
+-- Data-isolation checks: published items are public, personal actions are
+-- self-scoped, and anonymous inserts are limited to reports and leads.
+do $$
+begin
+  if not exists (
+    select 1 from pg_policy
+    where polrelid = 'public.items'::regclass
+      and polname = 'items_public_read'
+      and pg_get_expr(polqual, polrelid) like '%published%'
+  ) then
+    raise exception 'public item reads must be limited to published rows';
+  end if;
+
+  if exists (
+    select 1 from pg_policies
+    where schemaname = 'public'
+      and tablename in ('items', 'item_images', 'food_details', 'place_details', 'event_details')
+      and cmd = 'INSERT'
+      and 'anon'::name = any (roles)
+  ) then
+    raise exception 'anonymous users must not write catalogue tables';
+  end if;
+
+  if not exists (
+    select 1 from pg_policy
+    where polrelid = 'public.user_item_actions'::regclass
+      and polname in ('actions_self_read', 'actions_self_delete', 'actions_self_update')
+      and pg_get_expr(polqual, polrelid) like '%auth.uid()%'
+  ) then
+    raise exception 'personal actions must be scoped to the owner';
+  end if;
+
+  if not exists (
+    select 1 from pg_policies
+    where schemaname = 'public' and tablename = 'reports'
+      and policyname = 'reports_public_insert' and cmd = 'INSERT'
+      and 'anon'::name = any (roles)
+  ) or not exists (
+    select 1 from pg_policies
+    where schemaname = 'public' and tablename = 'business_leads'
+      and policyname = 'leads_public_insert' and cmd = 'INSERT'
+      and 'anon'::name = any (roles)
+  ) then
+    raise exception 'anonymous report and lead inserts must remain available';
+  end if;
+end $$;
+
 select
   case when count(*) = 61 then 'PASS' else 'FAIL' end as seed_parity,
   count(*) as items
