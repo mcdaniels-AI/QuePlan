@@ -30,7 +30,7 @@ export function Header() {
   const initials = user?.email?.slice(0, 1).toUpperCase() ?? null;
 
   return (
-    <header className="sticky top-0 z-30 border-b bg-background/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-30 border-b bg-background/85 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
       <div className="mx-auto flex h-14 w-full max-w-6xl items-center gap-2 px-3 sm:h-16 sm:px-4">
         <NavLink
           to="/"

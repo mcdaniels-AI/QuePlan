@@ -10,6 +10,7 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'robots.txt', 'icons/*.png'],
       manifest: {
+        id: '/',
         name: 'QuePlan — ¿Qué plan?',
         short_name: 'QuePlan',
         description:

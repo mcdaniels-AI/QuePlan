@@ -77,19 +77,23 @@ function pointInTriangle(px, py, ax, ay, bx, by, cx, cy) {
   return !(hasNeg && hasPos);
 }
 
-function drawIcon(size, { maskable = false } = {}) {
+function drawIcon(size, { maskable = false, solid = false } = {}) {
   const pixels = Buffer.alloc(size * size * 4);
   const center = size / 2;
+  // Solid icons (iOS apple-touch-icon) keep the full-bleed glyph and fill the
+  // whole square; iOS applies its own rounded mask, so transparency only turns
+  // to black corners.
   const safeScale = maskable ? 0.72 : 0.9;
   const scale = (size / 2) * safeScale;
-  const radius = maskable ? 0 : size * 0.22;
+  const radius = maskable || solid ? 0 : size * 0.22;
   const ringOuter = scale * 0.72;
   const ringInner = scale * 0.56;
 
   for (let y = 0; y < size; y += 1) {
     for (let x = 0; x < size; x += 1) {
       const offset = (y * size + x) * 4;
-      const bg = maskable || insideRoundedSquare(x + 0.5, y + 0.5, size, radius) ? CORAL : CLEAR;
+      const bg =
+        maskable || solid || insideRoundedSquare(x + 0.5, y + 0.5, size, radius) ? CORAL : CLEAR;
       pixels.set(bg, offset);
 
       const dx = x + 0.5 - center;
@@ -139,7 +143,7 @@ const targets = [
   ['icon-192.png', 192, {}],
   ['icon-512.png', 512, {}],
   ['maskable-512.png', 512, { maskable: true }],
-  ['apple-touch-icon.png', 180, {}],
+  ['apple-touch-icon.png', 180, { solid: true }],
 ];
 
 for (const [name, size, options] of targets) {
