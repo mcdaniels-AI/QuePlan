@@ -2,6 +2,8 @@
 
 **¿Qué plan?** Swipe-based discovery for food, places and events. Built for Cochabamba, Bolivia — architected for many cities and countries from day one.
 
+**Demo:** [queplan-ten.vercel.app](https://queplan-ten.vercel.app)
+
 QuePlan opens straight into a swipe deck. No sign-up required: anonymous visitors get the full experience (swipe, save, map, filters, reports) backed by local storage. Signing in merges those choices into the account.
 
 - **Swipe or use buttons/keyboard** — `←` skip, `→` like, `↑` save, `Z` undo.
